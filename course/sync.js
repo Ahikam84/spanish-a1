@@ -1,5 +1,5 @@
-window.A1_SUPABASE={"url": "https://zvvijjtrqhkocsxpwzcx.supabase.co", "anonKey": "sb_publishable_TVtDRXQnFsAcC9srGB1wjg_kEJ8-Uj5"};
-/* Sign in with Google and keep the course progress in the cloud (Supabase, same project as VocApp).
+window.A1_SUPABASE={"url": "https://tpxxxfohkyrcdjyffldd.supabase.co", "anonKey": "sb_publishable_3_2Zj7-RjkWMaS9XzpXNKw_ECRGAmgm"};
+/* Sign in with Google and keep the course progress in the cloud (Supabase, its own project, separate from VocApp).
    The pages keep working from localStorage; this file copies that progress to the account and back.
    Merging never loses work: finished steps, study days and learned words are combined from both sides.
    build-course.py puts the project's public URL and anon key in front of this file as A1_SUPABASE. */

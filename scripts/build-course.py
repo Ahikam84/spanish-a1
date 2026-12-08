@@ -15,7 +15,7 @@ OUT = 'course'
 os.makedirs(OUT, exist_ok=True)
 audio = set()
 HUB_CSS = '.hublink{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:500;color:var(--accent);text-decoration:none;margin-bottom:6px}\n.hublink:hover{text-decoration:underline}\n'
-# sign-in with Google and cloud progress (Supabase, the same project as VocApp; its URL and anon key are public by design)
+# sign-in with Google and cloud progress (Supabase, the course's own project; its URL and publishable key are public by design)
 SYNC_TAGS = ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>\n'
              '<script src="sync.js"></script>\n')
 _cfg = json.load(open('sync-config.json', encoding='utf-8'))

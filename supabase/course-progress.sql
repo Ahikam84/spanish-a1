@@ -1,4 +1,4 @@
--- Spanish A1 course: cloud copy of each learner's progress (same Supabase project as VocApp).
+-- Spanish A1 course: cloud copy of each learner's progress (its own Supabase project, separate from VocApp).
 -- Paste into Supabase → SQL Editor → Run. Safe to run again.
 --
 -- One row per user and course, holding the course's saved progress as JSON

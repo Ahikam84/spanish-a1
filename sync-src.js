@@ -1,4 +1,4 @@
-/* Sign in with Google and keep the course progress in the cloud (Supabase, same project as VocApp).
+/* Sign in with Google and keep the course progress in the cloud (Supabase, its own project, separate from VocApp).
    The pages keep working from localStorage; this file copies that progress to the account and back.
    Merging never loses work: finished steps, study days and learned words are combined from both sides.
    build-course.py puts the project's public URL and anon key in front of this file as A1_SUPABASE. */
