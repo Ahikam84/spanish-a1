@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unidad 8 · Tiempo libre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+/* Unit 8 · Tiempo libre — Layout: a "today" home (plan + one button) and a focused, full-screen session for each lesson: video clips interleaved with the words from them */
+:root{
+  --bg:#FFFDF9; --soft:#F5EFE6; --softer:#FAF6EF; --ink:#1F1A17; --muted:#6E6458; --faint:#A69B8D; --line:#ECE3D6;
+  --accent:#AD1519; --accent-soft:#FBE9E7; --on-accent:#FFFFFF;
+  --gold:#E3A600; --gold-soft:#FFF3CC; --gold-ink:#7A5500;
+  --hi:#FFF0C2; --ok:#1C7A4D; --ok-soft:#E3F2E9; --bad:#D2453A; --bad-soft:#FCEBE8; --warn:#8F6200; --warn-soft:#FFF3D1;
+  --stage:#2A0C0F; --stage-2:#4C171B; --stage-ink:#FBF3EA; --stage-muted:#D2B8AE; --stage-hi:#F1BF00;
+  --f-display:"Rubik","Heebo",system-ui,sans-serif;
+  --f-body:"Heebo","Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14100E; --soft:#221B17; --softer:#1A1512; --ink:#F2ECE5; --muted:#A99F93; --faint:#756B60; --line:#342A24;
+  --accent:#F0555B; --accent-soft:#3A1719; --on-accent:#1A0A0B;
+  --gold:#F2C230; --gold-soft:#3A2F0E; --gold-ink:#F5D272;
+  --hi:#3A3016; --ok:#55C792; --ok-soft:#14301F; --bad:#FF8A7A; --bad-soft:#3A1C1A; --warn:#F0C25A; --warn-soft:#352B12;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#14100E; --soft:#221B17; --softer:#1A1512; --ink:#F2ECE5; --muted:#A99F93; --faint:#756B60; --line:#342A24;
+  --accent:#F0555B; --accent-soft:#3A1719; --on-accent:#1A0A0B;
+  --gold:#F2C230; --gold-soft:#3A2F0E; --gold-ink:#F5D272;
+  --hi:#3A3016; --ok:#55C792; --ok-soft:#14301F; --bad:#FF8A7A; --bad-soft:#3A1C1A; --warn:#F0C25A; --warn-soft:#352B12;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+[lang="es"]{font-family:var(--f-display)}
+.es{direction:ltr;unicode-bidi:isolate}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+a{color:var(--accent)}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar-in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding-block:14px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.homebtn{border:0;background:none;display:flex;align-items:center;gap:10px;padding:4px 0;color:var(--ink)}
+.homebtn .lv{font-family:var(--f-display);font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+.homebtn .nm{font-family:var(--f-display);font-weight:500;direction:ltr}
+.segs{display:flex;gap:10px;align-items:center}
+.sgg{display:flex;gap:3px}
+.sg{flex:1;height:5px;border:0;border-radius:99px;background:var(--line);padding:0;position:relative;min-width:10px}
+.sg::after{content:"";position:absolute;inset:-10px 0}
+.sg.done{background:var(--accent)}
+.sg.cur{background:var(--ink)}
+.sg.done.cur{background:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent)}
+.pill{border:0;background:var(--soft);border-radius:99px;padding:5px 12px 5px 14px;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.pill b{font-family:var(--f-display);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.pill[aria-current="true"]{background:var(--accent-soft)}
+@media (max-width:560px){.homebtn .nm{display:none}.pill span{display:none}.bar-in{gap:14px}.segs{gap:6px}}
+
+/* column */
+.col{max-width:760px;margin:0 auto;padding-block:40px 80px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.col.wide{max-width:980px}
+.view{display:grid;gap:36px;min-width:0;animation:rise .35s ease both}
+@keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+.vhead{display:grid;gap:10px}
+.eyebrow{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+.vhead h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+.vhead h2[lang="es"]{direction:ltr;text-align:right}
+.lead{color:var(--muted);max-width:60ch;font-size:1.02rem}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.block{display:grid;gap:16px;min-width:0}
+.block h3{font-size:1.1rem}
+.part{display:flex;align-items:baseline;gap:10px}
+.part .k{font-family:var(--f-display);font-size:.8rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.part.done h3{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:0;background:var(--soft);padding:10px 20px;font-weight:500;transition:background .15s,transform .1s;text-decoration:none;color:inherit}
+.btn:hover{background:var(--line)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.ghost{background:none;color:var(--muted);padding-inline:10px}
+.btn.ghost:hover{color:var(--ink);background:var(--softer)}
+.btn.link{background:none;color:var(--accent);padding:4px 2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--accent);flex:none;transition:background .15s}
+.ib:hover{background:var(--accent-soft)}
+.ib.lg{width:54px;height:54px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.toggle{display:inline-flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
+.toggle button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:.85rem;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(20,25,45,.1)}
+input[type=text],textarea{background:var(--softer);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:16px;transition:border-color .15s,background .15s}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--bg)}
+input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-color:var(--bad);background:var(--bad-soft)} input.warn{border-color:var(--warn);background:var(--warn-soft)}
+.fb{font-size:.92rem;border-radius:12px;padding:10px 14px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.bad{background:var(--bad-soft);color:var(--bad)} .fb.warn{background:var(--warn-soft);color:var(--warn)}
+
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:28px;margin-top:36px;border-top:1px solid var(--line);flex-wrap:wrap}
+.foot .btn.pri{padding:12px 26px}
+
+/* home */
+.hero{display:grid;gap:14px;padding-top:12px}
+.hero h1{font-size:clamp(2.6rem,8vw,4.2rem);font-weight:500;direction:ltr;text-align:right;letter-spacing:-.02em}
+.hero .sub{font-size:1.2rem;color:var(--muted);font-weight:300}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:.9rem}
+.facts b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.grp{display:grid;gap:4px}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.gh .gt{font-family:var(--f-display);font-weight:500;font-size:1.05rem}
+.gh .gs{color:var(--muted);font-size:.92rem}
+.pr{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;border:0;background:none;padding:10px 6px;border-radius:12px;transition:background .15s}
+.pr:hover{background:var(--softer)}
+.pr .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--faint)}
+.pr.done .n{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:.75rem}
+.pr .t{font-weight:500}
+.pr .s{color:var(--muted);font-size:.85rem;margin-inline-start:10px}
+.pr .go{color:var(--faint);font-size:1.2rem}
+.goals{display:grid;gap:4px}
+.goals label{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.goals input{margin-top:6px;accent-color:var(--accent);width:16px;height:16px}
+
+/* video */
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:20px;overflow:hidden;color:var(--stage-ink);
+  background:radial-gradient(120% 100% at 80% 0%,var(--stage-2),var(--stage) 62%);display:grid;place-items:center;text-align:center}
+.stage .mock{position:absolute;top:14px;inset-inline-start:16px;font-size:.72rem;color:var(--stage-muted)}
+.stage .chap{font-size:.78rem;color:var(--stage-hi);letter-spacing:.08em;margin-bottom:8px}
+.stage .slide{font-family:var(--f-display);font-size:clamp(1.3rem,3.6vw,2.3rem);font-weight:500;padding:0 8%;line-height:1.3}
+.stage .big{margin:18px auto 0;width:58px;height:58px;border-radius:50%;border:0;background:rgba(255,255,255,.13);color:var(--stage-ink);display:grid;place-items:center;transition:opacity .3s,background .15s}
+.stage .big:hover{background:rgba(255,255,255,.22)}
+.stage .cap{position:absolute;inset-inline:7%;bottom:16px;display:grid;gap:3px;justify-items:center}
+.stage .cap span{background:rgba(6,9,20,.72);border-radius:8px;padding:3px 12px;font-size:clamp(.82rem,1.8vw,1.02rem);line-height:1.5}
+.stage .cap .tr{font-size:clamp(.74rem,1.5vw,.86rem);color:var(--stage-muted)}
+.ctrls{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ctrls .time{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted);direction:ltr;white-space:nowrap}
+.ctrls input[type=range]{flex:1;min-width:0;accent-color:var(--accent);direction:ltr}
+.menu{position:relative}
+.menu summary{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--muted)}
+.menu[open] summary{color:var(--accent)}
+.menu .mp{position:absolute;inset-inline-end:0;top:44px;z-index:4;width:270px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(15,20,40,.14);padding:14px;display:grid;gap:12px}
+.menu .mp .lbl{font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.menu .mp label.ck{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.chaps{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.chaps button{border:0;background:none;border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--faint)}
+.chaps button:hover{color:var(--ink)}
+.chaps button.on{color:var(--ink);background:var(--soft)}
+.tx .list{max-height:380px;overflow-y:auto;display:grid;gap:2px;padding-inline-end:4px;
+  mask-image:linear-gradient(to bottom,#000 88%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent)}
+.ln{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;transition:background .25s}
+.ln.on{background:var(--hi)}
+.ln .tm{border:0;background:none;color:var(--faint);font-variant-numeric:tabular-nums;font-size:.8rem;padding:3px 0;align-self:start;direction:ltr;text-align:start}
+.ln .tm:hover{color:var(--accent)}
+.ln .who{font-size:.74rem;color:var(--muted);letter-spacing:.04em;display:block}
+.ln .trn{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+.w{cursor:pointer;border-radius:4px;transition:background .15s;text-decoration:underline dotted var(--faint);text-underline-offset:4px}
+.w:hover{background:var(--accent-soft)}
+.w.mine{text-decoration:underline solid var(--stage-hi);text-decoration-thickness:2px}
+.summ ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+
+#pop{position:fixed;z-index:50;width:250px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(15,20,40,.16);padding:14px;display:grid;gap:8px}
+#pop .pw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pop .pw b{font-family:var(--f-display);font-weight:500;font-size:1.2rem;direction:ltr}
+
+/* reference tiles: alphabet and number board */
+.ref{display:grid;gap:14px;background:var(--softer);border-radius:24px;padding:22px}
+.ref .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;direction:ltr}
+.tiles.wide{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.tile{border:0;background:var(--bg);border-radius:12px;padding:8px 4px 6px;display:grid;justify-items:center;line-height:1.25;transition:background .15s}
+.tile:hover{background:var(--accent-soft)}
+.tile b{font-family:var(--f-display);font-weight:500;font-size:1.3rem}
+.tile small{color:var(--muted);font-size:.78rem;font-family:var(--f-display)}
+.tile.sp{box-shadow:inset 0 0 0 1.5px var(--stage-hi)}
+.tile em{font-style:normal;color:var(--accent)}
+.brow{display:grid;gap:6px}
+.brow .lbl{font-size:.84rem;color:var(--muted)}
+.brow .lbl b{color:var(--ink);font-weight:500}
+
+/* vocab */
+.vstat{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.vstat b{color:var(--ink);font-family:var(--f-display);font-weight:500;font-size:1.05rem;font-variant-numeric:tabular-nums;margin-inline-end:4px}
+.card{min-height:280px;display:grid;align-content:center;justify-items:center;gap:16px;text-align:center;padding:40px 24px;background:var(--softer);border-radius:24px}
+.card .cat{font-size:.78rem;color:var(--faint);letter-spacing:.05em}
+.card .q{font-family:var(--f-display);font-size:clamp(1.9rem,5vw,2.8rem);font-weight:500;line-height:1.2}
+.card .a{font-size:1.3rem}
+.card .ex{color:var(--muted);font-size:.95rem}
+.card .div{width:40px;border-top:1px solid var(--line)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--accent)}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:480px;margin-top:8px}
+.rate button{border:0;background:var(--bg);border-radius:14px;padding:10px 4px;display:grid;font-weight:500;transition:background .15s}
+.rate button:hover{background:var(--soft)}
+.rate button small{font-weight:400;color:var(--faint);font-size:.74rem}
+.typein{display:flex;gap:8px;width:100%;max-width:400px}
+.typein input{flex:1;min-width:0;text-align:center;font-size:1.1rem;background:var(--bg)}
+.allw summary{color:var(--accent);font-weight:500}
+.wcat{margin-top:22px}
+.wcat h3{font-size:.85rem;color:var(--muted);font-weight:400;font-family:var(--f-body);margin-bottom:6px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.wi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.wi .txt{flex:1;min-width:0;display:grid;line-height:1.35}
+.wi .txt small{color:var(--muted);font-size:.82rem}
+.wi .ib{width:30px;height:30px}
+
+/* runner */
+.runner{display:grid;gap:26px;align-content:start}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rhead .cnt{font-variant-numeric:tabular-nums;color:var(--faint);font-size:.85rem;direction:ltr}
+.thin{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:-16px}
+.thin i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.rq{display:grid;gap:22px;justify-items:center;text-align:center;padding:20px 0 6px}
+.rq .sent{font-family:var(--f-display);font-size:clamp(1.35rem,3.6vw,1.85rem);direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;line-height:1.4}
+.rq .sent input{width:150px;font-size:1.1rem;text-align:center;direction:ltr;font-family:var(--f-display)}
+.rq input.wide{width:min(100%,380px);font-size:1.1rem;text-align:center;direction:ltr;font-family:var(--f-display)}
+.rq .qhe{font-size:1.3rem;font-weight:500;max-width:30ch}
+.rq .hint{color:var(--faint);font-size:.9rem;direction:ltr;margin-top:-12px}
+.choices{display:grid;gap:10px;width:100%;max-width:380px}
+.choice{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 18px;font-size:1.08rem;transition:border-color .15s,background .15s}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.choice.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.choice.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.choice:disabled{cursor:default}
+.rfb{max-width:480px;justify-self:center;width:100%;text-align:center}
+.ract{display:flex;justify-content:center;gap:10px}
+.done-sum{display:grid;gap:18px;justify-items:center;text-align:center;padding:16px 0}
+.done-sum .big{font-family:var(--f-display);font-size:3.2rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.sumrows{width:100%;max-width:440px;display:grid}
+.sumrows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem;text-align:start}
+.sumrows b{font-weight:500;font-variant-numeric:tabular-nums}
+
+/* word engine */
+.c{justify-content:center;text-align:center}
+.lc{display:grid;justify-items:center;gap:14px;text-align:center;padding:30px 20px;background:var(--softer);border-radius:24px}
+.lc .cat{font-size:.78rem;color:var(--faint);letter-spacing:.05em}
+.big{font-family:var(--f-display);font-size:clamp(2rem,6vw,3rem);font-weight:500;line-height:1.15}
+.big.he{font-family:var(--f-body);font-size:clamp(1.6rem,5vw,2.2rem);text-align:center}
+.mean{font-size:1.3rem}
+.exs{display:grid;justify-items:center;gap:2px}
+.exs span[lang]{font-family:var(--f-display);font-size:1.05rem}
+.exs small{color:var(--muted)}
+.tip{font-size:.9rem;color:var(--warn);background:var(--warn-soft);border-radius:14px;padding:6px 14px;max-width:36ch}
+.ib.lg{width:48px;height:48px}.ib.lg svg{width:22px;height:22px}
+.ib.xl{width:88px;height:88px}.ib.xl svg{width:36px;height:36px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto;width:100%}
+.mcol{display:grid;gap:8px;align-content:start}
+.mt{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;font-size:1.02rem;min-height:52px;transition:border-color .15s,background .15s,opacity .3s}
+.mt:hover:not(:disabled){border-color:var(--accent)}
+.mt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mt.ok{opacity:.35;border-color:var(--ok);background:var(--ok-soft);cursor:default}
+.mt.bad{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hintline{min-height:1.4em;color:var(--muted);font-family:var(--f-display);letter-spacing:.06em}
+.line{min-height:58px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px;width:min(100%,480px)}
+.line.ok{border-color:var(--ok)} .line.bad{border-color:var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px}
+.wchip{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;font-family:var(--f-display);font-size:1.05rem}
+.wchip:hover:not(:disabled){border-color:var(--accent)}
+.wchip.ghost{visibility:hidden}
+.learned{display:grid;gap:6px;width:100%;max-width:440px}
+.lw{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:var(--softer);text-align:start}
+.lw span{font-family:var(--f-display);font-weight:500}
+.lw small{color:var(--muted);margin-inline-start:auto}
+.lw em{font-style:normal;font-size:.75rem;color:var(--warn);background:var(--warn-soft);border-radius:99px;padding:0 8px}
+.lw .ib{width:30px;height:30px}
+
+.refd{background:var(--softer);border-radius:18px;padding:12px 18px}
+.refd summary{cursor:pointer;color:var(--accent);font-weight:500}
+.refd[open] summary{margin-bottom:12px}
+.refd .ref{padding:0;background:none}
+.tk .ref{text-align:start}
+.done-sum details.allw{width:100%;max-width:440px;text-align:start}
+.done-sum details.allw .learned{margin-top:10px}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:420px}
+.key{min-width:40px;height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-family:var(--f-display);font-size:1.1rem;transition:border-color .15s,background .15s}
+.key:hover{border-color:var(--accent);background:var(--accent-soft)}
+.key:active{transform:translateY(1px)}
+.typein+.keys{margin:-8px auto 0}
+.rq:has(input:disabled) .keys{display:none}
+#voiceSel{max-width:100%;min-width:0;flex:1 1 220px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit}
+
+/* ===== app shell ===== */
+.app{max-width:620px;margin:0 auto;padding-block:28px 64px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.home{display:grid;gap:22px;animation:rise .35s ease both}
+.hhead{display:grid;gap:6px}
+.hhead::before{content:"";height:6px;width:64px;border-radius:99px;margin-bottom:14px;background:linear-gradient(90deg,var(--accent) 0 25%,var(--gold) 25% 75%,var(--accent) 75%)}
+.hstats div:first-child b{color:var(--gold-ink)}
+.hhead .unit{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.hhead .unit .lv{font-family:var(--f-display);font-size:.7rem;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+.hhead .unit .nm{direction:ltr;margin-inline-start:auto;font-weight:500;color:var(--ink)}
+.hhead h1{font-size:clamp(1.8rem,6vw,2.3rem);margin-top:10px}
+.plan{display:grid;gap:8px}
+.task{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--softer);border-radius:16px;padding:14px 16px;text-align:start;color:var(--ink);text-decoration:none;transition:background .15s}
+.task:hover{background:var(--soft)}
+.task .tdot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+.task .tt{flex:1;min-width:0;display:grid;line-height:1.4}
+.task .tt small{color:var(--muted);font-size:.82rem}
+.task .tm{font-size:.8rem;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.task.cur{background:var(--accent-soft)}
+.task.cur .tdot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.task.cur .tt>span{color:var(--accent);font-weight:500}
+.task.ok .tdot{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.task.ok .tt>span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.task.later{background:none;border:1px dashed var(--line)}
+.btn.go{width:100%;padding:15px;font-size:1.05rem;border-radius:16px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hstats div{background:var(--softer);border-radius:14px;padding:10px 14px;display:grid}
+.hstats b{font-family:var(--f-display);font-size:1.35rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3}
+.hstats b small{font-size:.8rem;color:var(--faint);font-weight:400}
+.hstats span{font-size:.8rem;color:var(--muted)}
+.hsec{display:grid;gap:8px;margin-top:8px}
+.hsec h2{font-size:1rem;color:var(--muted);font-weight:500}
+.path{display:grid}
+.prow{display:flex;align-items:center;gap:12px;border:0;background:none;border-bottom:1px solid var(--line);padding:12px 2px;text-align:start;color:var(--ink);width:100%}
+.prow:hover .pt>span{color:var(--accent)}
+.prow .pn{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.8rem;font-family:var(--f-display);color:var(--muted);border:1.5px solid var(--line)}
+.prow.done .pn{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.prow.cur .pn{border-color:var(--accent);color:var(--accent)}
+.prow .pt{flex:1;min-width:0;display:grid;line-height:1.4}
+.prow .pt small{color:var(--muted);font-size:.8rem}
+.prow .pm{font-size:.8rem;color:var(--faint);white-space:nowrap}
+.hmore{border-top:1px solid var(--line);padding-top:14px}
+.hmore summary{color:var(--accent);font-weight:500}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+#voiceSel{max-width:100%;min-width:0;flex:1 1 200px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit}
+
+/* focus mode */
+.focus{display:grid;gap:14px;animation:rise .3s ease both}
+.fbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:14px;padding-block:10px;background:var(--bg)}
+.fprog{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fprog i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s ease}
+.ftitle{font-size:.82rem;color:var(--muted);text-align:center}
+.fref{background:var(--softer);border-radius:18px;padding:14px}
+.fref .ref{background:none;padding:0}
+.fbody{min-height:60vh}
+.fbody .runner, .fbody .tk{display:grid;gap:22px}
+.tog{border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
+.tog:hover,.tog.on{color:var(--ink);border-color:var(--ink)}
+.btn.wide{width:100%;max-width:420px;padding:13px}
+.ract{justify-content:center}
+.fbody .ract{margin-top:6px}
+
+/* clip */
+.clip{display:grid;gap:10px}
+.clip .stage{display:grid;place-items:center;text-align:center}
+.clip .sc{display:grid;justify-items:center;padding:34px 0 30px}
+.clip .stage .mock{inset-inline-end:16px;text-align:center}
+.cctl{display:flex;align-items:center;gap:12px}
+.cbar{flex:1;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--gold)}
+.cctl .time{font-size:.8rem;color:var(--faint);font-variant-numeric:tabular-nums;direction:ltr}
+.ctools{display:flex;gap:8px;justify-content:center}
+.sheet{display:grid;gap:2px;max-height:300px;overflow:auto;background:var(--softer);border-radius:16px;padding:8px}
+
+/* end of session */
+.end{display:grid;justify-items:center;text-align:center;gap:18px;padding-top:24px}
+.end .tick{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
+.end .tick svg{width:32px;height:32px}
+.end h2{font-size:1.7rem}
+.estats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;width:100%}
+.estats div{background:var(--softer);border-radius:14px;padding:12px;display:grid}
+.estats b{font-family:var(--f-display);font-size:1.4rem;font-weight:500;font-variant-numeric:tabular-nums}
+.estats span{font-size:.8rem;color:var(--muted)}
+.end .more{width:100%;text-align:start;border-top:1px solid var(--line);padding-top:12px}
+.end .more summary{color:var(--accent);font-weight:500}
+.end .more ul{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+.end .more .learned{margin-top:10px;max-width:none}
+.eact{display:grid;gap:8px;width:100%;justify-items:center;margin-top:6px}
+@media (max-width:560px){.app{padding-block:16px 48px}.hstats b{font-size:1.15rem}.btn.wide{max-width:none}}
+.dlg{display:grid;gap:4px;direction:ltr;text-align:left;font-size:.98rem;background:var(--softer);border-radius:16px;padding:14px 16px;width:100%}
+.dlg p{padding:2px 6px;border-radius:6px}
+.dlg p.on{background:var(--hi)}
+.dlg b{font-weight:500;color:var(--muted)}
+textarea{width:100%;min-height:190px;direction:ltr;text-align:left;line-height:1.75;resize:vertical;font-size:1.02rem;font-family:var(--f-display);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;border-radius:999px;padding:2px 12px;background:var(--soft);color:var(--faint)}
+.chip.on{background:var(--ok-soft);color:var(--ok)}
+.issues{display:grid;gap:10px}
+.issue{display:grid;gap:2px;padding:4px 0;padding-inline-start:14px;border-inline-start:2px solid var(--bad);border-radius:0;font-size:.94rem}
+.issue.good{border-color:var(--ok)}
+.issue .fix{direction:ltr;unicode-bidi:isolate;font-family:var(--f-display)}
+.issue .fix s{color:var(--bad);text-decoration-thickness:1px}
+.issue .fix ins{color:var(--ok);text-decoration:none}
+.issue .why{color:var(--muted);font-size:.88rem}
+.capsule{background:var(--softer);border-radius:24px;padding:22px;display:grid;gap:18px;text-align:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.place h3{font-size:1.02rem;margin-bottom:6px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tbl th,.tbl td{text-align:start;padding:9px 4px;border-bottom:1px solid var(--line)}
+.tbl th{font-weight:400;color:var(--faint);font-size:.8rem}
+.sample{display:grid;gap:2px;background:var(--ok-soft);border-radius:14px;padding:10px 16px}
+.sample small{color:var(--muted);font-size:.78rem}
+.sample span{font-family:var(--f-display);font-size:1.1rem}
+.tile.ft b{font-size:1.05rem}
+.tile.ft small{font-family:var(--f-body)}
+/* tasks */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.num{display:flex;gap:8px;align-items:center}
+.num input{width:72px;text-align:center;direction:ltr}
+.num .rev{font-size:.82rem;color:var(--muted);direction:ltr}
+.num .ib{width:34px;height:34px}
+.srow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow input{width:200px;direction:ltr;font-family:var(--f-display)}
+.srow .rev{font-size:.85rem;color:var(--muted);direction:ltr;font-family:var(--f-display)}
+.prm{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prm .es{flex:1;min-width:160px;font-size:1.12rem}
+.prm .tip{color:var(--muted);font-size:.85rem;flex-basis:100%;margin-top:-6px;padding-inline-start:50px}
+.chat{display:grid;gap:10px;background:var(--softer);border-radius:20px;padding:18px}
+.bub{max-width:80%;border-radius:18px;padding:9px 14px;font-size:.98rem;direction:ltr;text-align:left;background:var(--bg)}
+.bub.ai{justify-self:end;border-end-end-radius:6px}
+.bub.me{justify-self:start;background:var(--accent-soft);border-end-start-radius:6px}
+.bub small{display:block;color:var(--muted);font-size:.8rem;direction:rtl;text-align:right;font-family:var(--f-body)}
+.note{font-size:.84rem;color:var(--faint)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section id="home" class="home" hidden>
+    <header class="hhead">
+      <div class="unit"><span class="lv">A1</span><span>יחידה 8 מתוך 11</span><span class="nm" lang="es">Tiempo libre</span></div>
+      <h1 id="hGreet"></h1>
+      <p class="muted" id="hSub"></p>
+    </header>
+    <div class="plan" id="hPlan"></div>
+    <button class="btn pri go" type="button" id="hGo">ממשיכים</button>
+    <div class="hstats" id="hStats"></div>
+    <section class="hsec">
+      <h2>היחידה</h2>
+      <div class="path" id="hPath"></div>
+    </section>
+    <details class="hmore">
+      <summary>כל המילים ביחידה</summary>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" data-go="free">תרגול חופשי</button><span class="note">10 מילים אקראיות מתוך אלה שלמדתם</span></div>
+      <div id="wordList"></div>
+    </details>
+    <details class="hmore">
+      <summary>בסוף היחידה תוכלו…</summary>
+      <div class="goals" id="goals" style="margin-top:12px"></div>
+    </details>
+    <p class="note">היחידה הקודמת: <a href="unit7.html" target="_blank" rel="noopener">יחידה 7 · <span class="es" lang="es">De compras</span></a></p>
+    <details class="hmore">
+      <summary>ההתקדמות שלי</summary>
+      <p class="muted small" style="margin-top:12px">איפוס מוחק את ההתקדמות ביחידה הזו: שיעורים שהושלמו, מילים שנלמדו והחזרה. אי אפשר לבטל.</p>
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" id="resetBtn">איפוס ההתקדמות</button></div>
+    </details>
+    <details class="hmore" id="voiceBlk">
+      <summary>קול ההקראה</summary>
+      <p class="muted small" style="margin-top:12px">המילים, המשפטים והאיות מוקלטים בקולות של Carolina ו-Jaime, ספרדית מספרד. הקול שבוחרים כאן מקריא רק מילים שאין להן הקלטה.</p>
+      <div class="row" style="margin-top:10px"><select id="voiceSel" aria-label="בחירת קול בספרדית"></select><button class="btn" type="button" id="voiceTry">השמעה לדוגמה</button></div>
+      <p class="note" id="voiceNote"></p>
+    </details>
+  </section>
+
+  <section id="focus" class="focus" hidden>
+    <div class="fbar">
+      <button class="ib" type="button" id="fClose" aria-label="יציאה לדף הבית"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+      <div class="fprog" id="fProgW"><i id="fProg"></i></div>
+      <button class="tog" type="button" id="fRefBtn" hidden></button>
+    </div>
+    <div class="ftitle" id="fTitle"></div>
+    <div class="fref" id="fRef" hidden></div>
+    <div class="fbody" id="fRun"></div>
+  </section>
+</main>
+
+<div id="pop" hidden role="dialog" aria-label="תרגום מילה"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('u08:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('u08:'+k,JSON.stringify(v))}catch(e){}}};
+const IC={
+  check:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9.5 16.6 4.9 12l-1.4 1.4 6 6L20.5 8.4 19.1 7z"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  bigplay:'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+  bigpause:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+};
+
+/* ---------------- data ---------------- */
+const V=(cat,lesson,list)=>list.map(([es,he,ex,exHe,tip])=>({es,he,ex,exHe,tip,cat,lesson}));
+const VOCAB=[].concat(
+ V('תחביבים',0,[
+  ['el tiempo libre','זמן פנוי','¿Qué haces en tu tiempo libre?','מה אתה עושה בזמן הפנוי שלך?'],
+  ['escuchar música','להאזין למוזיקה','Escucho música en el metro.','אני מאזין/ה למוזיקה במטרו.'],
+  ['ver la tele','לראות טלוויזיה','Por la noche veo la tele.','בערב אני רואה טלוויזיה.','ver: veo, ves, ve. la tele = la televisión'],
+  ['ver series','לראות סדרות','Veo series en el móvil.','אני רואה סדרות בטלפון.'],
+  ['ir al cine','ללכת לקולנוע','Los domingos voy al cine.','בימי ראשון אני הולך/ת לקולנוע.','a + el = al'],
+  ['salir con amigos','לצאת עם חברים','Los viernes salgo con amigos.','בימי שישי אני יוצא/ת עם חברים.','salir: salgo, sales, sale'],
+  ['bailar','לרקוד','Bailo salsa los sábados.','אני רוקד/ת סלסה בשבתות.'],
+  ['cantar','לשיר','Canto en un coro.','אני שר/ה במקהלה.'],
+  ['cocinar','לבשל','Cocino para mi familia.','אני מבשל/ת למשפחה שלי.'],
+  ['pasear','להסתובב, לטייל ברגל','Paseo por el parque.','אני מטייל/ת בפארק.','pasear = הליכה רגועה. viajar = לנסוע למקום אחר'],
+  ['viajar','לטייל, לנסוע','Viajo mucho en verano.','אני מטייל/ת הרבה בקיץ.'],
+  ['nadar','לשחות','Nado en la piscina.','אני שוחה בבריכה.'],
+  ['correr','לרוץ','Corro por la mañana.','אני רץ/ה בבוקר.'],
+  ['tocar la guitarra','לנגן בגיטרה','Mi hermano toca la guitarra.','אחי מנגן בגיטרה.','tocar = לנגן. jugar = לשחק'],
+  ['sacar fotos','לצלם','Saco fotos de la ciudad.','אני מצלם/ת את העיר.'],
+  ['dibujar','לצייר','Mi hija dibuja muy bien.','הבת שלי מציירת טוב מאוד.'],
+  ['los videojuegos','משחקי וידאו','Juego a los videojuegos.','אני משחק/ת במשחקי וידאו.'],
+  ['hacer deporte','לעשות ספורט','Hago deporte tres veces a la semana.','אני עושה ספורט שלוש פעמים בשבוע.','hacer: hago, haces, hace'],
+  ['la música','מוזיקה','¿Qué música escuchas?','איזו מוזיקה אתה שומע?'],
+  ['el libro','ספר','Un libro muy interesante.','ספר מעניין מאוד.']]),
+ V('gustar',1,[
+  ['me gusta','אני אוהב/ת (דבר אחד, פעולה)','Me gusta el cine.','אני אוהב/ת קולנוע.','מילולית: "מוצא חן בעיניי". עם יחיד או פועל: me gusta bailar'],
+  ['me gustan','אני אוהב/ת (כמה דברים)','Me gustan las series.','אני אוהב/ת סדרות.','עם רבים: gustan'],
+  ['no me gusta','אני לא אוהב/ת','No me gusta correr.','אני לא אוהב/ת לרוץ.','no לפני me'],
+  ['¿te gusta…?','אתה אוהב…? את אוהבת…?','¿Te gusta el fútbol?','אתה אוהב כדורגל?'],
+  ['le gusta','הוא/היא אוהב/ת','A mi madre le gusta cocinar.','אמא שלי אוהבת לבשל.','גם "אתה אוהב" בנימוס (usted). עם שם: a + שם + le gusta'],
+  ['nos gusta','אנחנו אוהבים','Nos gusta viajar.','אנחנו אוהבים לטייל.'],
+  ['les gusta','הם אוהבים','A mis padres les gusta pasear.','ההורים שלי אוהבים לטייל.'],
+  ['me encanta','אני מת/ה על…','Me encanta la paella.','אני מת/ה על פאייה.','חזק יותר מ-me gusta mucho. בלי mucho!'],
+  ['no me gusta nada','אני ממש לא אוהב/ת','No me gusta nada el fútbol.','אני ממש לא אוהב/ת כדורגל.'],
+  ['mucho','מאוד, הרבה','Me gusta mucho bailar.','אני מאוד אוהב/ת לרקוד.'],
+  ['bastante','די, למדי','Me gusta bastante.','זה די מוצא חן בעיניי.'],
+  ['a mí también','גם אני','—Me gusta el cine. —A mí también.','—אני אוהב/ת קולנוע. —גם אני.','עם gustar: a mí también, לא yo también'],
+  ['a mí tampoco','גם אני לא','—No me gusta correr. —A mí tampoco.','—אני לא אוהב/ת לרוץ. —גם אני לא.'],
+  ['a mí sí','אני כן','—No me gusta el café. —A mí sí.','—אני לא אוהב/ת קפה. —אני כן.'],
+  ['a mí no','אני לא','—Me gusta el fútbol. —A mí no.','—אני אוהב/ת כדורגל. —אני לא.'],
+  ['¿y a ti?','ואתה? ואת?','Me gusta leer. ¿Y a ti?','אני אוהב/ת לקרוא. ואתה?','עם gustar: ¿y a ti?, לא ¿y tú?']]),
+ V('ספורט ובילוי',2,[
+  ['jugar','לשחק','¿Juegas al tenis?','אתה משחק טניס?','u→ue: juego, juegas, juega, jugamos. jugar a + ספורט'],
+  ['jugar al fútbol','לשחק כדורגל','Los domingos juego al fútbol.','בימי ראשון אני משחק/ת כדורגל.','al = a + el'],
+  ['el baloncesto','כדורסל','Juego al baloncesto en el colegio.','אני משחק/ת כדורסל בבית הספר.'],
+  ['el tenis','טניס','¿Jugamos al tenis el sábado?','נשחק טניס בשבת?'],
+  ['el equipo','הקבוצה','¿Cuál es tu equipo favorito?','מה הקבוצה האהובה עליך?'],
+  ['el partido','המשחק (ספורט)','Hoy hay un partido del Real Madrid.','היום יש משחק של ריאל מדריד.','partido = משחק ספורט. juego = משחק באופן כללי'],
+  ['la piscina','בריכה','Voy a la piscina los martes.','אני הולך/ת לבריכה בימי שלישי.'],
+  ['el parque','פארק','Corro en el parque.','אני רץ/ה בפארק.'],
+  ['la playa','חוף הים','En verano voy a la playa.','בקיץ אני הולך/ת לים.'],
+  ['la montaña','ההרים','Me encanta la montaña.','אני מת/ה על ההרים.'],
+  ['montar en bici','לרכוב על אופניים','Monto en bici por la ciudad.','אני רוכב/ת על אופניים בעיר.','la bici = la bicicleta'],
+  ['el museo','מוזיאון','Los domingos voy al museo.','בימי ראשון אני הולך/ת למוזיאון.'],
+  ['el concierto','הופעה, קונצרט','Esta noche hay un concierto.','הערב יש הופעה.'],
+  ['voy','אני הולך/ת','Voy al gimnasio.','אני הולך/ת לחדר כושר.','ir: voy, vas, va, vamos, vais, van'],
+  ['vas','אתה הולך, את הולכת','¿Vas al concierto?','אתה הולך להופעה?'],
+  ['vamos','אנחנו הולכים; בוא נלך','¡Vamos a la playa!','בואו נלך לים!'],
+  ['hago','אני עושה','Hago yoga los lunes.','אני עושה יוגה בימי שני.','hacer: hago, haces, hace'],
+  ['practicar','לעסוק ב…, לתרגל','Practico natación dos veces a la semana.','אני שוחה פעמיים בשבוע.']])
+);
+const GLOSS={noa:'נועה (שם)',carlos:'קרלוס (שם)',qué:'מה',haces:'(hacer) אתה עושה',hago:'(hacer) אני עושה',en:'ב־',tu:'שלך',tiempo:'זמן',libre:'פנוי, חופשי',deporte:'ספורט',y:'ו־, וגם',escucho:'(escuchar) אני מאזין/ה',música:'מוזיקה',tú:'אתה, את',yo:'אני',cocino:'(cocinar) אני מבשל/ת',veo:'(ver) אני רואה',series:'סדרות',los:'ה־ (זכר רבים)',las:'ה־ (נקבה רבים)',el:'ה־ (זכר)',la:'ה־ (נקבה)',sábados:'שבתות',domingos:'ימי ראשון',salgo:'(salir) אני יוצא/ת',con:'עם',amigos:'חברים',paseo:'(pasear) אני מטייל/ת',por:'ב־, דרך',parque:'פארק',te:'לך',me:'לי',gusta:'(gustar) מוצא חן',gustan:'(gustar) מוצאים חן',fútbol:'כדורגל',no:'לא',nada:'בכלל, כלום',a:'ל־',ti:'אתה (אחרי מילת יחס)',mí:'אני (אחרי מילת יחס)',encanta:'(encantar) מאוד מוצא חן',sí:'כן',mucho:'מאוד, הרבה',también:'גם',tampoco:'גם לא',juegas:'(jugar) אתה משחק',juego:'(jugar) אני משחק/ת',al:'(a + el) ל־',tenis:'טניס',baloncesto:'כדורסל',jueves:'יום חמישי',tengo:'(tener) יש לי',partido:'משחק',mi:'שלי',equipo:'קבוצה',voy:'(ir) אני הולך/ת',piscina:'בריכה',yoga:'יוגה',vamos:'(ir) אנחנו הולכים, בוא נלך',playa:'חוף הים',sábado:'שבת',vale:'בסדר',domingo:'יום ראשון',museo:'מוזיאון',hacer:'לעשות',fines:'סופי',de:'של, מ־',semana:'שבוע',ir:'ללכת',montaña:'הרים',cocinar:'לבשל',prefiero:'(preferir) אני מעדיף/ה',comer:'לאכול',un:'(לפני שם עצם בזכר) אחד',restaurante:'מסעדה',cine:'קולנוע',películas:'סרטים',terror:'אימה',comedias:'קומדיות',madre:'אמא',le:'לו, לה',nos:'לנו',les:'להם',padres:'הורים',mis:'שלי (רבים)',bailar:'לרקוד',leer:'לקרוא',correr:'לרוץ',viajar:'לטייל'};
+const VIDEOS=[
+ {dur:380,
+  chapters:[{t:0,name:'פתיחה',slide:'Tiempo libre'},{t:20,name:'דיאלוג',slide:'¿Qué haces en tu tiempo libre?'},{t:80,name:'בבית',slide:'ver la tele · la música'},{t:160,name:'בחוץ',slide:'ir al cine · viajar'},{t:230,name:'ספורט',slide:'nadar · correr'},{t:290,name:'יצירה',slide:'bailar · cantar · dibujar'},{t:350,name:'סיכום',slide:'¡Muy bien!'}],
+  lines:[
+   {t:0,he:'{¡Hola!} ביחידה הזו נדבר על הזמן הפנוי: מה אנחנו עושים, מה אנחנו אוהבים ומה לא.'},
+   {t:20,who:'Noa',es:'Carlos, ¿qué haces en tu tiempo libre?',tr:'קרלוס, מה אתה עושה בזמן הפנוי שלך?'},
+   {t:25,who:'Carlos',es:'Hago deporte y escucho música. ¿Y tú?',tr:'אני עושה ספורט ומאזין למוזיקה. ואת?'},
+   {t:30,who:'Noa',es:'Yo cocino y veo series. Los sábados salgo con amigos.',tr:'אני מבשלת ורואה סדרות. בשבתות אני יוצאת עם חברים.'},
+   {t:37,who:'Carlos',es:'¿Y los domingos?',tr:'ובימי ראשון?'},
+   {t:40,who:'Noa',es:'Los domingos paseo por el parque.',tr:'בימי ראשון אני מטיילת בפארק.'},
+   {t:80,he:'בבית: {ver la tele}, {la música}, {los videojuegos}, ו-{el libro} טוב.'},
+   {t:160,he:'בחוץ: {ir al cine}, ובחופשה {viajar}.'},
+   {t:230,he:'ספורט: {nadar}, {correr}.'},
+   {t:290,he:'ויצירה: {bailar}, {cantar}, {tocar la guitarra}, {sacar fotos}, {dibujar}.'},
+   {t:350,he:'{¡Muy bien!} בשיעור הבא נלמד לומר מה אנחנו אוהבים.'}],
+  summary:['{hago deporte} · {escucho música} · {veo series}','{salir con amigos} · {ir al cine} · {pasear}','{nadar}, {correr}, {bailar}, {cantar}','{tocar la guitarra}: tocar = לנגן']},
+ {dur:360,
+  chapters:[{t:0,name:'פתיחה',slide:'Me gusta'},{t:20,name:'דיאלוג',slide:'¿Te gusta el fútbol?'},{t:80,name:'gusta ו-gustan',slide:'me gusta · me gustan'},{t:160,name:'מי אוהב?',slide:'te · le · nos · les'},{t:230,name:'כמה?',slide:'me encanta · bastante · nada'},{t:290,name:'מגיבים',slide:'a mí también · a mí tampoco'},{t:330,name:'סיכום',slide:'¡Muy bien!'}],
+  lines:[
+   {t:0,he:'בסרטון הזה נלמד את הפועל {gustar}: איך אומרים שאוהבים משהו.'},
+   {t:20,who:'Carlos',es:'Noa, ¿te gusta el fútbol?',tr:'נועה, את אוהבת כדורגל?'},
+   {t:24,who:'Noa',es:'No, no me gusta nada. ¿Y a ti?',tr:'לא, אני ממש לא אוהבת. ואתה?'},
+   {t:29,who:'Carlos',es:'A mí me encanta. ¿Te gustan las series?',tr:'אני מת עליו. את אוהבת סדרות?'},
+   {t:34,who:'Noa',es:'Sí, me gustan mucho.',tr:'כן, אני מאוד אוהבת.'},
+   {t:37,who:'Carlos',es:'¡A mí también!',tr:'גם אני!'},
+   {t:80,he:'בספרדית הדבר "מוצא חן": {me gusta el cine}, {me gusta bailar}. ואם יש כמה דברים: {me gustan las series}. ולשלילה: {no me gusta}.'},
+   {t:160,he:'מי אוהב? {me}, {te}, {le}, {nos}, {les}: {¿te gusta?}, {le gusta}, {nos gusta}, {les gusta}.'},
+   {t:230,he:'כמה? {me encanta}, {me gusta mucho}, {me gusta bastante}, {no me gusta nada}. ו-{me encanta} בלי {mucho}!'},
+   {t:290,he:'מגיבים: {a mí también}, {a mí tampoco}, {a mí sí}, {a mí no}. ושואלים בחזרה: {¿y a ti?}'},
+   {t:330,he:'{¡Muy bien!} בתרגול נתרגל את gusta ו-gustan.'}],
+  summary:['{me gusta} + יחיד או פועל · {me gustan} + רבים','{me}, {te}, {le}, {nos}, {les}','{me encanta} (בלי mucho) · {no me gusta nada}','{a mí también} · {a mí tampoco} · {¿y a ti?}']},
+ {dur:360,
+  chapters:[{t:0,name:'פתיחה',slide:'¿Jugamos?'},{t:20,name:'דיאלוג',slide:'¿Juegas al tenis?'},{t:80,name:'jugar',slide:'juego · juegas · juega'},{t:160,name:'לאן הולכים?',slide:'voy a la piscina · a la playa'},{t:230,name:'בעיר',slide:'el museo · el concierto'},{t:290,name:'hacer',slide:'hago · practico'},{t:330,name:'סיכום',slide:'¡Hasta luego!'}],
+  lines:[
+   {t:0,he:'בסרטון האחרון ביחידה נדבר על ספורט ועל בילויים בחוץ.'},
+   {t:20,who:'Noa',es:'¿Juegas al tenis, Carlos?',tr:'אתה משחק טניס, קרלוס?'},
+   {t:24,who:'Carlos',es:'No, juego al baloncesto. Los jueves tengo partido con mi equipo.',tr:'לא, אני משחק כדורסל. בימי חמישי יש לי משחק עם הקבוצה שלי.'},
+   {t:32,who:'Noa',es:'Yo voy a la piscina y hago yoga.',tr:'אני הולכת לבריכה ועושה יוגה.'},
+   {t:37,who:'Carlos',es:'¿Vamos a la playa el sábado?',tr:'נלך לים בשבת?'},
+   {t:41,who:'Noa',es:'¡Vale! Y el domingo, al museo.',tr:'בסדר! וביום ראשון, למוזיאון.'},
+   {t:80,he:'{jugar} משנה u ל-ue: {juego}, {juegas}, {juega}, אבל {jugamos}. ואחריו {a}: {jugar al fútbol}, {al tenis}.'},
+   {t:160,he:'{ir}: {voy}, {vas}, {va}, {vamos}. לאן? {a la piscina}, {al parque}, {a la playa}, {a la montaña}.'},
+   {t:230,he:'בעיר: {el museo}, {el concierto}.'},
+   {t:290,he:'עם {hacer}: {hago yoga}, {hago deporte}. ו-{practicar}, ו-{montar en bici}.'},
+   {t:330,he:'{¡Hasta luego!} עכשיו ספרו מה אתם אוהבים לעשות.'}],
+  summary:['{jugar} u→ue: {juego}, {juegas}, {juega} + {a}: {al fútbol}','{voy}, {vas}, {va}, {vamos}','{a la piscina}, {a la playa}, {al museo}','{hago yoga} · {practicar} · {montar en bici}']}
+];
+const LESSONS=[
+ {es:'Tiempo libre',he:'תחביבים ובילויים'},
+ {es:'Me gusta',he:'הפועל gustar'},
+ {es:'¿Jugamos?',he:'ספורט, jugar ו-ir'}];
+
+const F=(set,q,a,ex,hint)=>({set,type:'fill',q,a:[].concat(a),ex,hint});
+const C=(set,q,opts,a,ex,o)=>Object.assign({set,type:'choice',q,opts,a,ex},o||{});
+const PRACTICE=[
+ [C('תחביבים','"לנגן בגיטרה":',['jugar la guitarra','tocar la guitarra'],1,'tocar = לנגן.'),
+  C('תחביבים','"לראות טלוויזיה":',['ver la tele','mirar el tele'],0,'ver la tele.'),
+  F('תחביבים','Los viernes ___ con amigos.','salgo','salir → yo salgo.','salir · yo'),
+  F('תחביבים','___ deporte tres veces a la semana.','hago','hacer → yo hago.','hacer · yo'),
+  C('תחביבים','מה עושים בבריכה?',['nadar','dibujar','cantar'],0,'nadar = לשחות.'),
+  C('תחביבים','"לצלם":',['sacar fotos','hacer fotos de'],0,'sacar fotos.'),
+  C('a + el','Voy ___ cine.',['a el','al'],1,'a + el = al.'),
+  C('pasear / viajar','בקיץ אני טס/ה לאיטליה:',['Paseo a Italia.','Viajo a Italia.'],1,'viajar = לנסוע למקום אחר.')],
+ [C('gusta / gustan','Me ___ el cine.',['gusta','gustan'],0,'el cine ביחיד: gusta.'),
+  C('gusta / gustan','Me ___ las series.',['gusta','gustan'],1,'las series ברבים: gustan.'),
+  C('gusta / gustan','Me ___ bailar.',['gusta','gustan'],0,'עם פועל: gusta.'),
+  C('מי?','"אנחנו אוהבים לטייל":',['Nos gusta viajar.','Nosotros gustamos viajar.'],0,'nos gusta.'),
+  F('מי?','A mi madre ___ gusta cocinar.','le','הוא/היא: le.','לה'),
+  C('encantar','"אני מת/ה על פאייה":',['Me encanta mucho la paella.','Me encanta la paella.'],1,'me encanta בלי mucho.'),
+  C('מגיבים','—No me gusta correr. —…',['A mí también.','A mí tampoco.'],1,'אחרי שלילה: tampoco.'),
+  C('מגיבים','—Me gusta el fútbol. —(גם אני)',['Yo también.','A mí también.'],1,'עם gustar: a mí también.'),
+  C('מגיבים','Me gusta leer. ¿Y…?',['a ti','tú'],0,'עם gustar: ¿y a ti?')],
+ [F('jugar','Yo ___ al tenis.','juego','u→ue: juego.','jugar · yo'),
+  F('jugar','¿Tú ___ al fútbol?','juegas','u→ue: juegas.','jugar · tú'),
+  C('jugar','Nosotros ___ al baloncesto.',['juegamos','jugamos'],1,'ב-nosotros בלי שינוי.'),
+  C('jugar a','"אני משחק/ת כדורגל":',['Juego fútbol.','Juego al fútbol.'],1,'jugar a + el = al.'),
+  F('ir','Yo ___ a la piscina.','voy','ir → voy.','ir · yo'),
+  C('ir','¿___ al concierto?',['Vas','Vamos'],0,'tú vas.'),
+  C('ir','Voy ___ playa.',['a la','al'],0,'a la playa.'),
+  C('partido','משחק כדורגל:',['un juego de fútbol','un partido de fútbol'],1,'partido = משחק ספורט.')]
+];
+const CQ=[C('תרבות','מה זה El Clásico?',['קונצרט קלאסי בכל קיץ','המשחק בין ריאל מדריד לברצלונה'],1,'הכי חשוב בליגה, וכל ספרד עוצרת לראות.',{optsHe:true}),
+ C('תרבות','ספרדים "salen de tapas" או "dan un paseo" בערב. בדרך כלל…',['בבית, מול הטלוויזיה','ברחוב, עם חברים ומשפחה'],1,'החיים החברתיים בספרד קורים בחוץ.',{optsHe:true})];
+
+/* reference boards: gustar (lesson 2), jugar and ir (lesson 3) */
+const tk=(big,small,say)=>`<button class="tile ft" type="button" data-say="${say}" aria-label="השמעה: ${say}"><b lang="es">${big}</b><small dir="rtl">${small}</small></button>`;
+const INTROS=[
+ null,
+ ()=>`<div class="ref"><div class="hd"><h3>gustar</h3><span class="note">לחצו כדי לשמוע</span></div>
+   <div class="brow"><div class="lbl">מי אוהב?</div><div class="tiles wide">${tk('me gusta','אני','me gusta')}${tk('te gusta','אתה, את','te gusta')}${tk('le gusta','הוא, היא','le gusta')}${tk('nos gusta','אנחנו','nos gusta')}${tk('les gusta','הם','les gusta')}</div></div>
+   <div class="brow"><div class="lbl">gusta או gustan?</div><div class="tiles wide">${tk('me gusta <em>el cine</em>','יחיד','Me gusta el cine.')}${tk('me gusta <em>bailar</em>','פועל','Me gusta bailar.')}${tk('me gust<em>an</em> <em>las series</em>','רבים','Me gustan las series.')}</div></div></div>`,
+ ()=>`<div class="ref"><div class="hd"><h3>jugar · ir</h3><span class="note">לחצו כדי לשמוע</span></div>
+   <div class="brow"><div class="lbl">jugar · u→ue</div><div class="tiles wide">${['juego','juegas','juega','jugamos','jugáis','juegan'].map((f,i)=>tk(f,['yo','tú','él, ella','nosotros','vosotros','ellos'][i],f)).join('')}</div></div>
+   <div class="brow"><div class="lbl">ir</div><div class="tiles wide">${['voy','vas','va','vamos','vais','van'].map((f,i)=>tk(f,['yo','tú','él, ella','nosotros','vosotros','ellos'][i],f)).join('')}</div></div></div>`];
+
+const DIALOG=[
+ ['C','Noa, ¿qué te gusta hacer los fines de semana?'],
+ ['N','Me encanta ir a la montaña. Y también me gusta mucho cocinar.'],
+ ['C','¿Cocinar? A mí no me gusta nada. Prefiero comer en un restaurante.'],
+ ['N','¿Y qué haces tú?'],
+ ['C','Juego al fútbol los sábados y los domingos voy al cine.'],
+ ['N','¿Te gustan las películas de terror?'],
+ ['C','¡No! Me gustan las comedias.']];
+const LQ=[
+ C('האזנה','על מה נועה מתה?',['על הים','על ההרים','על הקולנוע'],1,'Me encanta ir a la montaña.',{optsHe:true}),
+ C('האזנה','מה עוד נועה אוהבת מאוד?',['לבשל','לרקוד','לרוץ'],0,'me gusta mucho cocinar',{optsHe:true}),
+ C('האזנה','מה קרלוס חושב על בישול?',['הוא מאוד אוהב','הוא ממש לא אוהב','הוא די אוהב'],1,'A mí no me gusta nada.',{optsHe:true}),
+ C('האזנה','מה קרלוס עושה בשבתות?',['משחק כדורגל','הולך לקולנוע','מבשל'],0,'Juego al fútbol los sábados',{optsHe:true}),
+ C('האזנה','ומה בימי ראשון?',['הולך למוזיאון','הולך לקולנוע','הולך להרים'],1,'los domingos voy al cine',{optsHe:true}),
+ C('האזנה','איזה סרטים קרלוס אוהב?',['סרטי אימה','קומדיות'],1,'Me gustan las comedias.',{optsHe:true})];
+const SAMPLE='En mi tiempo libre yo gusto el cine. Me gusta los videojuegos y me encanta mucho cocinar. Los sábados jugo al tenis con mi hermano y los domingos juego fútbol. Mi hermana no le gusta el deporte.';
+const QUIZ=[
+ C('בוחן','Me ___ los videojuegos.',['gusta','gustan'],1),
+ C('בוחן','"אני אוהב/ת לרקוד":',['Yo gusto bailar.','Me gusta bailar.','Me gustan bailar.'],1),
+ C('בוחן','A mis padres ___ gusta viajar.',['les','los','le'],0),
+ C('בוחן','—No me gusta el café. —(גם אני לא)',['A mí también.','A mí tampoco.'],1),
+ C('בוחן','"אני מת/ה על ההרים":',['Me encanta la montaña.','Me encanta mucho la montaña.'],0),
+ C('בוחן','Yo ___ al tenis.',['jugo','juego'],1),
+ C('בוחן','"לנגן בפסנתר":',['tocar el piano','jugar el piano'],0),
+ C('בוחן','Nosotros ___ a la playa.',['vamos','vas','van'],0),
+ C('בוחן','"אני משחק/ת כדורסל":',['Juego baloncesto.','Juego al baloncesto.'],1),
+ C('בוחן','Me gusta el cine. ¿Y ___?',['tú','a ti'],1)];
+const CANDO=['לספר מה אני עושה בזמן הפנוי','לומר מה אני אוהב/ת ומה לא, עם gusta ו-gustan','לשאול אחרים מה הם אוהבים','להגיב: a mí también, a mí tampoco','לדבר על ספורט עם jugar','לומר לאן אני הולך/ת עם ir'];
+
+/* ---------------- state ---------------- */
+let srs=store.get('srs',{}), personal=store.get('personal',[]), cando=store.get('cando',[]);
+
+/* ---------------- text helpers ---------------- */
+const strip=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC');
+const clean=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»"…]/g,'').replace(/\s+/g,' ').trim();
+const WORD=/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)/;
+const HEB=/[֐-׿]/;
+function alts(es){
+  const out=[];
+  es.split(' / ').forEach(p=>{ p=p.trim();
+    if(p.includes('/')){ const [m,f]=p.split('/'); out.push(m); out.push(f.length<=2 ? (/[oe]$/.test(m)?m.slice(0,-1)+f:m+f) : f); }
+    else out.push(p); });
+  return out.map(x=>x.toLowerCase());
+}
+const vocabMap={};
+VOCAB.forEach((v,i)=>{ alts(v.es).forEach(a=>{ const k=clean(a).replace(/^(el|la) /,''); if(!k.includes(' ')) vocabMap[k]=i; }); });
+function lookup(w){ const k=w.toLowerCase(); if(k in vocabMap) return {he:VOCAB[vocabMap[k]].he,vocab:true}; if(k in GLOSS) return {he:GLOSS[k],vocab:false}; return null; }
+const isMine=w=>personal.some(p=>p.es===w.toLowerCase());
+function esWords(text){ return text.split(WORD).map((p,i)=> i%2 ? `<span class="w${isMine(p)?' mine':''}" data-w="${esc(p)}" tabindex="0" role="button">${esc(p)}</span>` : esc(p)).join(''); }
+function mixed(text){ return text.split(/\{([^}]+)\}/).map((p,i)=> i%2 ? `<span lang="es" class="es">${esWords(p)}</span>` : esc(p)).join(''); }
+const plainMixed=t=>t.replace(/[{}]/g,'');
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function toggle(el,val,cb){ el.querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===val); b.onclick=()=>{ el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); cb(b.dataset.v); }; }); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------------- speech ---------------- */
+const TTS='speechSynthesis' in window;
+let esVoice=null, voices=[];
+/* narrator recordings (ElevenLabs: Carolina, Jaime), keyed by lowercased text; anything else falls back to the device voice */
+const AUDIO={};
+/* the most natural voices first: neural/online (Edge), enhanced/premium (Apple), Google (Chrome) */
+function voiceScore(v){ let s=0; const n=v.name;
+  if(/natural|neural/i.test(n)) s+=60; else if(/online/i.test(n)) s+=40;
+  if(/premium|enhanced|mejorad/i.test(n)) s+=45;
+  if(/google/i.test(n)) s+=35;
+  if(/^es[-_]ES/i.test(v.lang)) s+=10; else if(/^es[-_](MX|US|419)/i.test(v.lang)) s+=5;
+  if(!v.localService) s+=3; return s; }
+const NATURAL=30;
+function pickVoice(){ try{
+  voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  const want=store.get('voice',null);
+  esVoice=voices.find(v=>v.name===want)||voices[0]||null;
+  renderVoices();
+}catch(e){} }
+function renderVoices(){
+  const sel=$('#voiceSel'); if(!sel) return;
+  if(!TTS||!voices.length){ $('#voiceBlk').hidden=!TTS; sel.hidden=true; $('#voiceTry').hidden=true; $('#voiceNote').textContent='לא נמצא קול בספרדית בדפדפן הזה. כדאי לפתוח את הקורס ב-Chrome או ב-Edge.'; return; }
+  sel.hidden=false; $('#voiceTry').hidden=false;
+  sel.innerHTML=voices.map(v=>`<option value="${esc(v.name)}"${esVoice&&v.name===esVoice.name?' selected':''}>${esc(v.name.replace(/^Microsoft /,'').replace(/ - .*$/,''))}${voiceScore(v)>=NATURAL?' · טבעי':''} (${esc(v.lang)})</option>`).join('');
+  $('#voiceNote').textContent = voiceScore(voices[0])>=NATURAL
+    ? 'המערכת בוחרת לבד את הקול הטבעי ביותר שיש בדפדפן. אפשר להחליף.'
+    : 'הקולות שמותקנים בדפדפן הזה בסיסיים ולכן נשמעים רובוטיים. לקול טבעי: פתחו את הקורס ב-Edge (קולות Natural) או ב-Chrome (Google español). באייפון או במק: הגדרות ← נגישות ← תוכן מוקרא ← קולות ← ספרדית, והורידו קול משופר.';
+}
+if(TTS){ pickVoice(); try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){} }
+let curAudio=null;
+function speak(text,opt){
+  opt=opt||{}; text=String(text); if(text.includes('/')) text=alts(text).join(', ');
+  return new Promise(res=>{
+    let fin=false; const end=()=>{if(!fin){fin=true;res();}};
+    const rec=AUDIO[String(text).trim().toLowerCase()];
+    if(rec){ try{
+      if(!opt.queue&&curAudio) curAudio.pause(); if(TTS) speechSynthesis.cancel();
+      const a=curAudio=new Audio(rec); a.onended=end;
+      const fallback=()=>{ if(curAudio===a&&!fin) synth(text,opt).then(end); };
+      a.onerror=fallback; a.play().catch(fallback); setTimeout(end,15000); return;
+    }catch(e){} }
+    synth(text,opt).then(end);
+  });
+}
+function synth(text,opt){
+  return new Promise(res=>{
+    if(!TTS){res();return;}
+    try{
+      const u=new SpeechSynthesisUtterance(text); u.lang=esVoice?esVoice.lang:'es-ES'; if(esVoice)u.voice=esVoice;
+      u.rate=opt.rate||(esVoice&&voiceScore(esVoice)>=NATURAL?1:0.9); u.pitch=opt.pitch||1;
+      let fin=false; const end=()=>{if(!fin){fin=true;res();}};
+      u.onend=end; u.onerror=end; setTimeout(end,1500+text.length*120);
+      if(!opt.queue) speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }catch(e){res();}
+  });
+}
+$('#voiceSel').onchange=e=>{ esVoice=voices.find(v=>v.name===e.target.value)||esVoice; store.set('voice',esVoice&&esVoice.name); synth('¡Hola! Me llamo Lucía. Encantada.',{}); };
+$('#voiceTry').onclick=()=>synth('¡Hola! Me llamo Lucía. Encantada.',{});
+
+/* ---------------- popover ---------------- */
+const pop=$('#pop');
+function openPop(elm){
+  const w=elm.dataset.w, info=lookup(w), mine=isMine(w);
+  pop.innerHTML=`<div class="pw"><b lang="es">${esc(w)}</b><button class="ib" type="button" data-say="${esc(w)}" aria-label="השמע">${IC.spk}</button></div>
+   <div class="muted">${info?esc(info.he):'אין תרגום למילה הזו ביחידה'}</div>
+   ${info&&info.vocab?'<div class="note">כבר ברשימת המילים של היחידה</div>':
+     info?(mine?'<div class="note">נוספה לחזרה שלך</div>':'<button class="btn pri" type="button" id="addW">הוספה לחזרה</button>'):''}`;
+  pop.hidden=false;
+  const r=elm.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+  let x=r.left+r.width/2-pw/2; x=Math.max(8,Math.min(x,innerWidth-pw-8));
+  let y=r.bottom+8; if(y+ph>innerHeight-8) y=r.top-ph-8;
+  pop.style.left=x+'px'; pop.style.top=Math.max(8,y)+'px';
+  speak(w);
+  const add=$('#addW'); if(add) add.onclick=()=>{ personal.push({es:w.toLowerCase(),he:info.he}); store.set('personal',personal); $$('.w').forEach(s=>{if(s.dataset.w.toLowerCase()===w.toLowerCase())s.classList.add('mine')}); openPop(elm); updateDue(); };
+}
+document.addEventListener('click',e=>{
+  const say=e.target.closest('[data-say]'); if(say && !say.closest('#pop .pw')){ speak(say.dataset.say); } else if(say){ speak(say.dataset.say); }
+  const w=e.target.closest('.w'); if(w){ e.stopPropagation(); openPop(w); return; }
+  if(!pop.hidden && !e.target.closest('#pop')) pop.hidden=true;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ pop.hidden=true; }
+  if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('w')){ e.preventDefault(); openPop(e.target); }
+});
+addEventListener('scroll',()=>{pop.hidden=true},{passive:true});
+
+function renderGoals(){
+  $('#goals').innerHTML=CANDO.map((c,i)=>`<label for="cd${i}"><input type="checkbox" id="cd${i}" ${cando.includes(i)?'checked':''}><span>${esc(c)}</span></label>`).join('');
+  $$('#goals input').forEach((inp,i)=>inp.onchange=()=>{ cando=inp.checked?[...new Set([...cando,i])]:cando.filter(x=>x!==i); store.set('cando',cando); });
+}
+
+/* ---------------- word engine ----------------
+   New words are learned 5 at a time: meet → match → recognise → recall.
+   Answers are graded automatically and drive the spaced repetition; learners never rate themselves. */
+const DAYS=[0,1,3,7,14,30], DAY=864e5;
+const cards=()=>VOCAB.map((v,i)=>({id:'v'+i,...v})).concat(personal.map(p=>({id:'p:'+p.es,es:p.es,he:p.he,cat:'מהתמלול',lesson:-1})));
+const st=id=>srs[id]||{box:0,due:0,seen:false};
+const waiting=c=>!st(c.id).seen && (c.lesson===-1 || done.has('l'+(c.lesson+1)));
+const dueNow=()=>{ const now=Date.now(); return cards().filter(c=>{const s=st(c.id);return s.seen&&s.due<=now;}); };
+const dots=b=>`<span class="dots" aria-label="רמת ידיעה ${b} מתוך 5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'f':''}"></i>`).join('')}</span>`;
+const isPhrase=c=>!c.es.includes('/')&&/\s/.test(c.es.replace(/^(el|la) /,'').replace(/…/g,'').trim());
+const CONF={"ver la tele": "ver series", "ver series": "ver la tele", "bailar": "cantar", "cantar": "bailar", "pasear": "viajar", "viajar": "pasear", "nadar": "correr", "correr": "nadar", "tocar la guitarra": "sacar fotos", "sacar fotos": "dibujar", "dibujar": "sacar fotos", "me gusta": "me gustan", "me gustan": "me gusta", "le gusta": "les gusta", "les gusta": "le gusta", "nos gusta": "me gusta", "a mí también": "a mí tampoco", "a mí tampoco": "a mí también", "a mí sí": "a mí no", "a mí no": "a mí sí", "mucho": "bastante", "bastante": "mucho", "el baloncesto": "el tenis", "el tenis": "el baloncesto", "el equipo": "el partido", "el partido": "el equipo", "la piscina": "la playa", "la playa": "la piscina", "el parque": "la montaña", "la montaña": "el parque", "el museo": "el concierto", "el concierto": "el museo", "voy": "vas", "vas": "vamos", "vamos": "voy"};
+function distractors(c,n){
+  const all=cards().filter(x=>x.id!==c.id && x.he!==c.he && x.es!==c.es);
+  const conf=CONF[c.es]?all.filter(x=>x.es===CONF[c.es]):[];
+  const pool=conf.concat(shuffle(all.filter(x=>x.lesson===c.lesson)),shuffle(all.filter(x=>x.lesson!==c.lesson)));
+  const out=[]; for(const x of pool){ if(out.length>=n)break; if(!out.includes(x)) out.push(x); } return out;
+}
+const spkBtn=(t,cls)=>`<button class="ib${cls?' '+cls:''}" type="button" data-say="${esc(t)}" aria-label="השמעה">${IC.spk}</button>`;
+function chunk(a){ const g=Math.ceil(a.length/5), out=[]; let k=0; for(let i=0;i<g;i++){ const n=Math.ceil((a.length-k)/(g-i)); out.push(a.slice(k,k+n)); k+=n; } return out; }
+
+/* runs a list of tasks one by one; a missed question is asked once more,
+   before the end of its word group (or at the end of the list) */
+function session(root,tasks,opts){
+  let i=0; const errs={}; const token={}; root._s=token;
+  function next(){
+    if(root._s!==token) return;
+    if(i>=tasks.length){ opts.done(errs); return; }
+    const t=tasks[i++];
+    if(opts.bar) opts.bar.style.width=((i-1)/tasks.length*100)+'%';
+    if(!t.silent) root.innerHTML=`<div class="rhead"><span class="eyebrow">${esc(t.stage)}</span>${opts.count?`<span class="cnt">${i} / ${tasks.length}</span>`:''}</div>${opts.bar?'':`<div class="thin"><i style="width:${(i-1)/tasks.length*100}%"></i></div>`}<div class="tk"></div>`;
+    if(!t.silent) scrollTo({top:0});
+    let called=false;
+    t.run(t.silent?null:root.querySelector('.tk'),ok=>{
+      if(called||root._s!==token) return; called=true;
+      if(t.word||t.item){
+        if(!ok){
+          if(t.word) errs[t.word.id]=(errs[t.word.id]||0)+1;
+          if(!t.retry){
+            let at=tasks.length;
+            if(t.grp!=null){ const k=tasks.findIndex((x,j)=>j>=i&&x.cp&&x.grp===t.grp); if(k>=0) at=k; }
+            tasks.splice(at,0,Object.assign({},t,{retry:true,stage:t.stage+' · שוב'}));
+          }
+        }
+        if(opts.onAnswer) opts.onAnswer(t,ok);
+      }
+      next();
+    },errs);
+  }
+  next();
+}
+function feedback(el,ok,msg,cb,warn,okEx){
+  const f=el.querySelector('.rfb'), a=el.querySelector('.ract');
+  if(ok&&!warn){ f.innerHTML=`<div class="fb ok">נכון!${okEx?` <span class="muted">${esc(okEx)}</span>`:''}</div>`; setTimeout(()=>cb(true),okEx?1700:700); return; }
+  f.innerHTML=`<div class="fb ${warn?'warn':'bad'}">${msg}</div>`;
+  a.innerHTML=`<button class="btn pri" type="button" data-n>המשך</button>`;
+  const nb=a.querySelector('[data-n]'); nb.focus({preventScroll:true}); nb.onclick=()=>cb(ok);
+}
+const answerHtml=c=>`<b lang="es" class="es">${esc(c.es)}</b> = ${esc(c.he)}`;
+
+/* on-screen keys for letters many keyboards lack */
+const KEYS=['á','é','í','ó','ú','ñ','ü','¿','¡'];
+const keyBar=()=>`<div class="keys" dir="ltr" role="group" aria-label="אותיות מיוחדות">${KEYS.map(k=>`<button type="button" class="key" tabindex="-1" data-ins="${k}" aria-label="הוספת ${k}">${k}</button>`).join('')}</div>`;
+document.addEventListener('mousedown',e=>{ if(e.target.closest('.key')) e.preventDefault(); });
+document.addEventListener('click',e=>{
+  const k=e.target.closest('[data-ins]'); if(!k) return;
+  const inp=k.closest('.tk,.runner')?.querySelector('input[type=text]:not(:disabled)'); if(!inp) return;
+  const a=inp.selectionStart??inp.value.length, b=inp.selectionEnd??a;
+  inp.value=inp.value.slice(0,a)+k.dataset.ins+inp.value.slice(b);
+  inp.focus({preventScroll:true}); inp.setSelectionRange(a+1,a+1);
+});
+/* task: meet the word */
+function tIntro(el,c,cb){
+  el.innerHTML=`<div class="lc"><div class="cat">${esc(c.cat)}</div>
+    <div class="row c"><div class="big" lang="es" dir="ltr">${esc(c.es)}</div>${spkBtn(c.es,'lg')}</div>
+    <div class="mean">${esc(c.he)}</div>
+    ${c.ex?`<div class="exs"><span class="row c"><span lang="es" dir="ltr">${esc(c.ex)}</span>${spkBtn(c.ex)}</span><small>${esc(c.exHe||'')}</small></div>`:''}
+    ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}
+    <button class="btn pri" type="button" data-n>הבא</button></div>`;
+  speak(c.es);
+  const b=el.querySelector('[data-n]'); b.focus({preventScroll:true}); b.onclick=()=>cb(true);
+}
+/* task: match pairs */
+function tMatch(el,words,cb){
+  const L=shuffle(words), R=shuffle(words); let sel=null, left=words.length;
+  el.innerHTML=`<p class="muted c" style="margin-bottom:14px">לחצו על מילה בספרדית ועל התרגום שלה</p>
+    <div class="match"><div class="mcol">${L.map(w=>`<button class="mt" type="button" lang="es" data-id="${w.id}" data-side="es">${esc(w.es)}</button>`).join('')}</div>
+    <div class="mcol">${R.map(w=>`<button class="mt" type="button" data-id="${w.id}" data-side="he">${esc(w.he)}</button>`).join('')}</div></div>`;
+  el.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{
+    if(b.disabled) return;
+    if(b.dataset.side==='es') speak(words.find(w=>w.id===b.dataset.id).es);
+    if(!sel||sel.dataset.side===b.dataset.side){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
+    if(sel.dataset.id===b.dataset.id){ [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true;}); sel=null; if(--left===0) setTimeout(()=>cb(true),500); }
+    else { const a=sel; [a,b].forEach(x=>x.classList.add('bad')); setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad','sel')),550); sel=null; }
+  });
+}
+/* task: choose — listen (audio → Hebrew), read (Spanish → Hebrew), he2es (Hebrew → Spanish) */
+function tPick(el,c,mode,cb){
+  const opts=shuffle([c,...distractors(c,3)]), toEs=mode==='he2es';
+  const prompt= mode==='listen' ? `<div class="row c">${spkBtn(c.es,'xl')}</div><p class="muted c">מה שמעתם?</p>`
+    : mode==='read' ? `<div class="row c"><div class="big" lang="es" dir="ltr">${esc(c.es)}</div>${spkBtn(c.es)}</div><p class="muted c">מה הפירוש?</p>`
+    : `<div class="big he">${esc(c.he)}</div><p class="muted c">איך אומרים בספרדית?</p>`;
+  el.innerHTML=`<div class="rq">${prompt}<div class="choices">${opts.map((o,k)=>`<button class="choice" type="button" ${toEs?'lang="es"':''} data-k="${k}">${esc(toEs?o.es:o.he)}</button>`).join('')}</div></div><div class="rfb"></div><div class="ract"></div>`;
+  if(mode==='listen') speak(c.es);
+  el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const ok=opts[+b.dataset.k].id===c.id;
+    el.querySelectorAll('.choice').forEach((x,j)=>{x.disabled=true; if(opts[j].id===c.id) x.classList.add('ok');});
+    if(!ok) b.classList.add('bad');
+    if(toEs||!ok) speak(c.es);
+    feedback(el,ok,answerHtml(c),cb);
+  });
+}
+/* task: type the Spanish word, with letter-by-letter hints */
+function tType(el,c,cb){
+  const ans=alts(c.es), first=ans[0].replace(/^(el|la) /,''); let hints=0;
+  el.innerHTML=`<div class="rq"><div class="big he">${esc(c.he)}</div><p class="muted c">כתבו בספרדית</p>
+    <form class="typein"><input type="text" lang="es" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="התשובה בספרדית"><button class="btn pri" type="submit">בדיקה</button></form>${keyBar()}
+    <div class="row c"><button class="btn link small" type="button" data-hint>רמז: האות הבאה</button><span class="hintline" lang="es" dir="ltr"></span></div></div><div class="rfb"></div><div class="ract"></div>`;
+  const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
+  el.querySelector('[data-hint]').onclick=()=>{ hints=Math.min(first.length,hints+1); el.querySelector('.hintline').textContent=first.slice(0,hints)+(hints<first.length?'…':''); };
+  el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
+    const v=clean(inp.value); if(!v) return;
+    const as=ans.flatMap(a=>[a,a.replace(/^(el|la) /,'')]).map(clean);
+    const ok=as.includes(v), near=!ok&&as.map(strip).includes(strip(v));
+    inp.disabled=true; inp.classList.add(ok?'ok':near?'warn':'bad'); speak(c.es);
+    feedback(el,ok||near, near?`כמעט! שימו לב לסימנים: <b lang="es" class="es">${esc(c.es)}</b>`:`התשובה: ${answerHtml(c)}`, cb, near);
+  };
+}
+/* task: put the words of a phrase in order */
+function tOrder(el,c,cb){
+  const words=c.es.split(' '), pool=shuffle(words.map((w,i)=>({w,i}))); const ans=[];
+  el.innerHTML=`<div class="rq"><div class="big he">${esc(c.he)}</div><p class="muted c">סדרו את המילים</p><div class="line" dir="ltr"></div><div class="pool" dir="ltr"></div></div><div class="rfb"></div><div class="ract"></div>`;
+  const line=el.querySelector('.line'), pl=el.querySelector('.pool');
+  function draw(){
+    line.innerHTML=ans.map((x,k)=>`<button class="wchip" type="button" lang="es" data-a="${k}">${esc(x.w)}</button>`).join('');
+    pl.innerHTML=pool.map((x,k)=>ans.includes(x)?`<span class="wchip ghost" lang="es">${esc(x.w)}</span>`:`<button class="wchip" type="button" lang="es" data-p="${k}">${esc(x.w)}</button>`).join('');
+    pl.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ ans.push(pool[+b.dataset.p]); draw(); if(ans.length===words.length) check(); });
+    line.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ ans.splice(+b.dataset.a,1); draw(); });
+  }
+  function check(){
+    const ok=ans.map(x=>x.w).join(' ')===c.es;
+    el.querySelectorAll('.wchip').forEach(b=>b.disabled=true); line.classList.add(ok?'ok':'bad'); speak(c.es);
+    feedback(el,ok,`התשובה: ${answerHtml(c)}`,cb);
+  }
+  draw();
+}
+const recallTask=c=>(el,cb)=>(isPhrase(c)?tOrder:tType)(el,c,cb);
+function learnTasks(words){
+  const T=words.map(c=>({stage:'הכרות',run:(el,cb)=>tIntro(el,c,cb)}));
+  if(words.length>=3) T.push({stage:'זוגות',run:(el,cb)=>tMatch(el,words,cb)});
+  shuffle(words).forEach((c,k)=>T.push({stage:k%2?'מה הפירוש':'מה שמעתם',word:c,run:(el,cb)=>tPick(el,c,k%2?'read':'listen',cb)}));
+  shuffle(words).forEach(c=>T.push({stage:'עכשיו אתם',word:c,run:recallTask(c)}));
+  return T;
+}
+/* in review, a well-known word gets a harder question */
+function reviewTask(c){
+  const b=st(c.id).box;
+  if(b<=1){ const m=Math.random()<.5?'listen':'read'; return {stage:'חזרה',word:c,rv:true,run:(el,cb)=>tPick(el,c,m,cb)}; }
+  if(b<=3) return {stage:'חזרה',word:c,rv:true,run:(el,cb)=>tPick(el,c,'he2es',cb)};
+  return {stage:'חזרה',word:c,rv:true,run:recallTask(c)};
+}
+function commitLearn(words,errs){
+  const now=Date.now();
+  words.forEach(c=>{ const e=errs[c.id]||0; srs[c.id]={seen:true,box:e?0:1,due:now+(e?10*60e3:DAY)}; });
+  store.set('srs',srs); updateDue();
+}
+function commitReview(t,ok){
+  if(t.retry) return;
+  const s=st(t.word.id), now=Date.now(); s.seen=true;
+  if(ok){ s.box=Math.min(5,s.box+1); s.due=now+DAYS[s.box]*DAY; } else { s.box=Math.max(0,s.box-2); s.due=now+10*60e3; }
+  srs[t.word.id]=s; store.set('srs',srs); updateDue();
+}
+const learnedList=(g,errs)=>`<div class="learned">${g.map(c=>`<div class="lw">${spkBtn(c.es)}<span lang="es" dir="ltr">${esc(c.es)}</span><small>${esc(c.he)}</small>${errs&&errs[c.id]?'<em>שוב היום</em>':''}</div>`).join('')}</div>`;
+
+function renderWordList(){
+  const cs=cards(), cats=[...new Set(cs.map(c=>c.cat))];
+  $('#wordList').innerHTML=cats.map(cat=>`<div class="wcat"><h3>${esc(cat)}</h3><div class="wgrid">${cs.filter(c=>c.cat===cat).map(c=>`<div class="wi"><button class="ib" type="button" data-say="${esc(c.es)}" aria-label="השמע ${esc(c.es)}">${IC.spk}</button><span class="txt"><span lang="es" dir="ltr" style="text-align:right">${esc(c.es)}</span><small>${esc(c.he)}</small></span>${dots(st(c.id).box)}</div>`).join('')}</div></div>`).join('');
+}
+
+/* ---------------- one-question-at-a-time runner ---------------- */
+function runner(root, items, cfg){
+  let i=0; const res=[];
+  function show(){
+    if(i>=items.length){ cfg.done(res, restart); return; }
+    const it=items[i], he=HEB.test(it.q);
+    const say=it.say?`<button class="ib lg" type="button" data-say="${esc(it.say)}" aria-label="השמעה">${IC.spk}</button>`:'';
+    let body;
+    if(it.type==='fill' && it.q.includes('___')) body=`<div class="sent" lang="es">${esc(it.q).replace('___','<input type="text" id="rin" autocomplete="off" spellcheck="false" aria-label="השלמה">')}</div>${it.hint?`<div class="hint">(${esc(it.hint)})</div>`:''}`;
+    else if(it.type==='fill') body=`<div class="qhe">${esc(it.q)}</div><input type="text" id="rin" class="wide" lang="es" autocomplete="off" spellcheck="false" aria-label="התשובה בספרדית" placeholder="en español…">`;
+    else body=`${say}<div class="${he?'qhe':'sent'}" ${he?'':'lang="es"'}>${esc(it.q)}</div><div class="choices">${it.opts.map((o,k)=>`<button type="button" class="choice" ${it.optsHe||HEB.test(o)?'':'lang="es"'} data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+    root.innerHTML=`<div class="rhead"><span class="eyebrow">${esc(it.set)}</span><span class="cnt">${i+1} / ${items.length}</span></div>
+      <div class="thin"><i style="width:${i/items.length*100}%"></i></div>
+      <div class="rq">${body}</div>
+      <div class="rfb" data-rfb></div>
+      <div class="ract" data-ract>${it.type==='fill'?'<button class="btn pri" type="button" data-chk>בדיקה</button>':''}</div>`;
+    if(it.say) speak(it.say);
+    if(it.type==='fill'){
+      const inp=root.querySelector('#rin'); setTimeout(()=>inp.focus({preventScroll:true}),0);
+      const check=()=>{ const v=clean(inp.value); if(!v) return;
+        const ok=it.a.map(clean).includes(v), near=!ok&&it.a.map(a=>strip(clean(a))).includes(strip(v));
+        inp.disabled=true; inp.classList.add(ok?'ok':near?'warn':'bad');
+        answered(ok||near, ok?'נכון. '+it.ex : near?'כמעט: שימו לב לסימני ההטעמה. '+it.a[0] : 'התשובה: '+it.a[0]+'. '+it.ex, ok?'ok':near?'warn':'bad'); };
+      root.querySelector('[data-chk]').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } };
+    } else {
+      root.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+        const k=+b.dataset.k, ok=k===it.a;
+        if(cfg.instant){
+          root.querySelectorAll('.choice').forEach((x,j)=>{x.disabled=true; if(j===it.a)x.classList.add('ok');});
+          if(!ok) b.classList.add('bad');
+          answered(ok,(ok?'נכון. ':'')+it.ex,ok?'ok':'bad');
+        } else {
+          b.classList.add('sel'); root.querySelectorAll('.choice').forEach(x=>x.disabled=true);
+          res.push({it,ok,pick:k}); setTimeout(()=>{i++;show();},260);
+        }
+      });
+    }
+  }
+  function answered(ok,msg,cls){
+    res.push({it:items[i],ok:!!ok});
+    root.querySelector('[data-rfb]').innerHTML=`<div class="fb ${cls}">${esc(msg)}</div>`;
+    root.querySelector('[data-ract]').innerHTML=`<button class="btn pri" type="button" data-next>${i<items.length-1?'הבא':'סיום'}</button>`;
+    const nb=root.querySelector('[data-next]'); nb.focus({preventScroll:true}); nb.onclick=()=>{i++;show();};
+  }
+  function restart(newItems){ items=newItems||items; i=0; res.length=0; show(); }
+  show();
+}
+function summary(root,res,restart,all,extraHtml){
+  const c=res.filter(r=>r.ok).length, wrong=res.filter(r=>!r.ok).map(r=>r.it);
+  const sets=[...new Set(all.map(x=>x.set))];
+  root.innerHTML=`<div class="done-sum"><div class="big">${c}<span class="muted" style="font-size:1.3rem">/${res.length}</span></div>
+    <div class="sumrows">${sets.map(s=>{const rs=res.filter(r=>r.it.set===s);return rs.length?`<div><span>${esc(s)}</span><b>${rs.filter(r=>r.ok).length}/${rs.length}</b></div>`:''}).join('')}</div>
+    ${extraHtml||''}
+    <div class="row" style="justify-content:center">${wrong.length?`<button class="btn pri" type="button" data-wrong>שוב, רק הטעויות (${wrong.length})</button>`:''}<button class="btn" type="button" data-again>מההתחלה</button></div></div>`;
+  const w=root.querySelector('[data-wrong]'); if(w) w.onclick=()=>restart(wrong);
+  root.querySelector('[data-again]').onclick=()=>restart(all);
+}
+
+let pLesson=-1;
+/* ---------------- exercise tasks (same look as the word tasks) ---------------- */
+function tItem(el,it,cb){
+  const he=HEB.test(it.q);
+  let body;
+  if(it.type==='fill'){
+    const inp=`<input type="text" lang="es" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="התשובה בספרדית"`;
+    body = it.q.includes('___')
+      ? `<div class="sent" lang="es">${esc(it.q).replace('___',inp+'>')}</div>${it.hint?`<div class="hint">(${esc(it.hint)})</div>`:''}`
+      : `<div class="qhe">${esc(it.q)}</div>${inp} class="wide" placeholder="en español…">`;
+    body=`<form class="rq">${body}${keyBar()}<button class="btn pri" type="submit">בדיקה</button></form>`;
+  } else {
+    body=`<div class="rq">${it.say?`<div class="row c">${spkBtn(it.say,'xl')}</div>`:''}<div class="${he?'qhe':'sent'}" ${he?'':'lang="es"'}>${esc(it.q)}</div>
+      <div class="choices">${it.opts.map((o,k)=>`<button type="button" class="choice" ${it.optsHe||HEB.test(o)?'':'lang="es"'} data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+  }
+  el.innerHTML=body+`<div class="rfb"></div><div class="ract"></div>`;
+  if(it.say) speak(it.say);
+  if(it.type==='fill'){
+    const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
+    el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
+      const v=clean(inp.value); if(!v) return;
+      const ok=it.a.map(clean).includes(v), near=!ok&&it.a.map(a=>strip(clean(a))).includes(strip(v));
+      inp.disabled=true; el.querySelector('[type=submit]').hidden=true; inp.classList.add(ok?'ok':near?'warn':'bad');
+      feedback(el,ok||near, near?`כמעט! שימו לב לסימנים: <b lang="es" class="es">${esc(it.a[0])}</b>`:`התשובה: <b lang="es" class="es">${esc(it.a[0])}</b>. ${esc(it.ex||'')}`, cb, near, it.ex);
+    };
+  } else {
+    el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+      const ok=+b.dataset.k===it.a;
+      el.querySelectorAll('.choice').forEach((x,j)=>{x.disabled=true; if(j===it.a) x.classList.add('ok');});
+      if(!ok) b.classList.add('bad');
+      feedback(el,ok,esc(it.ex||''),cb,false,it.ex);
+    });
+  }
+}
+/* dictation: hear it, type it (digits or letters), with an optional "show text" */
+function tDict(el,d,cb){
+  el.innerHTML=`<form class="rq"><div class="row c">${spkBtn(d.say,'xl')}</div><p class="muted c">${esc(d.prompt)}</p>
+    <input type="text" class="wide" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" ${d.digits?'inputmode="numeric"':'lang="es"'} aria-label="${esc(d.prompt)}">
+    ${d.digits?'':keyBar()}<button class="btn pri" type="submit">בדיקה</button>
+    <div class="row c"><button class="btn link small" type="button" data-show>אי אפשר להאזין? הצג טקסט</button><span class="hintline" lang="es" dir="ltr"></span></div></form><div class="rfb"></div><div class="ract"></div>`;
+  speak(d.say,{rate:d.rate||.85});
+  const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
+  el.querySelector('[data-show]').onclick=e=>{ e.target.hidden=true; el.querySelector('.hintline').textContent=d.say; };
+  el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
+    const raw=clean(inp.value); if(!raw) return;
+    let v=raw;
+    if(d.digits){
+      v=raw.replace(/\D/g,'');
+      if(!v){
+        // the number written as a word: right answer, but this exercise wants digits
+        if(strip(raw)===strip(clean(d.say))){
+          inp.disabled=true; el.querySelector('[type=submit]').hidden=true; inp.classList.add('warn');
+          feedback(el,true,`נכון, זה <b lang="es" class="es">${esc(d.say)}</b>! כאן כותבים בספרות: <b>${esc(d.a)}</b>`,cb,true);
+        } else el.querySelector('.rfb').innerHTML=`<div class="fb warn">כאן כותבים בספרות, למשל 7 ולא siete.</div>`;
+        return;
+      }
+    }
+    const ok=v===d.a, near=!ok&&strip(v)===strip(d.a);
+    inp.disabled=true; el.querySelector('[type=submit]').hidden=true; inp.classList.add(ok?'ok':near?'warn':'bad');
+    feedback(el,ok||near, near?`כמעט! חסר סימן: <b lang="es" class="es">${esc(d.a)}</b>`:`שמעתם: <span lang="es" class="es">${esc(d.say)}</span> → <b lang="es" class="es">${esc(d.a)}</b>`, cb, near);
+  };
+}
+const itemTask=it=>({stage:it.set,item:true,run:(el,cb)=>tItem(el,it,cb)});
+const dictTask=(d,stage)=>({stage,item:true,run:(el,cb)=>tDict(el,d,cb)});
+
+const PROMPTS=[['¿Qué haces en tu tiempo libre?','Escucho música y hago deporte.'],['¿Te gusta el fútbol?','No, no me gusta nada.'],['¿Qué música te gusta?','Me gusta mucho el pop.'],['¿Practicas algún deporte?','Sí, juego al tenis los sábados.'],['¿Qué te gusta hacer los domingos?','Me encanta pasear por el parque.']];
+const CHAT=[['ai','¿Qué te gusta hacer en tu tiempo libre?','מה אתה אוהב לעשות בזמן הפנוי?'],['me','Me gusta mucho leer y viajar.',''],['ai','¡A mí también! ¿Te gusta el fútbol?','גם אני! אתה אוהב כדורגל?'],['me','No, no me gusta nada. ¿Y a ti?',''],['ai','Me encanta. Juego los domingos con mis amigos.','אני מת עליו. אני משחק בימי ראשון עם החברים שלי.']];
+
+/* ================= app shell: "today" home + focused sessions ================= */
+const SESSIONS=[
+ {id:'l1',kind:'lesson',li:0,t:'שיעור 1',es:LESSONS[0].es,he:LESSONS[0].he},
+ {id:'l2',kind:'lesson',li:1,t:'שיעור 2',es:LESSONS[1].es,he:LESSONS[1].he},
+ {id:'l3',kind:'lesson',li:2,t:'שיעור 3',es:LESSONS[2].es,he:LESSONS[2].he},
+ {id:'wrap',kind:'wrap',t:'משימות סיכום',he:'האזנה · כתיבה · דיבור'},
+ {id:'quiz',kind:'quiz',t:'בוחן יחידה',he:'7 מתוך 10 פותחים את יחידה 9'}];
+/* each lesson's video in clips; after each clip, the words from it (indexes into the lesson's words) */
+const SEGS=[
+ [{to:80,w:[0, 17, 1, 8, 3, 5, 9]},{to:160,w:[2, 18, 16, 19]},{to:230,w:[4, 10]},{to:290,w:[11, 12]},{to:380,w:[6, 7, 13, 14, 15]}],
+ [{to:80,w:[3, 8, 15, 7, 1, 9, 11]},{to:160,w:[0, 2]},{to:230,w:[4, 5, 6]},{to:290,w:[10]},{to:360,w:[12, 13, 14]}],
+ [{to:80,w:[0, 2, 5, 4, 15]},{to:160,w:[1, 3]},{to:230,w:[13, 14, 6, 7, 8, 9]},{to:290,w:[11, 12]},{to:360,w:[16, 17, 10]}]];
+const BOARD=[null, "gustar", "jugar · ir"];
+const NOUN=[{"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}];
+const lessonWords=li=>cards().filter(c=>c.lesson===li);
+const segFrom=(li,k)=>k?SEGS[li][k-1].to:0;
+
+/* progress */
+if(store.get('done2',null)===null){ const old=new Set(store.get('done',[])), d=[];
+  ['1','2','3'].forEach(n=>{ if(old.has('practice'+n)) d.push('l'+n); });
+  if(old.has('listen')&&old.has('write')) d.push('wrap'); if(old.has('quiz')) d.push('quiz'); store.set('done2',d); }
+const done=new Set(store.get('done2',[]));
+let pos=store.get('pos',{});
+function markDone(id){ done.add(id); store.set('done2',[...done]); delete pos[id]; store.set('pos',pos); logToday(id); }
+const today=()=>new Date().toISOString().slice(0,10);
+function logToday(what){ const d=today(); let days=store.get('days',[]); if(!days.includes(d)){ days.push(d); store.set('days',days.slice(-60)); }
+  const t=store.get('today',{d:'',ids:[]}); if(t.d!==d){ t.d=d; t.ids=[]; } if(what&&!t.ids.includes(what)) t.ids.push(what); store.set('today',t); }
+const doneToday=id=>{ const t=store.get('today',{d:'',ids:[]}); return t.d===today()&&t.ids.includes(id); };
+function streak(){ const days=new Set(store.get('days',[])); let n=0; const d=new Date(); if(!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while(days.has(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); } return n; }
+function updateDue(){}
+
+/* time estimates, in minutes */
+function sessionMins(s){
+  if(s.kind==='lesson'){ const k=pos[s.id]||0, segs=SEGS[s.li]; let sec=0;
+    for(let j=k;j<segs.length;j++) sec+=segs[j].to-segFrom(s.li,j);
+    sec+=lessonWords(s.li).filter(c=>!st(c.id).seen).length*40+exTasks(s.li).length*15; return Math.max(2,Math.round(sec/60)); }
+  if(s.kind==='wrap') return 12; return 5; }
+const reviewCount=()=>dueNow().length+Math.min(5,cards().filter(waiting).length);
+const reviewMins=()=>Math.max(1,Math.round((Math.min(12,dueNow().length)*8+Math.min(5,cards().filter(waiting).length)*40)/60));
+function sessionSub(s){
+  if(done.has(s.id)) return 'הושלם';
+  if(s.kind==='lesson'&&pos[s.id]) return `ממשיכים מקטע ${pos[s.id]+1} מתוך ${SEGS[s.li].length}`;
+  return s.he||''; }
+
+/* ---------- home ---------- */
+function showHome(){
+  stopFocus();
+  $('#focus').hidden=true; $('#home').hidden=false; document.title='Unidad 8 · Tiempo libre';
+  const h=new Date().getHours(), greet=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  const items=[], rc=reviewCount(), next=SESSIONS.find(s=>!done.has(s.id));
+  if(rc) items.push({go:'review',ic:'rep',t:`חזרה על ${rc} מילים`,m:reviewMins()});
+  else if(doneToday('review')) items.push({go:'review',ic:'rep',t:'חזרה יומית',m:0,ok:true});
+  SESSIONS.filter(s=>doneToday(s.id)).forEach(s=>items.push({go:s.id,ic:'ok',t:s.t+(s.es?` · <span class="es" lang="es">${esc(s.es)}</span>`:''),m:0,ok:true}));
+  if(next){ items.push({go:next.id,ic:'play',t:next.t+(next.es?` · <span class="es" lang="es">${esc(next.es)}</span>`:''),sub:sessionSub(next),m:sessionMins(next)});
+    const after=SESSIONS[SESSIONS.indexOf(next)+1]; if(after&&items.filter(i=>!i.ok).length<2) items.push({go:after.id,ic:'later',t:after.t+(after.es?` · <span class="es" lang="es">${esc(after.es)}</span>`:''),sub:'אם יש זמן',m:sessionMins(after),later:true}); }
+  const todo=items.filter(i=>!i.ok&&!i.later), mins=todo.reduce((a,i)=>a+i.m,0);
+  const first=items.find(i=>!i.ok);
+  $('#hGreet').textContent=greet;
+  $('#hSub').textContent=todo.length?`התוכנית להיום · בערך ${mins} דקות`:next?'סיימתם את מה שתוכנן להיום. אפשר להמשיך אם בא לכם.':'סיימתם את היחידה';
+  $('#hPlan').innerHTML=items.map(i=>`<button class="task${i.ok?' ok':''}${i===first?' cur':''}${i.later?' later':''}" type="button" data-go="${i.go}">
+     <span class="tdot">${i.ok?IC.check:i===first?IC.play:''}</span><span class="tt"><span>${i.t}</span>${i.sub?`<small>${esc(i.sub)}</small>`:''}</span><span class="tm">${i.ok?'':i.m+' ד׳'}</span></button>`).join('')
+     +(!next&&!rc?`<div class="task"><span class="tdot">${IC.play}</span><span class="tt"><span>יחידה 9</span><small>בקרוב</small></span></div>`:'');
+  if(!first){ $('#hGo').hidden=false; $('#hGo').dataset.go='l1'; $('#hGo').textContent='לעבור שוב על שיעור 1'; }
+  else { $('#hGo').hidden=false; }
+  if(first){ $('#hGo').dataset.go=first.go; $('#hGo').textContent=first.go==='review'?'מתחילים בחזרה':done.size||pos[first.go]||rc?'ממשיכים':'מתחילים'; }
+  const seen=cards().filter(c=>c.lesson>=0&&st(c.id).seen).length, total=VOCAB.length, sk=streak();
+  $('#hStats').innerHTML=`<div><b>${sk}</b><span>${sk===1?'יום ברצף':'ימים ברצף'}</span></div><div><b>${seen}<small>/${total}</small></b><span>מילים</span></div><div><b>${done.size}<small>/${SESSIONS.length}</small></b><span>שלבים</span></div>`;
+  $('#hPath').innerHTML=SESSIONS.map((s,i)=>{ const cur=s===next, d=done.has(s.id);
+    return `<button class="prow${d?' done':''}${cur?' cur':''}" type="button" data-go="${s.id}"><span class="pn">${d?IC.check:i+1}</span><span class="pt"><span>${esc(s.t)}${s.es?` · <span class="es" lang="es">${esc(s.es)}</span>`:''}</span><small>${esc(sessionSub(s))}</small></span><span class="pm">${d?'':sessionMins(s)+' ד׳'}</span></button>`; }).join('');
+  renderWordList();
+  scrollTo({top:0});
+}
+
+/* ---------- focus shell ---------- */
+let focusId=null;
+function openFocus(title,ref){
+  pop.hidden=true; $('#home').hidden=true; $('#focus').hidden=false;
+  $('#fTitle').innerHTML=title; $('#fProg').style.width='0%'; $('#fProgW').hidden=false;
+  $('#fRefBtn').hidden=!ref; $('#fRef').hidden=true; if(ref){ $('#fRefBtn').textContent=ref.name; $('#fRef').innerHTML=ref.html; }
+  scrollTo({top:0});
+}
+function stopFocus(){ const r=$('#fRun'); if(r){ r._s=null; r.innerHTML=''; } try{speechSynthesis.cancel()}catch(e){} if(curAudio) curAudio.pause(); }
+$('#fClose').onclick=showHome;
+$('#fRefBtn').onclick=()=>{ $('#fRef').hidden=!$('#fRef').hidden; };
+function run(tasks,opts){ session($('#fRun'),tasks,Object.assign({bar:$('#fProg')},opts)); }
+
+/* ---------- video clip ---------- */
+function tClip(el,li,k,cb){
+  const v=VIDEOS[li], from=segFrom(li,k), to=SEGS[li][k].to, n=SEGS[li].length;
+  const lines=v.lines.filter(l=>l.t>=from&&l.t<to);
+  let t=from, playing=false, timer=null, last=-1, lastTick=0, ended=false, subs=store.get('subs','src');
+  const SUBS={src:'כתוביות',both:'+ תרגום',off:'בלי כתוביות'};
+  el.innerHTML=`<div class="clip">
+    <div class="stage"><span class="mock">כאן ייכנס הסרטון שתקליט · קטע ${k+1} מתוך ${n}</span>
+      <div class="sc"><div class="chap"></div><div class="slide es" lang="es"></div><button class="big" type="button" data-pp aria-label="נגן">${IC.bigplay}</button></div>
+      <div class="cap"></div></div>
+    <div class="cctl"><button class="ib" type="button" data-pp aria-label="נגן">${IC.play}</button>
+      <div class="cbar" role="progressbar" aria-label="מיקום בקטע"><i></i></div><span class="time"></span></div>
+    <div class="ctools"><button class="tog" type="button" data-subs></button><button class="tog" type="button" data-tx aria-expanded="false">תמלול</button></div>
+    <div class="sheet" hidden>${lines.map((l,j)=>`<div class="ln" data-j="${j}"><button class="tm" type="button" data-t="${l.t}">${fmt(l.t-from)}</button><div>${l.es?`<span class="who">${esc(l.who)}</span><span lang="es" class="es" style="display:block;text-align:left">${esWords(l.es)}</span><span class="trn">${esc(l.tr)}</span>`:mixed(l.he)}</div></div>`).join('')}</div>
+  </div>
+  <div class="ract"><button class="btn wide" type="button" data-n>המשך</button></div>`;
+  const q=s=>el.querySelector(s), nb=q('[data-n]');
+  function draw(){
+    if(!el.isConnected){ clearInterval(timer); return; }
+    q('.cbar i').style.width=((t-from)/(to-from)*100)+'%'; q('.time').textContent=fmt(t-from)+' / '+fmt(to-from);
+    let ci=0; v.chapters.forEach((c,j)=>{ if(c.t<=Math.max(t,from)) ci=j; });
+    q('.chap').textContent=v.chapters[ci].name; q('.slide').textContent=v.chapters[ci].slide;
+    let li2=0; lines.forEach((l,j)=>{ if(l.t<=t) li2=j; });
+    if(li2!==last){ last=li2; const l=lines[li2];
+      el.querySelectorAll('.ln').forEach((e,j)=>e.classList.toggle('on',j===li2));
+      q('.cap').innerHTML= subs==='off'||!l ? '' : l.es ? `<span lang="es">${esc(l.es)}</span>${subs==='both'?`<span class="tr">${esc(l.tr)}</span>`:''}` : `<span>${esc(plainMixed(l.he))}</span>`;
+      if(playing&&l&&l.es) speak(l.es); }
+    q('[data-subs]').textContent=SUBS[subs];
+  }
+  function play(on){
+    playing=on; clearInterval(timer);
+    el.querySelectorAll('[data-pp]').forEach(b=>{ b.innerHTML=on?(b.classList.contains('big')?IC.bigpause:IC.pause):(b.classList.contains('big')?IC.bigplay:IC.play); b.setAttribute('aria-label',on?'השהיה':'נגן'); });
+    q('.big').style.opacity=on?'0':'1';
+    if(on){ if(t>=to) { t=from; last=-1; } lastTick=performance.now(); last=-1; timer=setInterval(()=>{ const now=performance.now(); t+=(now-lastTick)/1000; lastTick=now;
+        if(t>=to){ t=to; play(false); finish(); } draw(); },200); }
+    else { try{speechSynthesis.cancel()}catch(e){} }
+    draw();
+  }
+  function finish(){ if(ended) return; ended=true; nb.classList.add('pri'); nb.focus({preventScroll:true}); }
+  el.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>play(!playing));
+  q('[data-subs]').onclick=()=>{ subs={src:'both',both:'off',off:'src'}[subs]; store.set('subs',subs); last=-1; draw(); };
+  q('[data-tx]').onclick=e=>{ const s=q('.sheet'); s.hidden=!s.hidden; e.target.setAttribute('aria-expanded',!s.hidden); e.target.classList.toggle('on',!s.hidden); };
+  el.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{ t=+b.dataset.t; last=-1; draw(); });
+  nb.onclick=()=>{ clearInterval(timer); playing=false; try{speechSynthesis.cancel()}catch(e){} cb(true); };
+  draw();
+}
+
+/* ---------- a lesson: clip → its words → next clip … → exercises ---------- */
+const silent=(fn,extra)=>Object.assign({stage:'',silent:true,run:(el,cb,errs)=>{ fn(errs); cb(true); }},extra||{});
+function startLesson(s){
+  const li=s.li, words=lessonWords(li), segs=SEGS[li], again=done.has(s.id), k0=again?0:(pos[s.id]||0);
+  const intro=INTROS[li];
+  openFocus(`${esc(s.t)} · <span class="es" lang="es">${esc(s.es)}</span>`, intro?{name:BOARD[li],html:intro()}:null);
+  logToday();
+  const T=[]; let learned=0, okN=0, n=0, gid=0;
+  {
+    if(intro&&k0===0&&words.every(c=>!st(c.id).seen)) T.push({stage:'לפני שמתחילים',run:(el,cb)=>{ el.innerHTML=intro()+`<div class="ract"><button class="btn pri wide" type="button" data-n>מתחילים</button></div>`; const b=el.querySelector('[data-n]'); b.focus({preventScroll:true}); b.onclick=()=>cb(true); }});
+    for(let k=k0;k<segs.length;k++){
+      T.push({stage:`סרטון · קטע ${k+1} מתוך ${segs.length}`,run:(el,cb)=>tClip(el,li,k,cb)});
+      const fresh=segs[k].w.map(i=>words[i]).filter(c=>c&&!st(c.id).seen);
+      chunk(fresh).forEach(g=>{ const id=gid++; learnTasks(g).forEach(t=>{ t.grp=id; T.push(t); }); T.push(silent(errs=>{ commitLearn(g,errs); learned+=g.length; },{cp:true,grp:id})); });
+      if(!again) T.push(silent(()=>{ pos[s.id]=k+1; store.set('pos',pos); }));
+    }
+    T.push(...exTasks(li));
+  }
+  run(T,{onAnswer:(t,ok)=>{ if(t.item&&!t.retry){ n++; if(ok) okN++; } },done:()=>{
+    markDone(s.id);
+    const nx=SESSIONS.find(x=>!done.has(x.id));
+    const total=again?0:words.filter(c=>st(c.id).seen).length;
+    endScreen({title:`${s.t} הושלם`,stats:[total?[total,NOUN[li].nw]:null,n?[`${okN}/${n}`,'נכונות בניסיון ראשון']:null,[tomorrowMins()+' ד׳','חזרה מחר']],
+      extra:`<details class="more"><summary>סיכום השיעור</summary><ul>${VIDEOS[li].summary.map(x=>`<li>${mixed(x)}</li>`).join('')}</ul></details>
+             <details class="more"><summary>ה${NOUN[li].u} של השיעור (${words.length})</summary>${learnedList(words)}</details>`,
+      next:nx});
+  }});
+}
+function tomorrowMins(){ const lim=Date.now()+36*36e5; const n=cards().filter(c=>{const x=st(c.id); return x.seen&&x.due<=lim;}).length; return Math.max(1,Math.round(n*8/60)); }
+
+/* ---------- end of a session ---------- */
+function endScreen({title,stats,extra,next,note,quietHome}){
+  $('#fProg').style.width='100%';
+  const st2=(stats||[]).filter(Boolean);
+  $('#fRun').innerHTML=`<div class="end">
+    <div class="tick">${IC.check}</div><h2>${esc(title)}</h2>${note?`<p class="muted">${note}</p>`:''}
+    ${st2.length?`<div class="estats">${st2.map(([b,l])=>`<div><b>${b}</b><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+    ${extra||''}
+    <div class="eact">${next?`<button class="btn pri wide" type="button" data-go="${next.id}">המשך: ${esc(next.t)}${next.es?` · <span class="es" lang="es">${esc(next.es)}</span>`:''}</button>`:''}
+      <button class="btn ${next||quietHome?'ghost':'pri'} wide" type="button" data-go="home">לדף הבית</button></div></div>`;
+  const b=$('#fRun .eact .btn'); if(b) b.focus({preventScroll:true});
+}
+
+/* ---------- wrap-up: listening, writing, speaking ---------- */
+function tSay(el,[q,tip],cb){
+  const say=q.replace(/ · /g,', ');
+  el.innerHTML=`<div class="rq">${spkBtn(say,'xl')}<div class="big" lang="es" dir="ltr">${esc(q)}</div>${tip?`<div class="tip">${esc(tip)}</div>`:''}<p class="muted c">הקשיבו, אמרו בקול, ואז הקשיבו שוב כדי להשוות</p></div>
+    <div class="ract"><button class="btn pri wide" type="button" data-n>אמרתי</button></div>`;
+  speak(say); const b=el.querySelector('[data-n]'); b.onclick=()=>cb(true);
+}
+/* ---------- unit 8: lesson extras ---------- */
+function tCulture(el,cb){
+  el.innerHTML=`<div class="capsule">
+    <h3>רגע של תרבות · <span lang="es" class="es">El ocio en España</span></h3>
+    <p class="muted">בספרד הזמן הפנוי קורה בעיקר בחוץ: ברחוב, בכיכר ובבר, עם חברים ומשפחה.</p>
+    <div class="tbl"><table><thead><tr><th>מה</th><th>בספרדית</th><th>מה עושים</th></tr></thead><tbody>
+      <tr><td>טיול ערב ברחוב</td><td lang="es">el paseo</td><td>מסתובבים במרכז העיר, לרוב לפני ארוחת הערב</td></tr>
+      <tr><td>הכדורגל</td><td lang="es">El Clásico</td><td>ריאל מדריד מול ברצלונה, כל המדינה צופה</td></tr>
+      <tr><td>חגיגות העיר</td><td lang="es">las fiestas</td><td>לכל עיר וכפר יש שבוע של מוזיקה, ריקודים ואוכל</td></tr>
+      <tr><td>אחר הצהריים של ראשון</td><td lang="es">el vermut</td><td>משקה ונשנוש עם חברים לפני הצהריים</td></tr></tbody></table></div>
+    <p class="note">כששואלים ספרדי <span lang="es" class="es">¿De qué equipo eres?</span>, שואלים איזו קבוצה הוא אוהד. זו שאלה רצינית!</p>
+  </div><div class="ract"><button class="btn pri wide" type="button" data-n>הבנתי</button></div>`;
+  el.querySelector('[data-n]').onclick=()=>cb(true);
+}
+function exTasks(li){
+  const ex=PRACTICE[li].map(itemTask);
+  return li===2 ? ex.concat([{stage:'תרבות',run:tCulture}],CQ.map(itemTask)) : ex;
+}
+
+/* ---------- unit 8: wrap-up ---------- */
+let dlgRun=0;
+async function playDialog(box){
+  const me=++dlgRun;
+  for(let i=0;i<DIALOG.length;i++){
+    if(me!==dlgRun) return;
+    if(box) box.querySelectorAll('p').forEach((p,k)=>p.classList.toggle('on',k===i));
+    await speak(DIALOG[i][1],{rate:.88,queue:true});
+  }
+  if(box) box.querySelectorAll('p').forEach(p=>p.classList.remove('on'));
+}
+const stopDialog=()=>{ dlgRun++; try{speechSynthesis.cancel()}catch(e){} if(curAudio) curAudio.pause(); };
+function tDialog(el,cb){
+  el.innerHTML=`<div class="rq"><div class="big he">מה עושים בסוף השבוע?</div>
+    <p class="muted c">קרלוס ונועה מספרים מה הם אוהבים לעשות. האזינו, ואחר כך ענו על כמה שאלות. כדאי לשים לב מי אוהב מה.</p>
+    <div class="row c"><button class="btn pri" type="button" data-play>השמעה</button><button class="btn" type="button" data-text>הצג טקסט</button></div>
+    <div class="dlg" hidden>${DIALOG.map(([w,t])=>`<p><b>${w==='N'?'Noa':'Carlos'}:</b> <span lang="es">${esWords(t)}</span></p>`).join('')}</div></div>
+    <div class="ract"><button class="btn wide" type="button" data-n>לשאלות</button></div>`;
+  const box=el.querySelector('.dlg');
+  el.querySelector('[data-play]').onclick=()=>playDialog(box);
+  el.querySelector('[data-text]').onclick=e=>{ box.hidden=!box.hidden; e.target.textContent=box.hidden?'הצג טקסט':'הסתר טקסט'; };
+  el.querySelector('[data-n]').onclick=()=>{ stopDialog(); cb(true); };
+}
+/* a comprehension question with a "listen again" link under it */
+function tListenQ(el,it,cb){
+  tItem(el,it,ok=>{ stopDialog(); cb(ok); });
+  const rq=el.querySelector('.rq'); const b=document.createElement('button');
+  b.className='btn link small'; b.type='button'; b.textContent='האזינו שוב'; b.onclick=()=>playDialog(null); rq.appendChild(b);
+}
+function tEssay(el,cb){
+  el.innerHTML=`<div class="rq" style="justify-items:stretch;text-align:start">
+    <div class="big he" style="text-align:center">הזמן הפנוי שלי</div>
+    <p class="muted">זה הטקסט של עומר, ויש בו כמה טעויות נפוצות. תקנו אותו, או מחקו וכתבו על עצמכם: מה אתם עושים בזמן הפנוי, מה אתם אוהבים ומה לא, ואיזה ספורט אתם עושים.</p>
+    <textarea lang="es" spellcheck="false" aria-label="הטקסט שלך"></textarea>${keyBar()}
+    <div class="chips"></div>
+    <div class="issues"></div></div>
+    <div class="ract"><button class="btn pri" type="button" data-check>בדיקה</button><button class="btn" type="button" data-n>המשך</button></div>`;
+  const ta=el.querySelector('textarea'); ta.value=store.get('essay',SAMPLE);
+  const cov=()=>{ const t=ta.value; el.querySelector('.chips').innerHTML=[['תחביבים',/escuch|ver |veo|cine|bail|cant|cocin|pase|viaj|nad|corr|guitarra|fotos|dibuj|videojuegos|deporte|leer|leo/i],['gusta',/(me|te|le|nos|les) gusta(?!n)/i],['gustan',/(me|te|le|nos|les) gustan/i],['encanta',/encanta/i],['jugar',/jueg|jugamos|jugar/i],['ir',/(?<!\p{L})(voy|vas|va|vamos|van)(?!\p{L})/iu]].map(([l,r])=>`<span class="chip ${r.test(t)?'on':''}">${l}</span>`).join(''); };
+  ta.oninput=()=>{ store.set('essay',ta.value); cov(); }; cov();
+  const SP='fútbol|tenis|baloncesto|voleibol|golf|pádel';
+  el.querySelector('[data-check]').onclick=()=>{
+    const t=ta.value, out=[]; let m; const add=(bad,fix,why)=>out.push({bad,fix,why});
+    const W=(s,f)=>new RegExp('(?<!\\p{L})'+s+'(?!\\p{L})',f||'giu');
+    let r=W('(yo gusto|gusto (el|la|los|las|bailar|cantar|leer|cocinar|correr|nadar|viajar|pasear|jugar|ver))'); while((m=r.exec(t))) add(m[0],'me gusta','"אני אוהב/ת" = me gusta. הדבר הוא שמוצא חן.');
+    r=W('(tú gustas|gustas (el|la|los|las))'); while((m=r.exec(t))) add(m[0],'te gusta','"אתה אוהב" = te gusta.');
+    r=W('(me|te|le|nos|les) gusta ((los|las|mis|tus|sus) \\p{L}+)'); while((m=r.exec(t))) add(m[0],m[1]+' gustan '+m[2],'עם רבים: gustan.');
+    r=W('(me|te|le|nos|les) gustan ((el|la|un|una) \\p{L}+|bailar|cantar|leer|cocinar|correr|nadar|viajar|pasear|jugar|ver)'); while((m=r.exec(t))) add(m[0],m[1]+' gusta '+m[2],'עם יחיד או פועל: gusta.');
+    r=W('(encantan?) mucho'); while((m=r.exec(t))) add(m[0],m[1],'me encanta כבר חזק: בלי mucho.');
+    r=W('(jugo|jugas|juga|jugan) (al|a la|a los|con)'); while((m=r.exec(t))) add(m[0],m[1].replace(/^jug/i,'jueg')+' '+m[2],'jugar: u→ue, juego, juegas, juega, juegan.');
+    r=W('(juego|juegas|juega|jugamos|juegan|jugar) ('+SP+')'); while((m=r.exec(t))) add(m[0],m[1]+' al '+m[2],'jugar a + ספורט: al '+m[2]+'.');
+    r=W('jugar (el|la) (piano|guitarra|violín|batería)'); while((m=r.exec(t))) add(m[0],'tocar '+m[1]+' '+m[2],'כלי נגינה: tocar.');
+    r=/(^|[.!?¡¿]\s*)(Mi|Tu|Su) (\p{L}+) (no )?(le|les) gust/gu; while((m=r.exec(t))) add(m[2]+' '+m[3]+' '+(m[4]||'')+m[5],'A '+m[2].toLowerCase()+' '+m[3]+' '+(m[4]||'')+m[5],'עם gustar ושם של אדם: A mi hermana le gusta…');
+    r=W('yo (también|tampoco)'); while((m=r.exec(t))){ const before=t.slice(Math.max(0,m.index-60),m.index); if(/gust|encant/i.test(before)) add(m[0],'a mí '+m[1],'בתגובה ל-gustar: a mí '+m[1]+'.'); }
+    const n=t.split(/[.!?]+/).filter(s=>s.trim().length>2).length;
+    el.querySelector('.issues').innerHTML=out.length?out.map(o=>`<div class="issue"><span class="fix"><s>${esc(o.bad)}</s>&nbsp;→&nbsp;<ins>${esc(o.fix)}</ins></span><span class="why">${esc(o.why)}</span></div>`).join('')
+      :`<div class="issue good">לא נמצאו טעויות מהרשימה הנפוצה. ${n} משפטים.</div>`;
+    const b=el.querySelector('[data-n]'); if(!out.length){ b.classList.add('pri'); el.querySelector('[data-check]').classList.remove('pri'); }
+  };
+  el.querySelector('[data-n]').onclick=()=>cb(true);
+}
+function tAsk(el,[q,a],cb){
+  el.innerHTML=`<div class="rq">${spkBtn(q,'xl')}<div class="big" lang="es" dir="ltr">${esc(q)}</div>
+    <p class="muted c">ענו בקול על השאלה, על עצמכם</p><div class="sample" hidden><small>תשובה לדוגמה</small><span lang="es" dir="ltr">${esc(a)}</span></div></div>
+    <div class="ract"><button class="btn pri wide" type="button" data-n>עניתי</button></div>`;
+  speak(q);
+  const b=el.querySelector('[data-n]'), s=el.querySelector('.sample');
+  b.onclick=()=>{ if(s.hidden){ s.hidden=false; speak(a); b.textContent='הבא'; } else cb(true); };
+}
+function startWrap(s){
+  openFocus(esc(s.t),{name:'gustar',html:INTROS[1]()}); logToday();
+  let okN=0,n=0;
+  const T=[{stage:'האזנה · סוף השבוע',run:tDialog}].concat(
+    LQ.map(it=>({stage:'האזנה · שאלות',item:true,grp:'L',run:(el,cb)=>tListenQ(el,it,cb)})),
+    [silent(()=>{},{cp:true,grp:'L'})],
+    [{stage:'כתיבה · הזמן הפנוי שלי',run:tEssay}],
+    PROMPTS.map(p=>({stage:'דיבור · ענו בקול',run:(el,cb)=>tAsk(el,p,cb)})),
+    [{stage:'משחק תפקידים · חבר חדש',run:(el,cb)=>{ el.innerHTML=`<p class="muted c" style="margin-bottom:14px">כך ייראה התרגול עם שותף השיחה: הוא חבר חדש, ואתם מספרים זה לזה מה אתם אוהבים לעשות.</p><div class="chat">${CHAT.map(([w,t,h])=>`<div class="bub ${w}"><span lang="es">${esWords(t)}</span>${h?`<small>${esc(h)}</small>`:''}</div>`).join('')}</div><div class="ract"><button class="btn pri wide" type="button" data-n>סיום</button></div>`; el.querySelector('[data-n]').onclick=()=>cb(true); }}]);
+  run(T,{onAnswer:(t,ok)=>{ if(t.item&&!t.retry){ n++; if(ok) okN++; } },done:()=>{ stopDialog(); markDone('wrap'); endScreen({title:'משימות הסיכום הושלמו',stats:[[`${okN}/${n}`,'תשובות נכונות בהאזנה'],[PROMPTS.length,'שאלות שעניתם']],next:SESSIONS.find(x=>!done.has(x.id))}); }});
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(s){
+  openFocus(esc(s.t)); $('#fProgW').hidden=true; logToday();
+  runner($('#fRun'),QUIZ,{instant:false,done:(res,restart)=>{
+    const c=res.filter(r=>r.ok).length, pass=c>=7; if(pass) markDone('quiz');
+    const wrong=res.filter(r=>!r.ok);
+    endScreen({title:pass?'עברתם את הבוחן':'עוד לא',quietHome:true,stats:[[`${c}/10`,'תשובות נכונות']],
+      note:pass?'כל הכבוד. יחידה 9 תגיע בקרוב.':'צריך 7 תשובות נכונות. כדאי לחזור על המילים ולנסות שוב.',
+      extra:(wrong.length?`<details class="more" open><summary>התשובות הנכונות</summary><div class="sumrows">${wrong.map(r=>`<div><span>${esc(r.it.q)}</span><b ${r.it.optsHe?'':'lang="es"'} style="color:var(--ok)">${esc(r.it.opts[r.it.a])}</b></div>`).join('')}</div></details>`:'')
+        +(pass?'':`<button class="btn pri wide" type="button" data-go="quiz">ניסיון נוסף</button>`)});
+  }});
+}
+
+/* ---------- daily review ---------- */
+function startReview(free){
+  const due=dueNow().slice(0,12), nw=free?[]:cards().filter(waiting).slice(0,5);
+  let list=due;
+  if(free||(!due.length&&!nw.length)){ const seen=cards().filter(c=>st(c.id).seen); if(!seen.length){ showHome(); return; } list=shuffle(seen).slice(0,10); }
+  openFocus('חזרה יומית'); logToday();
+  const tasks=(nw.length?learnTasks(nw):[]).concat(shuffle(list).map(reviewTask));
+  let okN=0,n=0;
+  run(tasks,{onAnswer:(t,ok)=>{ if(t.rv){ commitReview(t,ok); if(!t.retry){n++; if(ok)okN++;} } },done:errs=>{
+    if(nw.length) commitLearn(nw,errs);
+    logToday('review');
+    endScreen({title:'החזרה הושלמה',stats:[n?[`${okN}/${n}`,'נכונות']:null,nw.length?[nw.length,'מילים חדשות']:null,[tomorrowMins()+' ד׳','חזרה מחר']],next:SESSIONS.find(x=>!done.has(x.id))});
+  }});
+}
+
+/* ---------- routing ---------- */
+function go(id){
+  if(id==='home') return showHome();
+  if(id==='review') return startReview();
+  if(id==='free') return startReview(true);
+  const s=SESSIONS.find(x=>x.id===id); if(!s) return showHome();
+  stopFocus(); focusId=id;
+  ({lesson:startLesson,wrap:startWrap,quiz:startQuiz})[s.kind](s);
+}
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#focus').hidden&&pop.hidden) showHome(); });
+
+$('#resetBtn').onclick=e=>{ const b=e.currentTarget;
+  if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='לחצו שוב כדי למחוק'; b.classList.add('danger'); setTimeout(()=>{ delete b.dataset.armed; b.textContent='איפוס ההתקדמות'; b.classList.remove('danger'); },4000); return; }
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('u08:')).forEach(k=>localStorage.removeItem(k)); }catch(err){}
+  location.reload(); };
+renderGoals();
+showHome();
+}
+</script>
+</body>
+</html>

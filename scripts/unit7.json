@@ -1,0 +1,214 @@
+{
+  "n": 7,
+  "es": "De compras",
+  "out": "unit7-compras.html",
+  "template": "unit6-comer.html",
+  "data": "content/unit7-data.js",
+  "app": "content/unit7-app.js",
+  "extra": "content/unit7-extra.js",
+  "prev": {
+    "url": "unit6.html",
+    "es": "Comer y beber"
+  },
+  "segs": [
+    [
+      {
+        "to": 80,
+        "w": [
+          13,
+          4,
+          1,
+          19,
+          6
+        ]
+      },
+      {
+        "to": 160,
+        "w": [
+          2,
+          8,
+          9,
+          7
+        ]
+      },
+      {
+        "to": 230,
+        "w": [
+          3,
+          5,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "to": 300,
+        "w": [
+          14,
+          16,
+          17,
+          18,
+          20,
+          21
+        ]
+      },
+      {
+        "to": 380,
+        "w": [
+          15,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "to": 90,
+        "w": [
+          11,
+          10,
+          1,
+          13
+        ]
+      },
+      {
+        "to": 160,
+        "w": [
+          0,
+          18,
+          12
+        ]
+      },
+      {
+        "to": 220,
+        "w": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "to": 280,
+        "w": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "to": 360,
+        "w": [
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    ],
+    [
+      {
+        "to": 80,
+        "w": [
+          0,
+          2,
+          3,
+          15,
+          12,
+          16
+        ]
+      },
+      {
+        "to": 160,
+        "w": [
+          1,
+          4,
+          17,
+          18
+        ]
+      },
+      {
+        "to": 230,
+        "w": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "to": 290,
+        "w": [
+          9,
+          10,
+          14
+        ]
+      },
+      {
+        "to": 360,
+        "w": [
+          11,
+          13
+        ]
+      }
+    ]
+  ],
+  "board": [
+    "הצבעים",
+    "מספרים גדולים",
+    "este · ese · aquel"
+  ],
+  "noun": [
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    },
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    },
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    }
+  ],
+  "conf": {
+    "la camiseta": "la camisa",
+    "la camisa": "la camiseta",
+    "los pantalones": "los vaqueros",
+    "los vaqueros": "los pantalones",
+    "la falda": "el vestido",
+    "el vestido": "la falda",
+    "el jersey": "el abrigo",
+    "el abrigo": "la chaqueta",
+    "la chaqueta": "el abrigo",
+    "los zapatos": "las zapatillas",
+    "las zapatillas": "los zapatos",
+    "rojo / roja": "amarillo / amarilla",
+    "amarillo / amarilla": "rojo / roja",
+    "negro / negra": "blanco / blanca",
+    "blanco / blanca": "negro / negra",
+    "gris": "marrón",
+    "marrón": "gris",
+    "¿cuánto cuesta?": "¿cuánto cuestan?",
+    "¿cuánto cuestan?": "¿cuánto cuesta?",
+    "caro / cara": "barato / barata",
+    "barato / barata": "caro / cara",
+    "doscientos": "quinientos",
+    "quinientos": "doscientos",
+    "cien": "mil",
+    "mil": "cien",
+    "con tarjeta": "en efectivo",
+    "en efectivo": "con tarjeta",
+    "este / esta": "ese / esa",
+    "ese / esa": "este / esta",
+    "grande": "pequeño / pequeña",
+    "pequeño / pequeña": "grande",
+    "largo / larga": "corto / corta",
+    "corto / corta": "largo / larga",
+    "bonito / bonita": "feo / fea",
+    "feo / fea": "bonito / bonita",
+    "me queda grande": "me queda pequeño",
+    "me queda pequeño": "me queda grande"
+  }
+}

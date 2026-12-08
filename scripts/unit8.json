@@ -1,0 +1,18 @@
+{
+  "n": 8,
+  "es": "Tiempo libre",
+  "out": "unit8-libre.html",
+  "template": "unit7-compras.html",
+  "data": "content/unit8-data.js",
+  "app": "content/unit8-app.js",
+  "extra": "content/unit8-extra.js",
+  "prev": {"url": "unit7.html", "es": "De compras"},
+  "segs": [
+    [{"to": 80, "w": [0, 17, 1, 8, 3, 5, 9]}, {"to": 160, "w": [2, 18, 16, 19]}, {"to": 230, "w": [4, 10]}, {"to": 290, "w": [11, 12]}, {"to": 380, "w": [6, 7, 13, 14, 15]}],
+    [{"to": 80, "w": [3, 8, 15, 7, 1, 9, 11]}, {"to": 160, "w": [0, 2]}, {"to": 230, "w": [4, 5, 6]}, {"to": 290, "w": [10]}, {"to": 360, "w": [12, 13, 14]}],
+    [{"to": 80, "w": [0, 2, 5, 4, 15]}, {"to": 160, "w": [1, 3]}, {"to": 230, "w": [13, 14, 6, 7, 8, 9]}, {"to": 290, "w": [11, 12]}, {"to": 360, "w": [16, 17, 10]}]
+  ],
+  "board": [null, "gustar", "jugar · ir"],
+  "noun": [{"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}],
+  "conf": {"ver la tele": "ver series", "ver series": "ver la tele", "bailar": "cantar", "cantar": "bailar", "pasear": "viajar", "viajar": "pasear", "nadar": "correr", "correr": "nadar", "tocar la guitarra": "sacar fotos", "sacar fotos": "dibujar", "dibujar": "sacar fotos", "me gusta": "me gustan", "me gustan": "me gusta", "le gusta": "les gusta", "les gusta": "le gusta", "nos gusta": "me gusta", "a mí también": "a mí tampoco", "a mí tampoco": "a mí también", "a mí sí": "a mí no", "a mí no": "a mí sí", "mucho": "bastante", "bastante": "mucho", "el baloncesto": "el tenis", "el tenis": "el baloncesto", "el equipo": "el partido", "el partido": "el equipo", "la piscina": "la playa", "la playa": "la piscina", "el parque": "la montaña", "la montaña": "el parque", "el museo": "el concierto", "el concierto": "el museo", "voy": "vas", "vas": "vamos", "vamos": "voy"}
+}

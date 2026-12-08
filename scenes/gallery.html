@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>12 התמונות של הקורס</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
+<style>
+body{margin:0;background:#E7E4DF;font-family:Heebo,system-ui,sans-serif;color:#1C1917}
+.page{max-width:1120px;margin:0 auto;padding:28px 20px 40px}
+h1{margin:0 0 4px;font-size:1.5rem}
+.lead{margin:0 0 22px;color:#78716C}
+.grid{display:grid;grid-template-columns:repeat(3,336px);gap:22px;justify-content:center}
+.card{width:336px;border-radius:22px;overflow:hidden;background:#1C1412;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.art{height:300px;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:330px}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,18,0) 0,rgba(28,20,18,0) 48%,rgba(28,20,18,.8) 72%,#1C1412 84%)}
+.txt{position:relative;z-index:1;margin-top:-74px;padding:0 18px 16px}
+.txt small{color:#E8C27A;font-size:.78rem;font-weight:500}
+.txt h3{margin:2px 0 2px;font-family:'Playfair Display',serif;font-weight:600;font-size:1.7rem;line-height:1.1;direction:ltr;text-align:right}
+.txt p{margin:0;color:#C9BFB6;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="page">
+ <h1>12 התמונות של הקורס</h1>
+ <p class="lead">מהבוקר של יחידה 1 ועד הלילה של יחידה 12. כל תמונה מופיעה בראש מסך הבית כשנמצאים ביחידה שלה.</p>
+ <div class="grid" id="grid"></div>
+</div>
+<script src="scenes-a.js"></script>
+<script src="scenes-b.js"></script>
+<script>
+const U=[['¡Hola!','בוקר בכפר הלבן'],['¿Quién eres?','מגיעים לתחנת הרכבת'],['Mi familia','הפטיו בקורדובה'],['Mi casa, mi barrio','רחוב עם מרפסות'],['Mi día a día','בוקר בפלאסה מאיור'],['Comer y beber','בר טאפאס בשעת הזהב'],['De compras','השוק אחר הצהריים'],['Tiempo libre','שקיעה בחוף'],['¿Qué tiempo hace?','גשם וקשת בגליסיה'],['Planes','ערב פלמנקו'],['Salud y viajes','רכבת בלה מנצ\'ה'],['Repaso + DELE A1','סלמנקה בלילה']];
+document.getElementById('grid').innerHTML=U.map(([es,he],i)=>`<div class="card"><div class="art">${SCENES[i+1]}</div><div class="txt"><small>יחידה ${i+1}</small><h3>${es}</h3><p>${he}</p></div></div>`).join('');
+</script>
+</body>
+</html>

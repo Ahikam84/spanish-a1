@@ -1,0 +1,18 @@
+{
+  "n": 10,
+  "es": "Planes",
+  "out": "unit10-planes.html",
+  "template": "unit9-tiempo.html",
+  "data": "content/unit10-data.js",
+  "app": "content/unit10-app.js",
+  "extra": "content/unit10-extra.js",
+  "prev": {"url": "unit9.html", "es": "¿Qué tiempo hace?"},
+  "segs": [
+    [{"to": 80, "w": [5, 8, 11, 10, 12, 17]}, {"to": 160, "w": [0, 1, 2, 3, 4]}, {"to": 230, "w": [6, 7, 9]}, {"to": 290, "w": [13, 14, 15]}, {"to": 360, "w": [16]}],
+    [{"to": 80, "w": [1, 10, 11, 12, 4, 6, 9]}, {"to": 160, "w": [0, 2, 3, 14, 15]}, {"to": 220, "w": [5]}, {"to": 280, "w": [7, 8]}, {"to": 360, "w": [13]}],
+    [{"to": 80, "w": [1, 0, 6, 10, 12]}, {"to": 160, "w": [2, 3, 7, 4, 5]}, {"to": 230, "w": [9, 8, 11]}, {"to": 290, "w": [13, 14, 15]}, {"to": 360, "w": [16]}]
+  ],
+  "board": ["ir a + פועל", "מזמינים ועונים", null],
+  "noun": [{"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}],
+  "conf": {"voy a…": "vas a…", "vas a…": "va a…", "va a…": "van a…", "vamos a…": "voy a…", "van a…": "vamos a…", "esta tarde": "esta noche", "esta noche": "esta tarde", "descansar": "visitar", "visitar": "descansar", "hacer la compra": "limpiar la casa", "limpiar la casa": "hacer la compra", "¿quieres…?": "¿puedes…?", "¿puedes…?": "¿quieres…?", "¿a qué hora quedamos?": "¿dónde quedamos?", "¿dónde quedamos?": "¿a qué hora quedamos?", "¡vale!": "¡claro!", "¡claro!": "¡genial!", "¡genial!": "¡vale!", "lo siento": "no puedo", "no puedo": "lo siento", "la fiesta": "la boda", "la boda": "la fiesta", "la invitación": "la entrada", "la entrada": "la invitación", "llegar": "traer", "traer": "llegar", "el mensaje": "el móvil", "el móvil": "el mensaje", "nos vemos": "hasta el sábado", "hasta el sábado": "nos vemos"}
+}

@@ -1,0 +1,180 @@
+{
+  "n": 4,
+  "es": "Mi casa, mi barrio",
+  "out": "unit4-casa.html",
+  "template": "unit3-familia.html",
+  "data": "content/unit4-data.js",
+  "app": "content/unit4-app.js",
+  "extra": "content/unit4-extra.js",
+  "prev": {
+    "url": "https://claude.ai/artifact/FBh37vA7ZCodHbcHCJDySa",
+    "es": "Mi familia"
+  },
+  "segs": [
+    [
+      {
+        "to": 80,
+        "w": [
+          0,
+          1,
+          2,
+          18,
+          19
+        ]
+      },
+      {
+        "to": 160,
+        "w": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "to": 230,
+        "w": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "to": 360,
+        "w": [
+          16,
+          17
+        ]
+      }
+    ],
+    [
+      {
+        "to": 90,
+        "w": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          15,
+          8
+        ]
+      },
+      {
+        "to": 170,
+        "w": [
+          0,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "to": 240,
+        "w": [
+          6,
+          12,
+          13,
+          14,
+          16,
+          17
+        ]
+      },
+      {
+        "to": 360,
+        "w": [
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "to": 80,
+        "w": [
+          10,
+          1,
+          18,
+          20,
+          13
+        ]
+      },
+      {
+        "to": 150,
+        "w": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "to": 310,
+        "w": [
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          21,
+          22
+        ]
+      },
+      {
+        "to": 380,
+        "w": [
+          19
+        ]
+      }
+    ]
+  ],
+  "board": [
+    null,
+    "el, la, un, una · ברבים",
+    "מילות מקום"
+  ],
+  "noun": [
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    },
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    },
+    {
+      "u": "מילים",
+      "nw": "מילים חדשות"
+    }
+  ],
+  "conf": {
+    "hay": "no hay",
+    "no hay": "hay",
+    "cerca de": "lejos de",
+    "lejos de": "cerca de",
+    "a la derecha": "a la izquierda",
+    "a la izquierda": "a la derecha",
+    "delante de": "detrás de",
+    "detrás de": "delante de",
+    "grande": "pequeño/a",
+    "pequeño/a": "grande",
+    "nuevo/a": "viejo/a",
+    "viejo/a": "nuevo/a",
+    "tranquilo/a": "ruidoso/a",
+    "ruidoso/a": "tranquilo/a",
+    "el salón": "el dormitorio",
+    "la mesa": "la silla",
+    "la silla": "la mesa"
+  }
+}

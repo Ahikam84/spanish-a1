@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסך הבית · קורס ספרדית</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap">
+<style>
+:root{--bg:#FAF8F5;--card:#FFFFFF;--ink:#1C1917;--muted:#78716C;--faint:#D6D3D1;--line:#EEEAE5;--red:#B4232A;--gold:#E8C27A;--night:#1C1412}
+*{box-sizing:border-box}
+body{margin:0;background:#E7E4DF;font-family:Heebo,system-ui,sans-serif;color:var(--ink)}
+.page{max-width:900px;margin:0 auto;padding:32px 24px 60px}
+.shots{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.shot{display:grid;gap:12px;justify-items:center}
+.shot h2{font-weight:600;font-size:1.05rem;margin:0}
+.phone{width:360px;height:740px;border-radius:44px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:var(--bg)}
+.scroll{position:absolute;inset:0 0 70px 0;overflow:hidden}
+.es{direction:ltr;unicode-bidi:isolate}
+
+/* hero: full-bleed picture with the greeting on it */
+.hero{position:relative;background:var(--night);color:#fff}
+.hero .art{height:330px;position:relative}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,18,.45) 0,rgba(28,20,18,0) 28%,rgba(28,20,18,0) 55%,var(--night) 100%)}
+.hero .bar{position:absolute;top:34px;right:20px;left:20px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+.hero .hi{font-size:.85rem;color:rgba(255,255,255,.85)}
+.hero .hi b{display:block;font-size:1.35rem;color:#fff;font-weight:700}
+.pills{display:flex;gap:6px}
+.pill{font-size:.78rem;font-weight:600;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);border-radius:99px;padding:5px 11px;color:#fff}
+.hero .txt{padding:0 20px 22px;margin-top:-92px;position:relative;z-index:1}
+.hero small{color:var(--gold);font-size:.8rem;font-weight:500}
+.hero h3{margin:2px 0 4px;font-family:'Playfair Display',serif;font-weight:600;font-size:2.1rem;line-height:1.08}
+.hero p{margin:0 0 14px;color:#C9BFB6;font-size:.86rem}
+.meter{display:flex;gap:4px;margin-bottom:14px}
+.meter i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.18)}
+.meter i.on{background:var(--gold)}
+.btn{display:block;text-align:center;border-radius:14px;padding:13px;font-weight:600;font-size:.95rem;background:#fff;color:var(--ink)}
+
+/* the whole course: one line, 12 stops */
+.course{padding:0 20px 24px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.sec b{font-size:1rem}
+.sec span{font-size:.8rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:1.2rem}
+.stats span{font-size:.74rem;color:var(--muted)}
+.line{position:relative;padding-right:30px}
+.line::before{content:"";position:absolute;right:9px;top:14px;bottom:14px;width:4px;border-radius:99px;background:var(--faint)}
+.line .fill{position:absolute;right:9px;top:14px;width:4px;border-radius:99px;background:var(--red)}
+.stop{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.stop::before{content:"";position:absolute;right:-27px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--faint)}
+.stop.done::before{background:var(--red);border-color:var(--red)}
+.stop.cur::before{width:22px;height:22px;right:-30px;border:4px solid var(--red);background:#fff;box-shadow:0 0 0 5px rgba(180,35,42,.12)}
+.stop b{font-size:.93rem;font-weight:600}
+.stop small{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+.stop.cur b{color:var(--red)}
+.stop.lock b{color:#A8A29E;font-weight:500}
+.stamp{width:30px;height:30px;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;font-size:.7rem;font-weight:700;transform:rotate(-10deg);flex:none}
+.c1{color:#B4232A}.c2{color:#1D4E89}.c3{color:#8A6500}
+.pct{font-size:.78rem;color:var(--red);font-weight:600}
+.goal{display:flex;align-items:center;gap:10px;background:var(--night);color:#fff;border-radius:14px;padding:12px 14px;margin-top:6px}
+.goal b{font-size:.9rem}.goal small{display:block;color:#C9BFB6;font-size:.74rem}
+
+/* tab bar */
+.tabs{position:absolute;inset:auto 0 0 0;display:flex;border-top:1px solid var(--line);background:var(--card);padding:8px 8px 14px;height:70px}
+.tabs span{flex:1;display:grid;justify-items:center;gap:3px;font-size:.7rem;color:var(--muted);position:relative}
+.tabs span svg{width:22px;height:22px}
+.tabs span.on{color:var(--red);font-weight:600}
+.tabs span.soon{color:#B8B2AB}
+.tabs span.soon i{position:absolute;top:-4px;left:50%;margin-left:6px;font-style:normal;font-size:.56rem;background:#F1EEEA;border-radius:99px;padding:0 5px;color:var(--muted)}
+.note{max-width:760px;color:var(--muted);line-height:1.6;margin:0 auto 26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="shots">
+
+  <!-- top of the home screen -->
+  <div class="shot"><h2>מסך הבית · למעלה</h2>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="hero">
+          <div class="art"><svg viewBox="0 0 336 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A04F"/><stop offset=".7" stop-color="#C25A31"/><stop offset="1" stop-color="#8A3424"/></linearGradient></defs>
+            <rect width="336" height="330" fill="url(#sk)"/><circle cx="96" cy="150" r="46" fill="#FBD38D" opacity=".9"/>
+            <path d="M0 236 L44 236 L44 200 L80 182 L116 200 L116 230 L156 230 L156 176 L192 158 L228 176 L228 224 L262 224 L262 190 L278 174 L294 190 L294 232 L336 232 L336 330 L0 330Z" fill="#3A1A1A"/>
+            <rect x="62" y="206" width="9" height="12" fill="#FBD38D"/><rect x="184" y="186" width="9" height="12" fill="#FBD38D"/><rect x="274" y="198" width="8" height="10" fill="#FBD38D"/></svg></div>
+          <div class="bar"><div class="hi">ערב טוב<b>נועה</b></div><div class="pills"><span class="pill">🔥 6</span><span class="pill">8 לחזרה</span></div></div>
+          <div class="txt">
+            <small>יחידה 6 מתוך 12 · שיעור 2 מתוך 3</small>
+            <h3 class="es">Comer y beber</h3>
+            <p>היום: במסעדה, להזמין ולבקש את החשבון</p>
+            <div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <span class="btn">ממשיכים · 20 דקות</span>
+          </div>
+        </div>
+        <div class="course">
+          <div class="stats"><div><b>314</b><span>מילים</span></div><div><b>5/12</b><span>יחידות</span></div><div><b>23</b><span>ימי לימוד</span></div></div>
+          <div class="sec"><b>הקורס</b><span>רמה <span class="es">A1</span></span></div>
+          <div class="line"><span class="fill" style="height:150px"></span>
+            <div class="stop done"><div><b class="es">Mi casa, mi barrio</b><small>יחידה 4</small></div><span class="stamp c1">4</span></div>
+            <div class="stop done"><div><b class="es">Mi día a día</b><small>יחידה 5</small></div><span class="stamp c2">5</span></div>
+            <div class="stop cur"><div><b class="es">Comer y beber</b><small>יחידה 6 · עכשיו</small></div><span class="pct">40%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs">
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</span>
+        <span class="soon"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>מילים</span>
+        <span class="soon"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>משחקים</span>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- the same screen, scrolled -->
+  <div class="shot"><h2>אותו מסך · גוללים למטה</h2>
+    <div class="phone"><div class="screen">
+      <div class="scroll"><div class="course" style="padding-top:34px">
+        <div class="sec" style="margin-top:6px"><b>הקורס</b><span>12 יחידות · רמה <span class="es">A1</span></span></div>
+        <div class="line"><span class="fill" style="height:283px"></span>
+          <div class="stop done"><div><b class="es">¡Hola!</b><small>יחידה 1</small></div><span class="stamp c1">1</span></div>
+          <div class="stop done"><div><b class="es">¿Quién eres?</b><small>יחידה 2</small></div><span class="stamp c2">2</span></div>
+          <div class="stop done"><div><b class="es">Mi familia</b><small>יחידה 3</small></div><span class="stamp c3">3</span></div>
+          <div class="stop done"><div><b class="es">Mi casa, mi barrio</b><small>יחידה 4</small></div><span class="stamp c1">4</span></div>
+          <div class="stop done"><div><b class="es">Mi día a día</b><small>יחידה 5</small></div><span class="stamp c2">5</span></div>
+          <div class="stop cur"><div><b class="es">Comer y beber</b><small>יחידה 6 · עכשיו</small></div><span class="pct">40%</span></div>
+          <div class="stop lock"><div><b class="es">De compras</b><small>יחידה 7</small></div></div>
+          <div class="stop lock"><div><b class="es">Tiempo libre</b><small>יחידה 8</small></div></div>
+          <div class="stop lock"><div><b class="es">¿Qué tiempo hace?</b><small>יחידה 9</small></div></div>
+          <div class="stop lock"><div><b class="es">Planes</b><small>יחידה 10</small></div></div>
+          <div class="stop lock"><div><b class="es">Salud y viajes</b><small>יחידה 11</small></div></div>
+        </div>
+        <div class="goal"><span style="font-size:1.4rem">🎓</span><div><b>יחידה 12 · חזרה ומבחן <span class="es">DELE A1</span></b><small>בסוף הדרך: מבחן מדומה ותעודה</small></div></div>
+      </div></div>
+      <div class="tabs">
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</span>
+        <span class="soon"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>מילים</span>
+        <span class="soon"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>משחקים</span>
+      </div>
+    </div></div>
+  </div>
+  </div>
+</div>
+<script>
+const one={'#top':0,'#scrolled':1}[location.hash];
+if(one!==undefined){ document.querySelectorAll('.shot').forEach((c,i)=>{ if(i!==one) c.remove(); }); }
+</script>
+</body>
+</html>

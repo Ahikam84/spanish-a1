@@ -1,0 +1,18 @@
+{
+  "n": 9,
+  "es": "¿Qué tiempo hace?",
+  "out": "unit9-tiempo.html",
+  "template": "unit8-libre.html",
+  "data": "content/unit9-data.js",
+  "app": "content/unit9-app.js",
+  "extra": "content/unit9-extra.js",
+  "prev": {"url": "unit8.html", "es": "Tiempo libre"},
+  "segs": [
+    [{"to": 80, "w": [0, 1, 14, 2, 7, 3]}, {"to": 160, "w": [4, 16]}, {"to": 230, "w": [5, 6, 9]}, {"to": 290, "w": [8, 10, 11, 17]}, {"to": 360, "w": [13, 15, 12]}],
+    [{"to": 90, "w": [1, 2, 13, 14, 6]}, {"to": 160, "w": [0, 3]}, {"to": 230, "w": [4, 5, 7, 8, 9]}, {"to": 300, "w": [10, 11, 12, 15]}, {"to": 360, "w": [16, 17]}],
+    [{"to": 80, "w": [1, 2, 7, 10]}, {"to": 160, "w": [0, 3]}, {"to": 230, "w": [4, 5, 13, 15]}, {"to": 290, "w": [6, 8, 9]}, {"to": 360, "w": [11, 12, 14]}]
+  ],
+  "board": ["מזג האוויר", "השנה בספרד", "תאריכים"],
+  "noun": [{"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}],
+  "conf": {"hace calor": "hace frío", "hace frío": "hace calor", "hace sol": "hace viento", "hace viento": "hace sol", "hace buen tiempo": "hace mal tiempo", "hace mal tiempo": "hace buen tiempo", "llueve": "nieva", "nieva": "llueve", "la lluvia": "la nieve", "la nieve": "la lluvia", "hace fresco": "hace frío", "la primavera": "el otoño", "el otoño": "la primavera", "el verano": "el invierno", "el invierno": "el verano", "enero": "febrero", "febrero": "enero", "marzo": "mayo", "mayo": "marzo", "junio": "julio", "julio": "junio", "agosto": "abril", "abril": "agosto", "septiembre": "noviembre", "noviembre": "septiembre", "octubre": "diciembre", "diciembre": "octubre", "el mes": "el año", "el año": "el mes", "mañana": "pasado mañana", "pasado mañana": "mañana", "la semana que viene": "el mes que viene", "el mes que viene": "la semana que viene", "la Navidad": "el Año Nuevo", "el Año Nuevo": "la Navidad"}
+}

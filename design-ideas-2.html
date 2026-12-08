@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רעיונות עיצוב 2 · קורס ספרדית</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9E6E1;font-family:Heebo,system-ui,sans-serif;color:#1F1A17}
+.page{max-width:1240px;margin:0 auto;padding:32px 24px 60px}
+h1{font-family:Rubik;font-weight:600;margin:0 0 6px;font-size:1.8rem}
+.lead{color:#6E6458;margin:0 0 28px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start}
+.concept{display:grid;gap:14px;justify-items:center}
+.concept h2{font-family:Rubik;font-weight:600;font-size:1.25rem;margin:0}
+.concept p{margin:0;color:#6E6458;font-size:.92rem;line-height:1.55;max-width:360px}
+.tag{font-size:.78rem;background:#fff;border-radius:99px;padding:2px 10px;color:#AD1519;font-weight:500}
+.phone{width:360px;height:740px;border-radius:44px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative}
+.es{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- D: the series ---------- */
+.tv{background:#14100F;color:#F4EEE8}
+.tv .hero{height:430px;position:relative;overflow:hidden}
+.tv .hero svg{position:absolute;inset:0}
+.tv .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,15,.15) 0,rgba(20,16,15,0) 30%,rgba(20,16,15,.75) 62%,#14100F 100%)}
+.tv .brand{position:absolute;top:18px;right:20px;left:20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.tv .brand b{font-family:Rubik;font-weight:800;letter-spacing:.06em;font-size:.95rem}
+.tv .brand span{font-size:.75rem;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px}
+.tv .meta{position:absolute;bottom:18px;right:20px;left:20px;z-index:2}
+.tv .meta small{color:#E3A600;font-weight:500;font-size:.8rem}
+.tv .meta h3{margin:2px 0 6px;font-family:'Playfair Display',serif;font-size:2rem;line-height:1.05}
+.tv .meta p{margin:0 0 12px;font-size:.85rem;color:#cfc5bb}
+.tv .acts{display:flex;gap:8px}
+.tv .play{flex:1;background:#F4EEE8;color:#14100F;border-radius:12px;padding:11px;text-align:center;font-weight:700;font-family:Rubik}
+.tv .more{background:rgba(255,255,255,.14);border-radius:12px;padding:11px 14px;font-size:.85rem}
+.tv .prog{height:3px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:12px}.tv .prog i{display:block;height:100%;width:35%;background:#AD1519;border-radius:99px}
+.tv .row{padding:14px 0 0 0}
+.tv .row h4{margin:0 20px 8px;font-family:Rubik;font-weight:600;font-size:.95rem}
+.tv .eps{display:flex;gap:10px;padding:0 20px;overflow:hidden}
+.ep{flex:none;width:118px}
+.ep .th{height:72px;border-radius:10px;position:relative;overflow:hidden}
+.ep .th em{position:absolute;bottom:4px;right:6px;font-style:normal;font-family:Rubik;font-weight:800;font-size:1.4rem;color:rgba(255,255,255,.9)}
+.ep .th .bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(0,0,0,.35)}.ep .th .bar i{display:block;height:100%;background:#AD1519}
+.ep b{display:block;font-size:.78rem;margin-top:5px;font-family:Rubik;font-weight:500}
+.ep small{font-size:.68rem;color:#9d9288}
+.cast{display:flex;gap:14px;padding:0 20px}
+.cast div{display:grid;justify-items:center;gap:4px;font-size:.72rem;color:#cfc5bb}
+.cast i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Rubik;font-weight:700;font-size:1.1rem}
+
+/* ---------- E: azulejos ---------- */
+.az{background:#F7F2E8}
+.az .hd{padding:20px 20px 6px}
+.az .hd b{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:600;color:#1B3F7A}
+.az .hd small{display:block;color:#6E6458;font-size:.8rem;margin-top:2px}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:10px 20px 0;border:3px solid #1B3F7A;border-radius:6px;overflow:hidden;background:#fff}
+.mosaic svg{display:block;width:100%;height:auto;border:.5px solid #c9d4e8}
+.az .legend{display:flex;justify-content:space-between;margin:8px 22px 0;font-size:.72rem;color:#6E6458}
+.az .today{position:absolute;inset:auto 14px 14px;background:#fff;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(27,63,122,.12)}
+.az .today svg{flex:none}
+.az .today b{font-family:Rubik;font-size:1rem}
+.az .today small{display:block;color:#6E6458;font-size:.76rem;margin:2px 0 8px}
+.az .today .go{display:inline-block;background:#1B3F7A;color:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-family:Rubik;font-size:.85rem}
+
+/* ---------- F: metro ---------- */
+.metro{background:#FAFAF7}
+.metro .hd{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.metro .hd b{font-family:Rubik;font-weight:700;font-size:1.25rem}
+.metro .hd small{display:block;color:#6E6458;font-size:.78rem}
+.metro .logo{width:38px;height:38px;border-radius:50%;border:4px solid #AD1519;display:grid;place-items:center;font-family:Rubik;font-weight:800;color:#1B3F7A;font-size:.9rem;background:#fff}
+.metro svg text{font-family:Rubik}
+.metro .card{position:absolute;inset:auto 14px 14px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.1);border-top:6px solid #E3A600}
+.metro .card small{color:#6E6458;font-size:.76rem}
+.metro .card b{display:block;font-family:Rubik;font-size:1.1rem;margin:2px 0 8px}
+.stops{display:flex;align-items:center;gap:0;margin:4px 0 12px}
+.stops span{flex:1;height:5px;background:#E3A600}.stops span.off{background:#e6e1d6}
+.stops i{width:14px;height:14px;border-radius:50%;border:3px solid #E3A600;background:#fff;flex:none}
+.stops i.on{background:#E3A600}.stops i.off{border-color:#e6e1d6}
+.stopl{display:flex;justify-content:space-between;font-size:.66rem;color:#6E6458;margin-top:-6px;margin-bottom:10px}
+.metro .go{display:block;text-align:center;background:#1F1A17;color:#fff;border-radius:14px;padding:11px;font-family:Rubik;font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>עוד שלושה כיוונים</h1>
+  <p class="lead">שונים לגמרי מהסיבוב הקודם: סדרה עם עלילה, יצירה אמנותית שנבנית, ומפה גרפית נקייה.</p>
+  <div class="concepts">
+
+  <!-- D -->
+  <div class="concept">
+    <span class="tag">רעיון ד</span>
+    <h2>הסדרה: נועה בספרד</h2>
+    <div class="phone"><div class="screen tv">
+      <div class="hero">
+        <svg viewBox="0 0 336 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="width:100%;height:330px">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29E4C"/><stop offset=".55" stop-color="#E4572E"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient></defs>
+          <rect width="336" height="400" fill="url(#sky)"/>
+          <circle cx="250" cy="150" r="46" fill="#FFD27A" opacity=".9"/>
+          <!-- rooftops of a Spanish street -->
+          <path d="M0 250 L30 250 L30 215 L60 200 L90 215 L90 245 L120 245 L120 190 L150 175 L180 190 L180 240 L210 240 L210 205 L235 190 L235 160 L245 150 L255 160 L255 190 L280 205 L280 250 L336 250 L336 400 L0 400Z" fill="#3B1620"/>
+          <rect x="40" y="225" width="10" height="14" fill="#FFC66B"/><rect x="132" y="205" width="10" height="14" fill="#FFC66B"/><rect x="160" y="210" width="10" height="14" fill="#FFC66B"/><rect x="220" y="215" width="9" height="12" fill="#FFC66B"/>
+          <!-- two characters at a café table -->
+          <g transform="translate(110 262)"><circle cx="20" cy="0" r="16" fill="#2a0f16"/><path d="M0 70 Q20 20 40 70Z" fill="#2a0f16"/><path d="M6 -6 Q20 -26 34 -6 Q36 10 30 14 L10 14 Q4 10 6 -6Z" fill="#2a0f16"/></g>
+          <g transform="translate(190 258)"><circle cx="20" cy="0" r="15" fill="#2a0f16"/><path d="M-2 74 Q20 18 42 74Z" fill="#2a0f16"/></g>
+          <rect x="140" y="320" width="70" height="6" rx="3" fill="#2a0f16"/><rect x="172" y="326" width="6" height="40" fill="#2a0f16"/>
+        </svg>
+        <div class="shade"></div>
+        <div class="brand"><b class="es">TEMPORADA 1 · A1</b><span>🔥 6 ימים</span></div>
+        <div class="meta">
+          <small>פרק 6 · ממשיכים לצפות</small>
+          <h3 class="es">Comer y beber</h3>
+          <p>נועה וקרלוס מגיעים לבר בגרנדה, והמלצר לא מבין מה הם רוצים…</p>
+          <div class="acts"><span class="play">▶ שיעור 2 · במסעדה</span><span class="more">פרטים</span></div>
+          <div class="prog"><i></i></div>
+        </div>
+      </div>
+      <div class="row"><h4>הפרקים</h4>
+        <div class="eps">
+          <div class="ep"><div class="th" style="background:linear-gradient(135deg,#E4572E,#7A1F2B)"><em>5</em><div class="bar"><i style="width:100%"></i></div></div><b class="es">Mi día a día</b><small>הושלם · 60 מילים</small></div>
+          <div class="ep"><div class="th" style="background:linear-gradient(135deg,#E3A600,#B35C00)"><em>6</em><div class="bar"><i style="width:35%"></i></div></div><b class="es">Comer y beber</b><small>שיעור 2 מתוך 3</small></div>
+          <div class="ep"><div class="th" style="background:linear-gradient(135deg,#3D7EA6,#1B3F7A);opacity:.55"><em>7</em></div><b class="es">De compras</b><small>🔒 אחרי הבוחן</small></div>
+        </div>
+      </div>
+      <div class="row"><h4>הדמויות</h4>
+        <div class="cast">
+          <div><i style="background:#E4572E">N</i><span class="es">Noa</span></div>
+          <div><i style="background:#3D7EA6">C</i><span class="es">Carlos</span></div>
+          <div><i style="background:#7FB069">L</i><span class="es">Lucía</span></div>
+          <div><i style="background:#555;color:#bbb">?</i>בפרק 8</div>
+        </div>
+      </div>
+    </div></div>
+    <p>הקורס הוא סדרה בעונה אחת, וכל יחידה היא פרק בסיפור של נועה בספרד. המסך נראה כמו אפליקציית סטרימינג: "ממשיכים לצפות", פרקים עם פס התקדמות ודמויות קבועות. הסיפור הוא מה שמושך להמשיך, ולא נקודות או מטבעות. זה מתאים במיוחד אם תצלם את הסרטונים.</p>
+  </div>
+
+  <!-- E -->
+  <div class="concept">
+    <span class="tag">רעיון ה</span>
+    <h2>הפסיפס: אריחים ספרדיים</h2>
+    <div class="phone"><div class="screen az">
+      <div class="hd"><b class="es">Mi azulejo</b><small>כל יחידה צובעת אריח. 12 אריחים = פסיפס שלם.</small></div>
+      <div class="mosaic" id="mosaic"></div>
+      <div class="legend"><span>5 אריחים שלמים</span><span>אריח 6: שלושה רבעים</span><span>314 מילים</span></div>
+      <div class="today">
+        <svg width="74" height="74" viewBox="0 0 100 100" id="todayTile"></svg>
+        <div><b>אריח 6 · <span class="es">Comer y beber</span></b><small>כל שיעור צובע רבע. נשאר רבע אחד, והבוחן סוגר את המסגרת.</small><span class="go">לצבוע את הרבע הבא</span></div>
+      </div>
+    </div></div>
+    <p>אפליקציה רגועה ואלגנטית, בהשראת האריחים הכחולים והצהובים של סביליה ופורטוגל. כל יחידה היא אריח, וכל שיעור צובע רבע ממנו. בסוף הקורס יש פסיפס שלם וייחודי: אפשר לשמור אותו כתמונה או להדפיס אותו כתעודה. בלי מטבעות ובלי לחץ, רק יצירה שגדלה.</p>
+  </div>
+
+  <!-- F -->
+  <div class="concept">
+    <span class="tag">רעיון ו</span>
+    <h2>קווי המטרו</h2>
+    <div class="phone"><div class="screen metro">
+      <div class="hd"><div><b>המסלול שלך ל-<span class="es">A1</span></b><small>3 קווים · 12 תחנות · 1 יעד</small></div><span class="logo">A1</span></div>
+      <svg viewBox="0 0 336 470" width="336" height="470" aria-hidden="true" style="direction:ltr">
+        <!-- line 1, red: me and my world -->
+        <path d="M290 40 L290 150 L230 210" fill="none" stroke="#AD1519" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- line 2, yellow: my day -->
+        <path d="M230 210 L120 210 L80 250" fill="none" stroke="#E3A600" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- line 3, blue: free time and travel, faded = not reached yet -->
+        <path d="M80 250 L80 360 L150 420 L250 420" fill="none" stroke="#1B3F7A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+        <!-- stations -->
+        <g font-size="11" fill="#1F1A17">
+          <circle cx="290" cy="40" r="8" fill="#fff" stroke="#AD1519" stroke-width="4"/><text x="276" y="44" text-anchor="end">1 · ¡Hola!</text>
+          <circle cx="290" cy="76" r="8" fill="#fff" stroke="#AD1519" stroke-width="4"/><text x="276" y="80" text-anchor="end">2 · ¿Quién eres?</text>
+          <circle cx="290" cy="112" r="8" fill="#fff" stroke="#AD1519" stroke-width="4"/><text x="276" y="116" text-anchor="end">3 · Mi familia</text>
+          <circle cx="290" cy="150" r="8" fill="#fff" stroke="#AD1519" stroke-width="4"/><text x="276" y="154" text-anchor="end">4 · Mi casa</text>
+          <!-- interchange -->
+          <rect x="216" y="196" width="28" height="28" rx="14" fill="#fff" stroke="#1F1A17" stroke-width="3"/><text x="230" y="244" text-anchor="middle">5 · Mi día</text>
+          <circle cx="160" cy="210" r="11" fill="#E3A600" stroke="#fff" stroke-width="4"/><text x="160" y="190" text-anchor="middle" font-weight="700">6 · Comer y beber</text>
+          <circle cx="120" cy="210" r="8" fill="#fff" stroke="#E3A600" stroke-width="4"/><text x="108" y="200" text-anchor="end">7 · De compras</text>
+          <rect x="66" y="236" width="28" height="28" rx="14" fill="#fff" stroke="#1F1A17" stroke-width="3" opacity=".5"/><text x="102" y="254" opacity=".5">8 · Tiempo libre</text>
+          <g opacity=".45">
+            <circle cx="80" cy="300" r="8" fill="#fff" stroke="#1B3F7A" stroke-width="4"/><text x="96" y="304">9 · ¿Qué tiempo hace?</text>
+            <circle cx="80" cy="350" r="8" fill="#fff" stroke="#1B3F7A" stroke-width="4"/><text x="96" y="354">10 · Planes</text>
+            <circle cx="150" cy="420" r="8" fill="#fff" stroke="#1B3F7A" stroke-width="4"/><text x="150" y="444" text-anchor="middle">11 · Salud y viajes</text>
+          </g>
+          <!-- destination -->
+          <rect x="236" y="402" width="70" height="36" rx="10" fill="#1F1A17"/><text x="271" y="425" text-anchor="middle" fill="#fff" font-weight="700">DELE A1</text>
+        </g>
+        <!-- you are here -->
+        <g transform="translate(160 160)"><path d="M0 0 l-7 -12 a8 8 0 1 1 14 0z" fill="#AD1519"/><circle cx="0" cy="-15" r="3" fill="#fff"/></g>
+        <!-- line legend -->
+        <g font-size="10" fill="#6E6458"><rect x="20" y="40" width="18" height="6" rx="3" fill="#AD1519"/><text x="44" y="47">אני והעולם</text><rect x="20" y="58" width="18" height="6" rx="3" fill="#E3A600"/><text x="44" y="65">היום שלי</text><rect x="20" y="76" width="18" height="6" rx="3" fill="#1B3F7A"/><text x="44" y="83">זמן פנוי ודרכים</text></g>
+      </svg>
+      <div class="card">
+        <small>אתם כאן · הקו הצהוב</small><b class="es">6 · Comer y beber</b>
+        <div class="stops"><i class="on"></i><span></span><i class="on"></i><span class="off"></span><i></i><span class="off"></span><i class="off"></i><span class="off"></span><i class="off"></i></div>
+        <div class="stopl"><span>שיעור 1</span><span>שיעור 2</span><span>שיעור 3</span><span>סיכום</span><span>בוחן</span></div>
+        <span class="go">לנסיעה הבאה · שיעור 2</span>
+      </div>
+    </div></div>
+    <p>מפה גרפית נקייה בהשראת מפות מטרו. הקורס בנוי משלושה קווים צבעוניים: "אני והעולם", "היום שלי" ו"זמן פנוי ודרכים". היחידות הן תחנות, ויש תחנות החלפה בין הקווים. הכרטיס למטה מראה את התחנות הקטנות של היחידה הנוכחית: השיעורים, הסיכום והבוחן. מודרני, ברור ובוגר.</p>
+  </div>
+  </div>
+</div>
+<script>
+/* azulejo tiles: one pattern, painted by quarters */
+function tile(fill,q){ // q = painted quarters 0..4
+  const c=fill?['#1B3F7A','#E3A600','#3D7EA6']:['#d6dce8','#e8e2d2','#dfe5ef'];
+  const quarter=(i,on)=>{ const a=on?c:['#d6dce8','#ece6d6','#e3e8f0']; const r=[0,90,180,270][i];
+    return `<g transform="rotate(${r} 50 50)"><path d="M50 50 L50 0 L100 0 L100 50Z" fill="#fff"/><path d="M50 50 Q60 20 50 4 Q80 10 96 50 Q70 40 50 50Z" fill="${a[0]}"/><circle cx="78" cy="22" r="7" fill="${a[1]}"/><path d="M50 50 L62 38" stroke="${a[2]}" stroke-width="4"/></g>`; };
+  let s=''; for(let i=0;i<4;i++) s+=quarter(i,i<q); s+=`<circle cx="50" cy="50" r="9" fill="${q?c[1]:'#e8e2d2'}" stroke="${q?c[0]:'#d6dce8'}" stroke-width="3"/>`;
+  return s; }
+const m=document.getElementById('mosaic');
+for(let u=1;u<=12;u++){ const q=u<6?4:u===6?3:0; m.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 100 100">${tile(u<=6,q)}${q===0?`<text x="50" y="56" text-anchor="middle" font-size="16" font-family="Rubik" fill="#a9b3c6">${u}</text>`:''}</svg>`); }
+document.getElementById('todayTile').innerHTML=tile(true,3)+'<rect x="1" y="1" width="98" height="98" fill="none" stroke="#1B3F7A" stroke-width="2" stroke-dasharray="6 5"/>';
+/* #d, #e or #f shows a single concept (used for the screenshots) */
+const one={'#d':0,'#e':1,'#f':2}[location.hash];
+if(one!==undefined){ document.querySelectorAll('.concept').forEach((c,i)=>{ if(i!==one) c.remove(); });
+  document.querySelector('h1').remove(); document.querySelector('.lead').remove(); document.querySelector('.concepts').style.gridTemplateColumns='1fr'; }
+</script>
+</body>
+</html>

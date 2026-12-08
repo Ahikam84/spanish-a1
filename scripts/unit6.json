@@ -1,0 +1,18 @@
+{
+  "n": 6,
+  "es": "Comer y beber",
+  "out": "unit6-comer.html",
+  "template": "unit5-dia.html",
+  "data": "content/unit6-data.js",
+  "app": "content/unit6-app.js",
+  "extra": "content/unit6-extra.js",
+  "prev": {"url": "unit5.html", "es": "Mi día a día"},
+  "segs": [
+    [{"to": 80, "w": [0, 8, 16, 2]}, {"to": 160, "w": [1, 14, 17, 18, 19]}, {"to": 230, "w": [3, 4, 5, 6, 7]}, {"to": 300, "w": [9, 10, 11, 12, 13]}, {"to": 380, "w": [15, 20, 21]}],
+    [{"to": 90, "w": [7, 9, 2, 3, 4, 6]}, {"to": 160, "w": [0, 1, 16]}, {"to": 240, "w": [14, 5, 15]}, {"to": 300, "w": [8, 10, 11]}, {"to": 360, "w": [12, 13, 18, 17]}],
+    [{"to": 80, "w": [2, 10, 11, 13, 5, 3]}, {"to": 160, "w": [0, 1]}, {"to": 220, "w": [14, 15]}, {"to": 280, "w": [4, 6, 7, 8]}, {"to": 360, "w": [12, 9, 17, 16]}]
+  ],
+  "board": ["אוכל ושתייה", "התפריט", "querer ו-preferir"],
+  "noun": [{"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}, {"u": "מילים", "nw": "מילים חדשות"}],
+  "conf": {"el pan": "el queso", "el queso": "el pan", "la manzana": "la naranja", "la naranja": "la manzana", "la carne": "el pescado", "el pescado": "el pollo", "el pollo": "la carne", "el té": "el café con leche", "la leche": "el zumo", "el zumo": "la leche", "la cerveza": "el vino", "el vino": "la cerveza", "de primero": "de segundo", "de segundo": "de primero", "de postre": "de primero", "la carta": "la cuenta", "la cuenta": "la carta", "la sopa": "el postre", "querer": "preferir", "preferir": "querer", "tengo hambre": "tengo sed", "tengo sed": "tengo hambre", "con": "sin", "sin": "con", "también": "tampoco", "tampoco": "también", "caliente": "frío / fría", "frío / fría": "caliente", "un poco de": "mucho / mucha", "mucho / mucha": "un poco de"}
+}

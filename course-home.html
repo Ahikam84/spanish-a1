@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español · A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap">
+<style>
+/* Course home: one screen. A picture of where you are in Spain (changes per unit), one button to continue,
+   then the whole course as one line of 12 stops. A tab bar keeps room for words and games later. */
+:root{
+  --bg:#FAF8F5; --card:#FFFFFF; --ink:#1C1917; --muted:#78716C; --faint:#D6D3D1; --line:#EEEAE5;
+  --red:#B4232A; --red-soft:rgba(180,35,42,.12); --gold:#E8C27A; --night:#1C1412;
+  --f-display:"Playfair Display",Georgia,serif; --f-body:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#14100E; --card:#1F1916; --ink:#F2ECE5; --muted:#A99F93; --faint:#4A403A; --line:#2E2622;
+  --red:#F0555B; --red-soft:rgba(240,85,91,.16); color-scheme:dark }}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.es{direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:88px;background:var(--bg)}
+
+/* the picture */
+.hero{position:relative;background:var(--night);color:#fff}
+.hero .art{height:330px;position:relative;overflow:hidden}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,18,.42) 0,rgba(28,20,18,0) 26%,rgba(28,20,18,0) 44%,rgba(28,20,18,.8) 66%,var(--night) 76%)}
+.top{position:absolute;top:max(22px,env(safe-area-inset-top));right:20px;left:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:2}
+.hi{font-size:.88rem;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.35);display:grid;justify-items:start}
+.hi b{font-size:1.4rem;font-weight:700;color:#fff}
+.hi button{font:inherit;font-size:.78rem;color:#fff;background:rgba(0,0,0,.3);border:0;border-radius:99px;padding:3px 10px;margin-top:4px;cursor:pointer}
+.hi form{display:flex;gap:6px;margin-top:6px}
+.hi input{font:inherit;font-size:.9rem;width:130px;border:0;border-radius:10px;padding:6px 10px}
+.hi form button{margin:0;background:#fff;color:var(--night);font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:.8rem;font-weight:600;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:99px;padding:5px 11px;color:#fff;white-space:nowrap}
+.hero .txt{position:relative;z-index:1;margin-top:-96px;padding:0 20px 22px}
+.hero small{color:var(--gold);font-size:.82rem;font-weight:500}
+.hero h1{margin:2px 0 4px;font-family:var(--f-display);font-weight:600;font-size:2.15rem;line-height:1.08;text-align:right}
+.hero p{margin:0 0 14px;color:#C9BFB6;font-size:.9rem}
+.meter{display:flex;gap:4px;margin-bottom:14px}
+.meter i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.18)}
+.meter i.on{background:var(--gold)}
+.go{display:block;text-align:center;border-radius:14px;padding:14px;font-weight:600;font-size:1rem;background:#fff;color:#1C1917;transition:transform .1s}
+.go:active{transform:scale(.99)}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 20px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid}
+.stats b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.stats span{font-size:.76rem;color:var(--muted)}
+
+/* the course as one line */
+.course{padding:0 20px 20px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 6px}
+.sec b{font-size:1.02rem}
+.sec span{font-size:.8rem;color:var(--muted)}
+.line{position:relative;padding-right:32px}
+.line::before{content:"";position:absolute;right:10px;top:26px;bottom:26px;width:4px;border-radius:99px;background:var(--faint)}
+.line .fill{position:absolute;right:10px;top:26px;width:4px;border-radius:99px;background:var(--red)}
+.stop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:4px 0}
+.stop::before{content:"";position:absolute;right:-29px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--faint);box-sizing:border-box}
+.stop.done::before{background:var(--red);border-color:var(--red)}
+.stop.cur::before{width:22px;height:22px;margin-top:-11px;right:-32px;border:4px solid var(--red);background:var(--card);box-shadow:0 0 0 5px var(--red-soft)}
+.stop .t{display:grid;line-height:1.35;min-width:0}
+.stop .t b{font-size:.98rem;font-weight:600}
+.stop .t small{font-size:.76rem;color:var(--muted)}
+.stop.cur .t b{color:var(--red)}
+.stop.todo .t b{color:var(--muted);font-weight:500}
+a.stop:hover .t b{color:var(--red)}
+.stamp{width:38px;height:38px;flex:none;margin:0;transform:rotate(-9deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.stamp.r1{transform:rotate(6deg)}.stamp.r2{transform:rotate(-3deg)}
+@media (prefers-color-scheme: dark){.stamp{filter:brightness(.95)}}
+.side{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.stop.cur .side{color:var(--red);font-weight:600}
+.due{font-size:.72rem;background:var(--red-soft);color:var(--red);border-radius:99px;padding:1px 8px;margin-top:2px;justify-self:start}
+.note{font-size:.78rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
+
+/* tab bar */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px max(12px,env(safe-area-inset-bottom));z-index:5}
+.tabs a,.tabs button{flex:1;display:grid;justify-items:center;gap:3px;font:inherit;font-size:.72rem;color:var(--muted);background:none;border:0;cursor:pointer;position:relative;padding:2px 0}
+.tabs svg{width:22px;height:22px}
+.tabs .on{color:var(--red);font-weight:600}
+.tabs .soon{color:var(--faint)}
+.tabs .soon i{position:absolute;top:-6px;left:50%;margin-left:4px;font-style:normal;font-size:.58rem;background:var(--line);color:var(--muted);border-radius:99px;padding:0 6px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.85rem;border-radius:99px;padding:7px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="hero">
+    <div class="art" id="art" aria-hidden="true"></div>
+    <div class="top"><div class="hi" id="hi"></div><div class="pills" id="pills"></div></div>
+    <div class="txt" id="now"></div>
+  </section>
+  <div class="stats" id="stats"></div>
+  <section class="course">
+    <div class="sec"><b>הקורס</b><span>12 יחידות · רמה <span class="es">A1</span></span></div>
+    <div class="line" id="line"></div>
+    <p class="note">ההתקדמות נשמרת בדפדפן הזה. כל יחידה בנויה משלושה שיעורים, משימות סיכום ובוחן, ועל כל בוחן שעוברים מקבלים חותמת.</p>
+  </section>
+</main>
+<nav class="tabs" aria-label="תפריט">
+  <a class="on" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</a>
+  <button class="soon" type="button" data-soon="תרגול מילים"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>מילים</button>
+  <button class="soon" type="button" data-soon="משחקי תרגול"><i>בקרוב</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>משחקים</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+__SCENES__
+{
+const UNITS=[
+ {n:1,es:'¡Hola!',he:'צלילים, משפטים לכיתה ומספרים עד 20'},
+ {n:2,es:'¿Quién eres?',he:'להציג את עצמי: שם, מוצא, גיל ומקצוע'},
+ {n:3,es:'Mi familia',he:'המשפחה, מראה ואופי'},
+ {n:4,es:'Mi casa, mi barrio',he:'הבית, הרהיטים והשכונה'},
+ {n:5,es:'Mi día a día',he:'השעה, סדר היום ופעלים בהווה'},
+ {n:6,es:'Comer y beber',he:'אוכל, מסעדה והעדפות'},
+ {n:7,es:'De compras',he:'קניות, בגדים ומחירים'},
+ {n:8,es:'Tiempo libre',he:'תחביבים ו-gustar'},
+ {n:9,es:'¿Qué tiempo hace?',he:'מזג אוויר, חודשים ותאריכים'},
+ {n:10,es:'Planes',he:'תוכניות והזמנות: ir a'},
+ {n:11,es:'Salud y viajes',he:'הגוף, בריאות, רגשות, תחבורה ומלון'},
+ {n:12,es:'Repaso + DELE A1',he:'חזרה ומבחן מדומה'}];
+const LESSONS=__LESSONS__;
+const READY=__READY__, STEPS=['l1','l2','l3','wrap','quiz'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(n,k,d)=>{ try{ const v=localStorage.getItem('u'+String(n).padStart(2,'0')+':'+k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+const now=Date.now(), days=new Set();
+const info=UNITS.map(u=>{
+  if(u.n>READY) return Object.assign({soon:true,done:[]},u);
+  const done=get(u.n,'done2',[]).filter(id=>STEPS.includes(id)), srs=get(u.n,'srs',{}), seen=Object.values(srs).filter(s=>s.seen);
+  get(u.n,'days',[]).forEach(d=>days.add(d));
+  const started=done.length>0||seen.length>0||Object.keys(get(u.n,'pos',{})).length>0;
+  return Object.assign({done,finished:done.includes('quiz')||done.length>=STEPS.length,seen:seen.length,due:seen.filter(s=>s.due<=now).length,started},u);
+});
+const ready=info.filter(u=>!u.soon);
+// where the learner is: the latest unit started and not finished, else the first not finished
+const cur=ready.filter(u=>u.started&&!u.finished).pop()||ready.find(u=>!u.finished);
+const allDone=!cur;
+const unit=cur||ready[ready.length-1];
+function streak(){ let n=0; const d=new Date(); if(!days.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while(days.has(d.toISOString().slice(0,10))){ n++; d.setDate(d.getDate()-1); } return n; }
+const words=ready.reduce((a,u)=>a+u.seen,0), finished=ready.filter(u=>u.finished).length, due=ready.reduce((a,u)=>a+u.due,0), sk=streak();
+
+/* the picture of this unit */
+document.getElementById('art').innerHTML=(typeof SCENES!=='undefined'&&SCENES[unit.n])||'';
+
+/* greeting and name */
+const h=new Date().getHours(), greet=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+const NAME_KEY='a1:name';
+function drawHi(edit){
+  let name=''; try{ name=localStorage.getItem(NAME_KEY)||''; }catch(e){}
+  const el=document.getElementById('hi');
+  if(edit){ el.innerHTML=`<span>${greet}</span><form><input id="nameIn" maxlength="24" placeholder="השם שלך" value="${esc(name)}" aria-label="השם שלך"><button type="submit">שמירה</button></form>`;
+    const f=el.querySelector('form'), inp=el.querySelector('input'); inp.focus();
+    f.onsubmit=e=>{ e.preventDefault(); try{ localStorage.setItem(NAME_KEY,inp.value.trim()); }catch(err){} drawHi(false); }; return; }
+  el.innerHTML=name?`<span>${greet}</span><b>${esc(name)}</b>`:`<span>${greet}</span><b class="es" lang="es">¡Hola!</b><button type="button">איך קוראים לך?</button>`;
+  const b=el.querySelector('button'); if(b) b.onclick=()=>drawHi(true);
+}
+drawHi(false);
+document.getElementById('pills').innerHTML=(sk?`<span class="pill">🔥 ${sk}</span>`:'')+(due?`<span class="pill">${due} לחזרה</span>`:'');
+
+/* what's next */
+const NEXT={l1:0,l2:1,l3:2};
+const next=STEPS.find(id=>!unit.done.includes(id));
+let line, small;
+if(allDone){ small='סיימתם את כל 12 היחידות'; line='אפשר לחזור לכל יחידה, או לעשות שוב את המבחן המדומה'; }
+else{
+  const L=(LESSONS[unit.n]||[]);
+  if(next in NEXT){ const l=L[NEXT[next]]; small=`יחידה ${unit.n} מתוך 12 · שיעור ${NEXT[next]+1} מתוך 3`; line=l?`היום: <span class="es">${esc(l[0])}</span> · ${esc(l[1])}`:esc(unit.he); }
+  else if(next==='wrap'){ small=`יחידה ${unit.n} מתוך 12 · ${unit.n===12?'המבחן המדומה':'משימות סיכום'}`; line=unit.n===12?'קריאה, שמיעה, כתיבה ודיבור, כמו במבחן':'האזנה, כתיבה ודיבור על כל היחידה'; }
+  else { small=`יחידה ${unit.n} מתוך 12 · ${unit.n===12?'המבחן המסכם':'הבוחן'}`; line=unit.n===12?'7 מתוך 10, וסיימתם את רמה A1':'7 מתוך 10, ומקבלים את החותמת'; }
+}
+const label=allDone?'ליחידת החזרה':unit.started?'ממשיכים':'מתחילים';
+document.getElementById('now').innerHTML=`<small>${small}</small><h1 class="es" lang="es">${allDone?'¡Enhorabuena!':esc(unit.es)}</h1><p>${line}</p>
+  <div class="meter" aria-label="${unit.done.length} מתוך 5 שלבים">${STEPS.map(id=>`<i class="${unit.done.includes(id)?'on':''}"></i>`).join('')}</div>
+  <a class="go" href="unit${unit.n}.html">${label}</a>`;
+
+document.getElementById('stats').innerHTML=`<div><b>${words}</b><span>מילים</span></div><div><b>${finished}/12</b><span>יחידות</span></div><div><b>${days.size}</b><span>ימי לימוד</span></div>`;
+
+/* the whole course */
+let k=0;
+document.getElementById('line').innerHTML='<span class="fill" id="fill"></span>'+info.map(u=>{
+  const isCur=u===cur, cls=u.finished?'done':isCur?'cur':'todo';
+  const sub=u.soon?'בקרוב':u.finished?`יחידה ${u.n} · הושלמה`:isCur?`יחידה ${u.n} · עכשיו`:u.started?`יחידה ${u.n} · ${u.done.length}/5 שלבים`:`יחידה ${u.n}`;
+  const side=u.finished?`<img class="stamp r${(k++)%3}" src="stamps/unit${u.n}.webp" alt="חותמת: ${esc(u.es)}" width="38" height="38" loading="lazy">`:isCur?`<span class="side">${Math.round(u.done.length/5*100)}%</span>`:'';
+  const inner=`<span class="t"><b class="es" lang="es">${esc(u.es)}</b><small>${sub}</small>${u.due?`<span class="due">${u.due} לחזרה</span>`:''}</span>${side}`;
+  return u.soon?`<div class="stop todo" data-n="${u.n}">${inner}</div>`:`<a class="stop ${cls}" href="unit${u.n}.html" data-n="${u.n}">${inner}</a>`;
+}).join('');
+/* the red part of the line runs up to the current stop (or the last finished one) */
+function fillLine(){ const L=document.getElementById('line'), stops=[...L.querySelectorAll('.stop')];
+  const upto=cur?cur.n:Math.max(0,...info.filter(u=>u.finished).map(u=>u.n)); const f=document.getElementById('fill');
+  if(!upto||upto===1&&!info[0].finished){ f.style.height='0'; return; }
+  const s=stops[upto-1], top=26; f.style.height=Math.max(0,s.offsetTop+s.offsetHeight/2-top)+'px'; }
+fillLine(); addEventListener('resize',fillLine);
+
+/* tabs that aren't ready yet */
+const toast=document.getElementById('toast'); let tt;
+document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>{ toast.textContent=b.dataset.soon+' · בקרוב'; toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('show'),1600); });
+}
+</script>
+</body>
+</html>

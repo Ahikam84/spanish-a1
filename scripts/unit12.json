@@ -1,0 +1,192 @@
+{
+ "n": 12,
+ "es": "Repaso + DELE A1",
+ "out": "unit12-repaso.html",
+ "template": "unit10-planes.html",
+ "data": "content/unit12-data.js",
+ "app": "content/unit12-app.js",
+ "extra": "content/unit12-extra.js",
+ "prev": {
+  "url": "unit11.html",
+  "es": "Salud y viajes"
+ },
+ "segs": [
+  [
+   {
+    "to": 80,
+    "w": [
+     4,
+     2,
+     3,
+     6,
+     9
+    ]
+   },
+   {
+    "to": 150,
+    "w": [
+     0,
+     1,
+     5,
+     7,
+     8
+    ]
+   },
+   {
+    "to": 210,
+    "w": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "to": 300,
+    "w": [
+     16,
+     17
+    ]
+   }
+  ],
+  [
+   {
+    "to": 80,
+    "w": [
+     7,
+     9,
+     11,
+     10
+    ]
+   },
+   {
+    "to": 150,
+    "w": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "to": 220,
+    "w": [
+     8
+    ]
+   },
+   {
+    "to": 300,
+    "w": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ],
+  [
+   {
+    "to": 80,
+    "w": [
+     17,
+     11,
+     1,
+     2,
+     8,
+     9,
+     15,
+     16
+    ]
+   },
+   {
+    "to": 150,
+    "w": [
+     0,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "to": 220,
+    "w": [
+     6,
+     7,
+     10
+    ]
+   },
+   {
+    "to": 250,
+    "w": [
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "to": 300,
+    "w": [
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   }
+  ]
+ ],
+ "board": [
+  "ser · estar · hay",
+  "מילות שאלה",
+  "gustar · ir a"
+ ],
+ "noun": [
+  {
+   "u": "מילים לחזרה",
+   "nw": "מילים שחזרתם עליהן"
+  },
+  {
+   "u": "מילים לחזרה",
+   "nw": "מילים שחזרתם עליהן"
+  },
+  {
+   "u": "מילים לחזרה",
+   "nw": "מילים שחזרתם עליהן"
+  }
+ ],
+ "conf": {
+  "¿cómo te llamas?": "¿de dónde eres?",
+  "¿de dónde eres?": "¿cómo te llamas?",
+  "¿cuántos años tienes?": "¿a qué te dedicas?",
+  "¿a qué te dedicas?": "¿cuántos años tienes?",
+  "hay": "está",
+  "está": "hay",
+  "al lado de": "cerca de",
+  "cerca de": "al lado de",
+  "es alto / alta": "está casado / casada",
+  "está casado / casada": "es alto / alta",
+  "normalmente": "nunca",
+  "nunca": "normalmente",
+  "quiero": "para mí",
+  "para mí": "quiero",
+  "¿cuánto cuesta?": "¿tiene otra talla?",
+  "¿tiene otra talla?": "¿cuánto cuesta?",
+  "me gusta": "me encanta",
+  "me encanta": "me gusta",
+  "a mí también": "a mí tampoco",
+  "a mí tampoco": "a mí también",
+  "hace calor": "llueve",
+  "llueve": "hace calor",
+  "¿quieres venir?": "¿quedamos?",
+  "¿quedamos?": "¿quieres venir?",
+  "lo siento, no puedo": "tengo que trabajar",
+  "tengo que trabajar": "lo siento, no puedo"
+ }
+}

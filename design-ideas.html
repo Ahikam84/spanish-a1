@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רעיונות עיצוב · קורס ספרדית</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root{--red:#AD1519;--gold:#E3A600;--ink:#1F1A17;--muted:#6E6458;--paper:#F4E7C9;--paper2:#EAD7AE;--line:#C9AE7A}
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE2;font-family:Heebo,system-ui,sans-serif;color:var(--ink)}
+.page{max-width:1240px;margin:0 auto;padding:32px 24px 60px}
+h1{font-family:Rubik;font-weight:600;margin:0 0 6px;font-size:1.8rem}
+.lead{color:var(--muted);margin:0 0 28px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start}
+.concept{display:grid;gap:14px;justify-items:center}
+.concept h2{font-family:Rubik;font-weight:600;font-size:1.25rem;margin:0}
+.concept p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55;max-width:360px}
+.tag{font-size:.78rem;background:#fff;border-radius:99px;padding:2px 10px;color:var(--red);font-weight:500}
+/* phone frame */
+.phone{width:360px;height:740px;border-radius:44px;background:#111;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative}
+.es{direction:ltr;unicode-bidi:isolate;font-family:Rubik}
+
+/* ---------- A: treasure map ---------- */
+.map{background:radial-gradient(ellipse at 30% 20%,#FBF1D8 0,var(--paper) 55%,var(--paper2) 100%)}
+.map .top{position:absolute;inset:0 0 auto 0;padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.map .title{font-family:Rubik;font-weight:700;font-size:1.25rem;color:#5B3A1A}
+.map .title small{display:block;font-family:Heebo;font-weight:400;font-size:.78rem;color:#8A6A43}
+.coins{display:flex;gap:6px}
+.coin{background:#fff8e6;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:600;color:#6b4a1f;display:flex;gap:4px;align-items:center}
+.map svg{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;z-index:2}
+.pin .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:1.05rem;border:3px solid #fff;box-shadow:0 3px 8px rgba(90,50,10,.35)}
+.pin.done .dot{background:var(--gold);color:#5B3A1A}
+.pin.cur .dot{background:var(--red);color:#fff;width:56px;height:56px;box-shadow:0 0 0 6px rgba(173,21,25,.18),0 3px 8px rgba(90,50,10,.35)}
+.pin.lock .dot{background:#d9c7a0;color:#8A6A43}
+.pin .nm{direction:ltr;unicode-bidi:isolate;font-size:.7rem;background:rgba(255,248,230,.92);border-radius:8px;padding:1px 6px;color:#5B3A1A;white-space:nowrap;font-family:Rubik}
+.pin .stamp{position:absolute;top:-8px;left:-10px;font-size:.6rem;background:#fff;border:1.5px solid var(--red);color:var(--red);border-radius:6px;padding:0 4px;transform:rotate(-14deg);font-weight:700}
+.chest{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;font-size:.7rem;color:#5B3A1A;font-family:Rubik}
+.sheet{position:absolute;inset:auto 0 0 0;background:#FFFDF8;border-radius:26px 26px 0 0;padding:16px 20px 22px;box-shadow:0 -8px 24px rgba(90,50,10,.18);z-index:4}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center}
+.sheet b{font-family:Rubik;font-size:1.1rem}
+.sheet small{color:var(--muted);font-size:.8rem}
+.bar{height:6px;background:#eee3cf;border-radius:99px;overflow:hidden;margin:10px 0 12px}.bar i{display:block;height:100%;background:var(--gold)}
+.btn{display:block;text-align:center;background:var(--red);color:#fff;border-radius:16px;padding:12px;font-weight:600;font-family:Rubik}
+.compass{position:absolute;left:18px;top:86px;z-index:2;opacity:.75}
+
+/* ---------- B: passport ---------- */
+.pass{background:#7A1013;color:#fff}
+.pass .cover{padding:22px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.pass .cover b{font-family:Rubik;font-size:1.05rem;letter-spacing:.04em}
+.pass .cover small{display:block;font-size:.72rem;opacity:.8}
+.book{position:absolute;inset:78px 14px 14px;background:#FBF6EC;border-radius:18px;color:var(--ink);padding:16px;overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(173,21,25,.05) 27px 28px)}
+.book h3{margin:0 0 2px;font-family:Rubik;font-size:1rem}
+.book .sub{font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{aspect-ratio:1;border-radius:50%;border:2.5px dashed #d7cbb6;display:grid;place-items:center;text-align:center;font-size:.66rem;color:#a99c86;padding:6px;line-height:1.2}
+.st.got{border-style:solid;color:var(--red);border-color:var(--red);transform:rotate(-8deg);background:rgba(255,255,255,.6)}
+.st.got:nth-child(2n){transform:rotate(7deg);color:#1C5E8C;border-color:#1C5E8C}
+.st.got:nth-child(3n){transform:rotate(-3deg);color:#7A5500;border-color:#B88600}
+.st b{display:block;font-family:Rubik;font-size:.78rem}
+.st.next{border-color:var(--gold);color:#7A5500;background:#FFF6DA}
+.ticket{margin-top:14px;display:flex;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #e7dcc6}
+.ticket .l{flex:1;background:#fff;padding:10px 12px}
+.ticket .l small{color:var(--muted);font-size:.7rem}
+.ticket .l b{display:block;font-family:Rubik}
+.ticket .r{background:var(--red);color:#fff;padding:10px 14px;display:grid;place-items:center;font-family:Rubik;font-weight:600;border-right:2px dashed #fff}
+.cards{margin-top:12px;display:flex;gap:8px}
+.pc{flex:1;background:#fff;border-radius:10px;padding:8px;font-size:.72rem;box-shadow:0 1px 3px rgba(0,0,0,.08);transform:rotate(-2deg)}
+.pc:nth-child(2){transform:rotate(2deg)}
+.pc b{font-family:Rubik;font-size:.85rem;display:block}
+
+/* ---------- C: the plaza ---------- */
+.plaza{background:linear-gradient(#BFE3F5 0,#E7F4FA 46%,#F3E3C3 46%,#EBD3A6 100%)}
+.plaza .top{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.plaza .top b{font-family:Rubik;font-size:1.15rem}
+.plaza .top small{display:block;font-size:.75rem;color:var(--muted)}
+.plaza svg{display:block;margin-top:6px}
+.lbl{position:absolute;font-size:.66rem;background:#fff;border-radius:8px;padding:1px 6px;font-family:Rubik;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.lbl.new{background:var(--gold);color:#3b2a00;font-weight:600}
+.panel{position:absolute;inset:auto 14px 14px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.panel .row{display:flex;gap:10px;align-items:center}
+.panel .ic{width:42px;height:42px;border-radius:12px;background:#FBE9E7;display:grid;place-items:center;font-size:1.3rem}
+.panel b{font-family:Rubik}
+.panel small{color:var(--muted);font-size:.78rem}
+.panel .btn{margin-top:10px}
+.mini{display:flex;gap:6px;margin-top:10px}
+.mini span{flex:1;text-align:center;font-size:.7rem;background:#F6F1E8;border-radius:10px;padding:6px 2px;color:var(--muted)}
+.mini span b{display:block;font-family:Rubik;color:var(--ink);font-size:.95rem}
+
+.extras{margin-top:40px;background:#fff;border-radius:20px;padding:22px 24px}
+.extras h2{font-family:Rubik;font-weight:600;margin:0 0 10px;font-size:1.2rem}
+.extras ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>שלושה כיוונים לקורס</h1>
+  <p class="lead">אותו תוכן ואותם שיעורים. משתנה רק המסגרת: איך רואים את הדרך, איך מרגישים התקדמות, ומה "מרוויחים".</p>
+  <div class="concepts">
+
+  <!-- A -->
+  <div class="concept">
+    <span class="tag">רעיון א</span>
+    <h2>מפת האוצר של ספרד</h2>
+    <div class="phone"><div class="screen map">
+      <div class="top">
+        <div class="title"><span class="es">El mapa</span><small>הדרך שלך ל-A1</small></div>
+        <div class="coins"><span class="coin">🔥 6</span><span class="coin">🪙 214</span></div>
+      </div>
+      <svg viewBox="0 0 336 716" aria-hidden="true">
+        <path d="M8 520 q12 -8 24 0 t24 0" stroke="#8fb4c9" fill="none" stroke-width="2"/><path d="M262 520 q12 -8 24 0 t24 0" stroke="#8fb4c9" fill="none" stroke-width="2"/><path d="M20 300 q12 -8 24 0" stroke="#8fb4c9" fill="none" stroke-width="2"/>
+        <polygon points="40,122 110,112 180,108 250,110 300,141 325,154 300,222 270,285 285,322 255,397 220,435 160,460 120,472 95,447 70,410 80,372 70,297 85,247 60,197 55,160" fill="#E9D3A3" stroke="#B9955C" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="40" y="330" font-size="9" fill="#9b8160" font-family="Rubik" transform="rotate(-80 40 330)">PORTUGAL</text>
+        <text x="300" y="440" font-size="9" fill="#7fa3b8" font-family="Rubik">Mediterráneo</text>
+        <path d="M100 422 Q130 452 160 450 Q235 420 255 290 Q215 255 170 272" fill="none" stroke="#8A3B12" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M170 272 Q190 200 232 191 Q232 140 200 129 Q130 150 110 235" fill="none" stroke="#8A3B12" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".4"/>
+      </svg>
+      <svg class="compass" width="44" height="44" style="inset:auto;left:16px;top:auto;bottom:168px" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff8e6" stroke="#B9955C"/><path d="M22 6 L26 22 L22 38 L18 22 Z" fill="#AD1519"/><path d="M22 22 L26 22 L22 38 L18 22Z" fill="#8A6A43"/><text x="22" y="5" font-size="6" text-anchor="middle" fill="#5B3A1A">N</text></svg>
+      <div class="pin done" style="left:100px;top:422px"><span class="dot">1</span><span class="nm">Sevilla · ¡Hola!</span></div>
+      <div class="pin done" style="left:160px;top:450px"><span class="dot">2</span><span class="nm">Málaga</span></div>
+      <div class="pin done" style="left:255px;top:290px"><span class="dot">3</span><span class="nm">Valencia</span></div>
+      <div class="pin cur" style="left:170px;top:272px"><span class="dot">4</span><span class="nm">Madrid · Mi casa</span></div>
+      <div class="pin lock" style="left:232px;top:191px"><span class="dot">5</span><span class="nm">Zaragoza</span></div>
+      <div class="pin lock" style="left:200px;top:129px"><span class="dot">6</span><span class="nm">San Sebastián</span></div>
+      <div class="chest" style="left:110px;top:235px"><svg width="40" height="34" viewBox="0 0 40 34"><rect x="3" y="12" width="34" height="20" rx="3" fill="#8A4B1C"/><path d="M3 14 Q20 -2 37 14Z" fill="#A65E25"/><rect x="17" y="14" width="6" height="8" rx="1" fill="#E3A600"/></svg><br>DELE</div>
+      <div class="sheet">
+        <div class="hd"><div><small>תחנה 4 · מדריד</small><br><b class="es">Mi casa, mi barrio</b></div><span class="coin">🔑 2/3</span></div>
+        <div class="bar"><i style="width:40%"></i></div>
+        <span class="btn">ממשיכים במסע · שיעור 2</span>
+      </div>
+    </div></div>
+    <p>כל יחידה היא עיר על מפה ספרדית בסגנון קלף ישן, והדרך מסומנת בקו מקווקו. שיעור שמסיימים נותן מפתח 🔑, ושלושה מפתחות פותחים את העיר הבאה. כל עיר שמסיימים מקבלת חותמת. בסוף הדרך מחכה תיבת האוצר: המבחן המדומה ותעודת "סיימתי A1".</p>
+  </div>
+
+  <!-- B -->
+  <div class="concept">
+    <span class="tag">רעיון ב</span>
+    <h2>הדרכון</h2>
+    <div class="phone"><div class="screen pass">
+      <div class="cover"><div><b class="es">PASAPORTE · A1</b><small>נועה לוי</small></div><span style="font-size:1.6rem">🛂</span></div>
+      <div class="book">
+        <h3>החותמות שלי</h3><div class="sub">5 מתוך 12 יחידות</div>
+        <div class="stamps">
+          <div class="st got"><span><b class="es">¡Hola!</b>⁦1⁩</span></div>
+          <div class="st got"><span><b class="es">¿Quién eres?</b>⁦2⁩</span></div>
+          <div class="st got"><span><b class="es">Mi familia</b>⁦3⁩</span></div>
+          <div class="st got"><span><b class="es">Mi casa</b>⁦4⁩</span></div>
+          <div class="st got"><span><b class="es">Mi día</b>⁦5⁩</span></div>
+          <div class="st next"><span><b class="es">Comer y beber</b>הבאה</span></div>
+          <div class="st"><span>7</span></div><div class="st"><span>8</span></div><div class="st"><span>9</span></div>
+        </div>
+        <div class="ticket"><div class="l"><small>כרטיס עלייה למטוס · היום</small><b class="es">MAD → Comer y beber</b><small>שיעור 1 · כ-20 דקות</small></div><div class="r">טסים</div></div>
+        <div class="cards">
+          <div class="pc"><b class="es">la paella</b>גלויה חדשה · מילה 112</div>
+          <div class="pc"><b class="es">el pan</b>8 מילים לחזרה</div>
+        </div>
+      </div>
+    </div></div>
+    <p>הקורס הוא דרכון. כל יחידה שמסיימים מוסיפה חותמת צבעונית, קצת עקומה, כמו בביקורת גבולות. השיעור של היום מוצג ככרטיס עלייה למטוס. כל מילה חדשה נאספת כ"גלויה", ומילים לחזרה מחכות כגלויות שצריך לשלוח שוב.</p>
+  </div>
+
+  <!-- C -->
+  <div class="concept">
+    <span class="tag">רעיון ג</span>
+    <h2>הכיכר שלי</h2>
+    <div class="phone"><div class="screen plaza">
+      <div class="top"><div><b class="es">Mi plaza</b><small>הכפר שלך גדל עם כל שיעור</small></div><span class="coin" style="background:#fff">🔥 6</span></div>
+      <svg viewBox="0 0 336 330" width="336" height="330" aria-hidden="true">
+        <circle cx="280" cy="40" r="22" fill="#F8C93B"/>
+        <!-- church / tower -->
+        <rect x="140" y="70" width="56" height="120" fill="#F3E0BE" stroke="#C9A46A"/><path d="M134 72 L168 36 L202 72Z" fill="#B64A2C"/><circle cx="168" cy="98" r="10" fill="#fff" stroke="#C9A46A"/><rect x="158" y="150" width="20" height="40" rx="10" fill="#7A4A2A"/>
+        <!-- houses -->
+        <rect x="30" y="120" width="80" height="70" fill="#FFF7E8" stroke="#D8BB8A"/><path d="M24 122 L70 92 L116 122Z" fill="#C4572F"/><rect x="44" y="140" width="16" height="18" fill="#3D7EA6"/><rect x="80" y="140" width="16" height="18" fill="#3D7EA6"/><rect x="62" y="166" width="16" height="24" fill="#8A4B1C"/>
+        <rect x="226" y="110" width="86" height="80" fill="#F9E3C4" stroke="#D8BB8A"/><path d="M220 112 L269 84 L318 112Z" fill="#C4572F"/><rect x="236" y="128" width="66" height="16" fill="#AD1519"/><text x="269" y="140" text-anchor="middle" font-size="10" fill="#fff" font-family="Rubik">BAR</text><rect x="242" y="152" width="18" height="38" fill="#7A4A2A"/><rect x="272" y="152" width="26" height="20" fill="#3D7EA6"/>
+        <!-- awning stripes for the café -->
+        <path d="M236 144 h66 l-6 10 h-54Z" fill="#E3A600" opacity=".85"/>
+        <!-- fountain -->
+        <ellipse cx="168" cy="250" rx="46" ry="14" fill="#8CC6E3" stroke="#6AA8C8"/><rect x="164" y="214" width="8" height="34" fill="#C9A46A"/><ellipse cx="168" cy="214" rx="18" ry="6" fill="#8CC6E3"/>
+        <!-- trees and benches -->
+        <circle cx="40" cy="240" r="20" fill="#7FB069"/><rect x="37" y="252" width="6" height="22" fill="#7A4A2A"/>
+        <circle cx="300" cy="244" r="18" fill="#7FB069"/><rect x="297" y="254" width="6" height="20" fill="#7A4A2A"/>
+        <!-- empty plots, waiting -->
+        <rect x="80" y="282" width="60" height="30" rx="6" fill="none" stroke="#B9955C" stroke-dasharray="4 4"/><text x="110" y="301" text-anchor="middle" font-size="10" fill="#8A6A43">יחידה 7</text>
+        <rect x="196" y="282" width="60" height="30" rx="6" fill="none" stroke="#B9955C" stroke-dasharray="4 4"/><text x="226" y="301" text-anchor="middle" font-size="10" fill="#8A6A43">יחידה 8</text>
+      </svg>
+      <span class="lbl" style="right:250px;top:182px"><span class="es">la casa</span></span>
+      <span class="lbl" style="right:150px;top:120px"><span class="es">la iglesia</span></span>
+      <span class="lbl new" style="right:30px;top:140px"><span class="es">el bar</span> · חדש!</span>
+      <span class="lbl" style="right:140px;top:300px"><span class="es">la fuente</span></span>
+      <div class="panel">
+        <div class="row"><span class="ic">🍷</span><div><b>הבר נפתח!</b><br><small>סיימתם את <span class="es">Comer y beber</span>. נכנסים להזמין משהו?</small></div></div>
+        <div class="mini"><span><b>112</b>מילים</span><span><b>6/12</b>בניינים</span><span><b>8</b>לחזרה</span></div>
+        <span class="btn">להיכנס לבר · משחק תפקידים</span>
+      </div>
+    </div></div>
+    <p>מתחילים מכיכר ריקה בכפר ספרדי. כל יחידה בונה בה מקום: הבית (יחידה 4), הבר (6), החנות (7), תחנת הרכבת (11). לוחצים על בניין כדי לשמוע את שמו או לחזור לשיעור שלו. משחקי התפקידים "קורים" בתוך הבניינים.</p>
+  </div>
+  </div>
+
+  <div class="extras">
+    <h2>תוספות שמתאימות לכל אחד מהשלושה</h2>
+    <ul>
+      <li><b>פרס על רצף:</b> כל 7 ימים ברצף פותחים "מכתב מספרד": קטע תרבות קצר עם הקלטה.</li>
+      <li><b>מסך סיום חגיגי:</b> חותמת או מפתח עם אנימציה קצרה וצליל קטן, במקום מסך סטטיסטיקה יבש.</li>
+      <li><b>דמויות קבועות:</b> נועה וקרלוס עם איור קטן, שמופיעים במפה, בדיאלוגים ובמסכי הסיום.</li>
+      <li><b>תעודה בסוף:</b> מסמך להורדה, "סיימתי את רמה A1", עם שם ותאריך.</li>
+    </ul>
+  </div>
+</div>
+<script>
+/* #a, #b or #c shows a single concept (used for the screenshots) */
+const one={'#a':0,'#b':1,'#c':2}[location.hash];
+if(one!==undefined){ document.querySelectorAll('.concept').forEach((c,i)=>{ if(i!==one) c.remove(); });
+  document.querySelector('h1').remove(); document.querySelector('.lead').remove(); document.querySelector('.extras').remove();
+  document.querySelector('.concepts').style.gridTemplateColumns='1fr'; document.body.style.background='#EFEAE2'; }
+</script>
+</body>
+</html>
