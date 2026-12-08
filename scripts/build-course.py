@@ -137,6 +137,9 @@ assert home.count('<script>\n') >= 1
 home = home.replace('<script>\n', SYNC_TAGS + '<script>\n', 1)
 assert '__' not in re.sub(r'<style>.*?</style>', '', home, flags=re.S).replace('__proto__', ''), 'placeholder left in course-home.html'
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(home)
+# privacy policy and terms of service (linked from the home screen and from the Google sign-in screen)
+for page in ('privacy.html', 'terms.html'):
+    shutil.copyfile(f'legal/{page}', f'{OUT}/{page}')
 # the stamp each unit earns, shown on the home screen
 os.makedirs(f'{OUT}/stamps', exist_ok=True)
 for n, _, _ in UNITS:
