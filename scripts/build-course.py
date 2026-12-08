@@ -132,6 +132,12 @@ for n, src, es in UNITS:
     assert len(lessons[n]) == 3, (src, lessons[n])
 scenes = open('scenes/scenes-a.js', encoding='utf-8').read() + '\n' + open('scenes/scenes-b.js', encoding='utf-8').read()
 home = open('course-home.html', encoding='utf-8').read().replace('__READY__', str(len(UNITS)))
+# pictures made in another app replace the drawn scene of their unit: scenes/photos/unitN.webp
+photos = sorted(n for n, _, _ in UNITS if os.path.exists(f'scenes/photos/unit{n}.webp'))
+os.makedirs(f'{OUT}/scenes', exist_ok=True)
+for n in photos:
+    shutil.copyfile(f'scenes/photos/unit{n}.webp', f'{OUT}/scenes/unit{n}.webp')
+home = home.replace('__PHOTOS__', json.dumps(photos))
 home = home.replace('__LESSONS__', json.dumps(lessons, ensure_ascii=False)).replace('__SCENES__', scenes)
 assert home.count('<script>\n') >= 1
 home = home.replace('<script>\n', SYNC_TAGS + '<script>\n', 1)
