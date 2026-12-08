@@ -15,6 +15,13 @@ OUT = 'course'
 os.makedirs(OUT, exist_ok=True)
 audio = set()
 HUB_CSS = '.hublink{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:500;color:var(--accent);text-decoration:none;margin-bottom:6px}\n.hublink:hover{text-decoration:underline}\n'
+# sign-in with Google and cloud progress (Supabase, the same project as VocApp; its URL and anon key are public by design)
+SYNC_TAGS = ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>\n'
+             '<script src="sync.js"></script>\n')
+_cfg = json.load(open('sync-config.json', encoding='utf-8'))
+os.makedirs(OUT, exist_ok=True)
+open(f'{OUT}/sync.js', 'w', encoding='utf-8').write(
+    'window.A1_SUPABASE=' + json.dumps({'url': _cfg['url'], 'anonKey': _cfg['anonKey']}) + ';\n' + open('sync-src.js', encoding='utf-8').read())
 STAMP_CSS = ('.estamp{width:132px;height:132px;transform:rotate(-8deg);animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}\n'
              '@keyframes stampIn{0%{transform:scale(1.9) rotate(-22deg);opacity:0}70%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}\n'
              '@media (prefers-reduced-motion: reduce){.estamp{animation:none}}\n'
@@ -76,6 +83,10 @@ for n, src, es in UNITS:
             assert s.count(a) == 1, (src, a)
             s = s.replace(a, b)
         s = s.replace('/* tasks */', STAMP_CSS + '/* tasks */', 1)
+    # cloud progress: units save to the signed-in account when the learner leaves the page
+    if 'src="sync.js"' not in s:
+        assert s.count('</body>') == 1, src
+        s = s.replace('</body>', SYNC_TAGS + '</body>')
     # any leftover absolute links to the old one-unit pages
     assert 'claude.ai/artifact/' not in s, src
     m = re.search(r'const AUDIO=(\{.*?\});', s, re.S)
@@ -122,6 +133,8 @@ for n, src, es in UNITS:
 scenes = open('scenes/scenes-a.js', encoding='utf-8').read() + '\n' + open('scenes/scenes-b.js', encoding='utf-8').read()
 home = open('course-home.html', encoding='utf-8').read().replace('__READY__', str(len(UNITS)))
 home = home.replace('__LESSONS__', json.dumps(lessons, ensure_ascii=False)).replace('__SCENES__', scenes)
+assert home.count('<script>\n') >= 1
+home = home.replace('<script>\n', SYNC_TAGS + '<script>\n', 1)
 assert '__' not in re.sub(r'<style>.*?</style>', '', home, flags=re.S).replace('__proto__', ''), 'placeholder left in course-home.html'
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(home)
 # the stamp each unit earns, shown on the home screen
