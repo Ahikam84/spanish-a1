@@ -513,7 +513,7 @@ function streak(){ let n=0; const d=new Date(); if(!days.has(d.toISOString().sli
 const words=ready.reduce((a,u)=>a+u.seen,0), finished=ready.filter(u=>u.finished).length, due=ready.reduce((a,u)=>a+u.due,0), sk=streak();
 
 /* the picture of this unit */
-const PHOTOS=[1, 2, 3];   // units that have a picture file; the others use the drawn scene
+const PHOTOS=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];   // units that have a picture file; the others use the drawn scene
 document.getElementById('art').innerHTML=PHOTOS.includes(unit.n)?`<img src="scenes/unit${unit.n}.webp" alt="">`:((typeof SCENES!=='undefined'&&SCENES[unit.n])||'');
 
 /* greeting and name */
