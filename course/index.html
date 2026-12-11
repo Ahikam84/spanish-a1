@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap">
 <style>
 /* Course home: one screen. A picture of where you are in Spain (changes per unit), one button to continue,
-   then the whole course as one line of 12 stops. A tab bar keeps room for words and games later. */
+   then the whole course as a metro map: a line of five stations per unit. A tab bar keeps room for words and games later. */
 :root{
   --bg:#FAF8F5; --card:#FFFFFF; --ink:#1C1917; --muted:#78716C; --faint:#D6D3D1; --line:#EEEAE5;
   --red:#B4232A; --red-soft:rgba(180,35,42,.12); --gold:#E8C27A; --night:#1C1412;
@@ -62,25 +62,34 @@ a{color:inherit;text-decoration:none}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 6px}
 .sec b{font-size:1.02rem}
 .sec span{font-size:.8rem;color:var(--muted)}
-.line{position:relative;padding-right:32px}
-.line::before{content:"";position:absolute;right:10px;top:26px;bottom:26px;width:4px;border-radius:99px;background:var(--faint)}
-.line .fill{position:absolute;right:10px;top:26px;width:4px;border-radius:99px;background:var(--red)}
-.stop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:4px 0}
-.stop::before{content:"";position:absolute;right:-29px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--faint);box-sizing:border-box}
-.stop.done::before{background:var(--red);border-color:var(--red)}
-.stop.cur::before{width:22px;height:22px;margin-top:-11px;right:-32px;border:4px solid var(--red);background:var(--card);box-shadow:0 0 0 5px var(--red-soft)}
-.stop .t{display:grid;line-height:1.35;min-width:0}
-.stop .t b{font-size:.98rem;font-weight:600}
-.stop .t small{font-size:.76rem;color:var(--muted)}
-.stop.cur .t b{color:var(--red)}
-.stop.todo .t b{color:var(--muted);font-weight:500}
-a.stop:hover .t b{color:var(--red)}
-.stamp{width:38px;height:38px;flex:none;margin:0;transform:rotate(-9deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
-.stamp.r1{transform:rotate(6deg)}.stamp.r2{transform:rotate(-3deg)}
-@media (prefers-color-scheme: dark){.stamp{filter:brightness(.95)}}
-.side{font-size:.78rem;color:var(--muted);white-space:nowrap}
-.stop.cur .side{color:var(--red);font-weight:600}
-.due{font-size:.72rem;background:var(--red-soft);color:var(--red);border-radius:99px;padding:1px 8px;margin-top:2px;justify-self:start}
+/* the course as a metro map: each unit is a picture header and its own line of five stations
+   (three lessons, the wrap-up, the quiz) that snakes over two rows and ends at the unit's stamp */
+.mu{position:relative;margin-top:14px}
+.mu svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mu-head{position:absolute;top:0;left:0;right:0;height:104px;border-radius:18px;overflow:hidden;background:#3A2A22 center 35%/cover;color:#fff;text-decoration:none;display:block}
+.mu-head::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,15,10,.74),rgba(30,15,10,.04) 78%)}
+.mu-head .row{position:absolute;inset:auto 0 0 0;z-index:1;display:flex;align-items:center;gap:10px;padding:0 14px 12px}
+.mu-head .U{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--lc);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.9rem;flex:none;box-shadow:0 0 0 3px var(--lc)}
+.mu-head .k{font-size:.72rem;opacity:.88}
+.mu-head h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:1.3rem;line-height:1.15;text-align:right}
+.mu-head .n{margin-inline-start:auto;display:flex;gap:6px;align-items:center;font-size:.76rem}
+.mu-head .n span{background:rgba(255,255,255,.22);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.mu-head.todo{filter:grayscale(.85) brightness(1.04);opacity:.72}
+.st{position:absolute;width:104px;margin-left:-52px;display:grid;justify-items:center;text-align:center;gap:4px;z-index:1;text-decoration:none;color:inherit}
+.st .ring{position:relative;width:68px;height:68px;border-radius:50%;padding:4px;background:var(--line)}
+.st .ph{width:100%;height:100%;border-radius:50%;background:#FFF9EE;border:3px solid var(--bg);display:grid;place-items:center}
+.st .ph img{width:80%;height:80%;object-fit:contain}
+.st.done .ring{background:var(--lc)}
+.st.cur .ring{width:80px;height:80px;padding:5px;background:var(--lc);box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 20%,transparent)}
+.st.todo .ph img{filter:grayscale(1);opacity:.5}
+.st .ok{position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font-size:.72rem;border:2px solid var(--bg)}
+.st .lab{font-size:.68rem;color:var(--muted);line-height:1.25;max-width:94px}
+.st .lab b{display:block;font-weight:600;color:var(--ink);font-size:.76rem}
+.st.todo .lab, .st.todo .lab b{color:var(--muted);font-weight:500}
+.st .go{background:var(--red);color:#fff;border-radius:99px;padding:3px 14px;font-weight:600;font-size:.76rem}
+a.st:hover .lab b{color:var(--lc)}
+.mstamp{position:absolute;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:1;transform:rotate(-8deg)}
+.mstamp.todo{filter:grayscale(1);opacity:.3}
 .note{font-size:.78rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
 
 /* tab bar */
@@ -143,7 +152,7 @@ a.stop:hover .t b{color:var(--red)}
   <section class="acct" id="acct" aria-label="החשבון" hidden></section>
   <section class="course">
     <div class="sec"><b>הקורס</b><span>12 יחידות · רמה <span class="es">A1</span></span></div>
-    <div class="line" id="line"></div>
+    <div class="map" id="map"></div>
     <p class="note">ההתקדמות נשמרת בדפדפן הזה. כל יחידה בנויה משלושה שיעורים, משימות סיכום ובוחן, ועל כל בוחן שעוברים מקבלים חותמת.</p>
     <p class="note legal"><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a></p>
   </section>
@@ -549,21 +558,44 @@ document.getElementById('now').innerHTML=`<small>${small}</small><h1 class="es" 
 
 document.getElementById('stats').innerHTML=`<div><b>${words}</b><span>מילים</span></div><div><b>${finished}/12</b><span>יחידות</span></div><div><b>${days.size}</b><span>ימי לימוד</span></div>`;
 
-/* the whole course */
-let k=0;
-document.getElementById('line').innerHTML='<span class="fill" id="fill"></span>'+info.map(u=>{
-  const isCur=u===cur, cls=u.finished?'done':isCur?'cur':'todo';
-  const sub=u.soon?'בקרוב':u.finished?`יחידה ${u.n} · הושלמה`:isCur?`יחידה ${u.n} · עכשיו`:u.started?`יחידה ${u.n} · ${u.done.length}/5 שלבים`:`יחידה ${u.n}`;
-  const side=u.finished?`<img class="stamp r${(k++)%3}" src="stamps/unit${u.n}.webp" alt="חותמת: ${esc(u.es)}" width="38" height="38" loading="lazy">`:isCur?`<span class="side">${Math.round(u.done.length/5*100)}%</span>`:'';
-  const inner=`<span class="t"><b class="es" lang="es">${esc(u.es)}</b><small>${sub}</small>${u.due?`<span class="due">${u.due} לחזרה</span>`:''}</span>${side}`;
-  return u.soon?`<div class="stop todo" data-n="${u.n}">${inner}</div>`:`<a class="stop ${cls}" href="unit${u.n}.html" data-n="${u.n}">${inner}</a>`;
-}).join('');
-/* the red part of the line runs up to the current stop (or the last finished one) */
-function fillLine(){ const L=document.getElementById('line'), stops=[...L.querySelectorAll('.stop')];
-  const upto=cur?cur.n:Math.max(0,...info.filter(u=>u.finished).map(u=>u.n)); const f=document.getElementById('fill');
-  if(!upto||upto===1&&!info[0].finished){ f.style.height='0'; return; }
-  const s=stops[upto-1], top=26; f.style.height=Math.max(0,s.offsetTop+s.offsetHeight/2-top)+'px'; }
-fillLine(); addEventListener('resize',fillLine);
+/* the whole course as a metro map: a line per unit, in its own colour */
+const LC=['#AD1519','#C98A00','#2E7D6B','#2F5D8C','#B4532A','#7A3E6E','#1F8A9A','#D06A1C','#5B6FB0','#8C6B2F','#C2447A','#3B2A20'];
+// icons/NN.webp: 1-33 = the lessons of units 1-11, 34-36 = unit 12's reviews, 37 = wrap-up, 38 = quiz
+const ICON=(n,i)=>`icons/${String(i===3?37:i===4?38:(n<12?(n-1)*3+i+1:34+i)).padStart(2,'0')}.webp`;
+function stepNames(u){ const L=LESSONS[u.n]||[];
+  return [L[0]||['',''],L[1]||['',''],L[2]||['',''],u.n===12?['DELE A1','המבחן המדומה']:['Repaso','משימות סיכום'],['Prueba',u.n===12?'המבחן המסכם':'הבוחן']]; }
+function corners(v,R){ // straight runs with rounded corners
+  let s=`M${v[0][0]} ${v[0][1]}`;
+  for(let i=1;i<v.length-1;i++){ const [ax,ay]=v[i-1],[bx,by]=v[i],[cx,cy]=v[i+1], l1=Math.hypot(bx-ax,by-ay), l2=Math.hypot(cx-bx,cy-by);
+    if(Math.abs((bx-ax)*(cy-by)-(by-ay)*(cx-bx))<1e-6){ s+=` L${bx} ${by}`; continue; }
+    const r=Math.min(R,l1/2,l2/2); s+=` L${bx-(bx-ax)/l1*r} ${by-(by-ay)/l1*r} Q${bx} ${by} ${bx+(cx-bx)/l2*r} ${by+(cy-by)/l2*r}`; }
+  const z=v[v.length-1]; return s+` L${z[0]} ${z[1]}`; }
+function drawMap(){
+  const el=document.getElementById('map'), W=el.clientWidth; if(!W||+el.dataset.w===W) return; el.dataset.w=W;
+  const X=[W-60,W/2,60], R1=176, R2=R1+138, HU=R2+92, E=10;
+  // the line: row 1 right to left, a turn at the edge, row 2 back to the stamp under the first station
+  const V=[[X[0],R1],[X[1],R1],[X[2],R1],[E,R1],[E,R2],[X[2],R2],[X[1],R2],[X[0],R2]], AT=[0,1,2,5,6];
+  const POS=[[X[0],R1],[X[1],R1],[X[2],R1],[X[2],R2],[X[1],R2]];
+  el.innerHTML=info.map(u=>{
+    const col=LC[u.n-1], isCur=u===cur, open=u.started||isCur||u.finished, nxt=isCur?STEPS.find(id=>!u.done.includes(id)):null;
+    const state=i=>u.done.includes(STEPS[i])?'done':STEPS[i]===nxt?'cur':'todo';
+    let reach=-1; for(let i=0;i<5;i++) if(state(i)!=='todo') reach=i;
+    const walked=u.finished?V:reach>=0?V.slice(0,AT[reach]+1):null;
+    const names=stepNames(u);
+    const st=names.map((nm,i)=>{ const t=state(i), [x,y]=POS[i], r=t==='cur'?40:34;
+      return `<a class="st ${t}" href="unit${u.n}.html" style="left:${x}px;top:${y-r}px" aria-label="${esc(nm[0])}: ${t==='done'?'הושלם':t==='cur'?'הבא בתור':'עוד לא'}">
+        <span class="ring"><span class="ph"><img src="${ICON(u.n,i)}" alt="" loading="lazy"></span>${t==='done'?'<span class="ok">✓</span>':''}</span>
+        <span class="lab"><b class="es" lang="es">${esc(nm[0])}</b>${t==='cur'?'':esc(nm[1])}</span>${t==='cur'?`<span class="go">${u.started?'ממשיכים':'מתחילים'}</span>`:''}</a>`; }).join('');
+    const bg=PHOTOS.includes(u.n)?`background-image:url(scenes/unit${u.n}.webp)`:'';
+    return `<div class="mu" style="--lc:${col};height:${HU}px">
+      <svg viewBox="0 0 ${W} ${HU}" aria-hidden="true"><path d="${corners(V,22)}" fill="none" style="stroke:var(--line)" stroke-width="8" stroke-linecap="round"/>${walked?`<path d="${corners(walked,22)}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`:''}</svg>
+      <a class="mu-head ${open?'':'todo'}" href="unit${u.n}.html" style="${bg}"><span class="row"><span class="U">U${u.n}</span><span><span class="k">יחידה ${u.n}</span><h3 class="es" lang="es">${esc(u.es)}</h3></span><span class="n">${u.due?`<span>${u.due} לחזרה</span>`:''}<span>${u.done.length}/5</span></span></span></a>
+      ${st}
+      <img class="mstamp ${u.finished?'':'todo'}" src="stamps/unit${u.n}.webp" alt="${u.finished?'החותמת של יחידה '+u.n:''}" style="left:${V[7][0]}px;top:${V[7][1]}px" loading="lazy">
+    </div>`;
+  }).join('');
+}
+drawMap(); addEventListener('resize',drawMap);
 
 /* tabs that aren't ready yet */
 const toast=document.getElementById('toast'); let tt;

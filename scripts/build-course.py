@@ -151,6 +151,10 @@ for page in sorted(os.listdir('songs')) if os.path.isdir('songs') else []:
     if page.endswith('.html'):
         os.makedirs(f'{OUT}/songs', exist_ok=True)
         shutil.copyfile(f'songs/{page}', f'{OUT}/songs/{page}')
+# the lesson icons on the home screen's metro map (cut from one sheet by scripts/cut-icons.py)
+os.makedirs(f'{OUT}/icons', exist_ok=True)
+for i in range(1, 39):
+    shutil.copyfile(f'scenes/icons/{i:02d}.webp', f'{OUT}/icons/{i:02d}.webp')
 # the stamp each unit earns, shown on the home screen
 os.makedirs(f'{OUT}/stamps', exist_ok=True)
 for n, _, _ in UNITS:
