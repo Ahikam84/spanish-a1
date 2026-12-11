@@ -107,6 +107,8 @@ a.st:hover .lab b{color:var(--lc)}
 .toast.show{opacity:1}
 .note.legal{margin-top:8px}
 .note.legal a{color:var(--muted);text-decoration:underline}
+.reset{display:block;margin:18px 0 0;font:inherit;font-size:.8rem;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.reset:hover{color:var(--red);border-color:var(--red)}
 
 /* account */
 .acct{display:flex;align-items:center;gap:12px;margin:12px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:62px}
@@ -139,6 +141,7 @@ a.st:hover .lab b{color:var(--lc)}
     <div class="sec"><b>הקורס</b><span>12 יחידות · רמה <span class="es">A1</span></span></div>
     <div class="map" id="map"></div>
     <p class="note">ההתקדמות נשמרת בדפדפן הזה. כל יחידה בנויה משלושה שיעורים, משימות סיכום ובוחן, ועל כל בוחן שעוברים מקבלים חותמת.</p>
+    <button class="reset" id="reset" type="button">התחלת הקורס מההתחלה</button>
     <p class="note legal"><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a></p>
   </section>
 </main>
@@ -580,6 +583,19 @@ function drawMap(){
   }).join('');
 }
 drawMap(); addEventListener('resize',drawMap);
+
+/* start the course again: asks first, then empties the progress here and (when signed in) in the account */
+document.getElementById('reset').onclick=async()=>{
+  const S=window.A1Sync, signedIn=!!(S&&S.state&&S.state.user);
+  const msg='למחוק את כל ההתקדמות בקורס ולהתחיל מההתחלה?\n\nיימחקו השלבים שסיימתם, החותמות, המילים שלמדתם וימי הלימוד'
+    +(signedIn?', גם מהחשבון שלכם':'')+'.\nאי אפשר לבטל את זה.';
+  if(!confirm(msg)) return;
+  try{
+    if(S&&S.resetProgress) await S.resetProgress();
+    else Object.keys(localStorage).filter(k=>/^u\d\d:/.test(k)&&!/:(voice|subs)$/.test(k)).forEach(k=>localStorage.removeItem(k));
+    location.reload();
+  }catch(e){ alert('המחיקה מהחשבון לא הצליחה, וההתקדמות לא נמחקה. נסו שוב בעוד רגע.'); }
+};
 
 /* tabs that aren't ready yet */
 const toast=document.getElementById('toast'); let tt;

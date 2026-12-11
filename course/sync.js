@@ -58,6 +58,19 @@ window.A1_SUPABASE={"url": "https://tpxxxfohkyrcdjyffldd.supabase.co", "anonKey"
   }
   async function signOut(){ if(!sb) return; await syncNow(); await sb.auth.signOut(); set({user:null,lastSync:0}); }
 
+  /* Start the course again: the account's copy is emptied first (merging would otherwise bring the progress back),
+     then this browser's. The name and each unit's voice and subtitle settings stay. */
+  async function resetProgress(){
+    let name=''; try{ name=localStorage.getItem('a1:name')||''; }catch(e){}
+    if(sb&&state.user){
+      set({syncing:true,error:''});
+      const {error}=await sb.from(TABLE).upsert({user_id:state.user.id,course:COURSE,data:name?{'a1:name':name}:{},updated_at:new Date().toISOString()},{onConflict:'user_id,course'});
+      if(error){ set({syncing:false,error:String(error.message||error)}); throw error; }
+      set({syncing:false,lastSync:Date.now()});
+    }
+    try{ Object.keys(localStorage).filter(k=>/^u\d\d:/.test(k)&&!/:(voice|subs)$/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  }
+
   async function init(){
     if(!sb){ set({ready:true,error:'disabled'}); return; }
     // coming back from Google: Supabase reads the token from the address, then we tidy the address
@@ -71,7 +84,7 @@ window.A1_SUPABASE={"url": "https://tpxxxfohkyrcdjyffldd.supabase.co", "anonKey"
 
   const ready=init();
   window.A1Sync={
-    ready, syncNow, signIn, signOut,
+    ready, syncNow, signIn, signOut, resetProgress,
     get state(){ return state; },
     on(f){ listeners.add(f); return ()=>listeners.delete(f); },
     enabled:!!sb
