@@ -43,8 +43,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 [lang="es"]{font-family:var(--f-display)}
 .es{direction:ltr;unicode-bidi:isolate}
-/* Spanish in a button (answer options, word chips) reads left to right, so "¿Qué tal?" keeps its marks in place */
-button[lang="es"]{direction:ltr;unicode-bidi:isolate}
+/* Spanish inside Hebrew text (answer options, word chips, a unit title in a button or a sentence) reads left to right, so "¿Qué tal?" keeps its marks in place */
+button[lang="es"],span[lang="es"],b[lang="es"],small[lang="es"],i[lang="es"],em[lang="es"]{direction:ltr;unicode-bidi:isolate}
 details>summary{cursor:pointer;list-style:none}
 details>summary::-webkit-details-marker{display:none}
 a{color:var(--accent)}
