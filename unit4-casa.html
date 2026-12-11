@@ -865,9 +865,14 @@ function session(root,tasks,opts){
   }
   next();
 }
+/* text that mixes Hebrew and Spanish: each Spanish run becomes a left-to-right span, the rest is escaped */
+const LATIN=/[¿¡«"]*[A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9 ,.;:…?!«»"'’\-\/()]*/g;
+const esMix=s=>{ s=String(s); let out='',last=0;
+  s.replace(LATIN,(m,i)=>{ const t=m.replace(/\s+$/,''); out+=esc(s.slice(last,i))+`<span class="es" lang="es">${esc(t)}</span>`; last=i+t.length; return m; });
+  return out+esc(s.slice(last)); };
 function feedback(el,ok,msg,cb,warn,okEx){
   const f=el.querySelector('.rfb'), a=el.querySelector('.ract');
-  if(ok&&!warn){ f.innerHTML=`<div class="fb ok">נכון!${okEx?` <span class="muted">${esc(okEx)}</span>`:''}</div>`; setTimeout(()=>cb(true),okEx?1700:700); return; }
+  if(ok&&!warn){ f.innerHTML=`<div class="fb ok">נכון!${okEx?` <span class="muted">${esMix(okEx)}</span>`:''}</div>`; setTimeout(()=>cb(true),okEx?Math.min(6000,1800+okEx.length*60):700); return; }
   f.innerHTML=`<div class="fb ${warn?'warn':'bad'}">${msg}</div>`;
   a.innerHTML=`<button class="btn pri" type="button" data-n>המשך</button>`;
   const nb=a.querySelector('[data-n]'); nb.focus({preventScroll:true}); nb.onclick=()=>cb(ok);
@@ -1034,7 +1039,7 @@ function runner(root, items, cfg){
   }
   function answered(ok,msg,cls){
     res.push({it:items[i],ok:!!ok});
-    root.querySelector('[data-rfb]').innerHTML=`<div class="fb ${cls}">${esc(msg)}</div>`;
+    root.querySelector('[data-rfb]').innerHTML=`<div class="fb ${cls}">${esMix(msg)}</div>`;
     root.querySelector('[data-ract]').innerHTML=`<button class="btn pri" type="button" data-next>${i<items.length-1?'הבא':'סיום'}</button>`;
     const nb=root.querySelector('[data-next]'); nb.focus({preventScroll:true}); nb.onclick=()=>{i++;show();};
   }
@@ -1076,14 +1081,14 @@ function tItem(el,it,cb){
       const v=clean(inp.value); if(!v) return;
       const ok=it.a.map(clean).includes(v), near=!ok&&it.a.map(a=>strip(clean(a))).includes(strip(v));
       inp.disabled=true; el.querySelector('[type=submit]').hidden=true; inp.classList.add(ok?'ok':near?'warn':'bad');
-      feedback(el,ok||near, near?`כמעט! שימו לב לסימנים: <b lang="es" class="es">${esc(it.a[0])}</b>`:`התשובה: <b lang="es" class="es">${esc(it.a[0])}</b>. ${esc(it.ex||'')}`, cb, near, it.ex);
+      feedback(el,ok||near, near?`כמעט! שימו לב לסימנים: <b lang="es" class="es">${esc(it.a[0])}</b>`:`התשובה: <b lang="es" class="es">${esc(it.a[0])}</b>. ${esMix(it.ex||'')}`, cb, near, it.ex);
     };
   } else {
     el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
       const ok=+b.dataset.k===it.a;
       el.querySelectorAll('.choice').forEach((x,j)=>{x.disabled=true; if(j===it.a) x.classList.add('ok');});
       if(!ok) b.classList.add('bad');
-      feedback(el,ok,esc(it.ex||''),cb,false,it.ex);
+      feedback(el,ok,esMix(it.ex||''),cb,false,it.ex);
     });
   }
 }
