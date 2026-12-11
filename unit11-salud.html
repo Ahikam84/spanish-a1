@@ -225,6 +225,8 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .rhead .cnt{font-variant-numeric:tabular-nums;color:var(--faint);font-size:.85rem;direction:ltr}
 .thin{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:-16px}
 .thin i{display:block;height:100%;background:var(--gold);transition:width .4s}
+/* the quiz screen has no gap between its parts, so its bar sits under the header instead of being pulled up */
+.fbody>.rhead+.thin{margin:10px 0 24px}
 .rq{display:grid;gap:22px;justify-items:center;text-align:center;padding:20px 0 6px}
 .rq .sent{font-family:var(--f-display);font-size:clamp(1.35rem,3.6vw,1.85rem);direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;line-height:1.4}
 .rq .sent input{width:150px;font-size:1.1rem;text-align:center;direction:ltr;font-family:var(--f-display)}
