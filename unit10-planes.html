@@ -688,6 +688,8 @@ let srs=store.get('srs',{}), personal=store.get('personal',[]), cando=store.get(
 /* ---------------- text helpers ---------------- */
 const strip=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC');
 const clean=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»"…]/g,'').replace(/\s+/g,' ').trim();
+// a typed answer that is exactly right is accepted as soon as its last letter is in, no need to press "check"
+const autoCheck=(inp,ok,go)=>inp.addEventListener('input',()=>{ if(!inp.disabled&&ok(clean(inp.value))) (go||(()=>inp.form.requestSubmit()))(); });
 const WORD=/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)/;
 const HEB=/[֐-׿]/;
 function alts(es){
@@ -868,7 +870,7 @@ document.addEventListener('click',e=>{
   const inp=k.closest('.tk,.runner')?.querySelector('input[type=text]:not(:disabled)'); if(!inp) return;
   const a=inp.selectionStart??inp.value.length, b=inp.selectionEnd??a;
   inp.value=inp.value.slice(0,a)+k.dataset.ins+inp.value.slice(b);
-  inp.focus({preventScroll:true}); inp.setSelectionRange(a+1,a+1);
+  inp.focus({preventScroll:true}); inp.setSelectionRange(a+1,a+1); inp.dispatchEvent(new Event('input',{bubbles:true}));
 });
 /* task: meet the word */
 function tIntro(el,c,cb){
@@ -919,6 +921,7 @@ function tType(el,c,cb){
     <div class="row c"><button class="btn link small" type="button" data-hint>רמז: האות הבאה</button><span class="hintline" lang="es" dir="ltr"></span></div></div><div class="rfb"></div><div class="ract"></div>`;
   const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
   el.querySelector('[data-hint]').onclick=()=>{ hints=Math.min(first.length,hints+1); el.querySelector('.hintline').textContent=first.slice(0,hints)+(hints<first.length?'…':''); };
+  autoCheck(inp,v=>ans.flatMap(a=>[a,a.replace(/^(el|la) /,'')]).map(clean).includes(v));
   el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
     const v=clean(inp.value); if(!v) return;
     const as=ans.flatMap(a=>[a,a.replace(/^(el|la) /,'')]).map(clean);
@@ -1001,7 +1004,7 @@ function runner(root, items, cfg){
         const ok=it.a.map(clean).includes(v), near=!ok&&it.a.map(a=>strip(clean(a))).includes(strip(v));
         inp.disabled=true; inp.classList.add(ok?'ok':near?'warn':'bad');
         answered(ok||near, ok?'נכון. '+it.ex : near?'כמעט: שימו לב לסימני ההטעמה. '+it.a[0] : 'התשובה: '+it.a[0]+'. '+it.ex, ok?'ok':near?'warn':'bad'); };
-      root.querySelector('[data-chk]').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } };
+      root.querySelector('[data-chk]').onclick=check; autoCheck(inp,v=>it.a.map(clean).includes(v),check); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } };
     } else {
       root.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
         const k=+b.dataset.k, ok=k===it.a;
@@ -1055,6 +1058,7 @@ function tItem(el,it,cb){
   if(it.say) speak(it.say);
   if(it.type==='fill'){
     const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
+    autoCheck(inp,v=>it.a.map(clean).includes(v));
     el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
       const v=clean(inp.value); if(!v) return;
       const ok=it.a.map(clean).includes(v), near=!ok&&it.a.map(a=>strip(clean(a))).includes(strip(v));
@@ -1079,6 +1083,7 @@ function tDict(el,d,cb){
   speak(d.say,{rate:d.rate||.85});
   const inp=el.querySelector('input'); setTimeout(()=>inp.focus({preventScroll:true}),0);
   el.querySelector('[data-show]').onclick=e=>{ e.target.hidden=true; el.querySelector('.hintline').textContent=d.say; };
+  autoCheck(inp,raw=>d.digits?/^[\d\s]+$/.test(raw)&&raw.replace(/\D/g,'')===d.a:raw===d.a);
   el.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(inp.disabled) return;
     const raw=clean(inp.value); if(!raw) return;
     let v=raw;
