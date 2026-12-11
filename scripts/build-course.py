@@ -146,6 +146,11 @@ open(f'{OUT}/index.html', 'w', encoding='utf-8').write(home)
 # privacy policy and terms of service (linked from the home screen and from the Google sign-in screen)
 for page in ('privacy.html', 'terms.html'):
     shutil.copyfile(f'legal/{page}', f'{OUT}/{page}')
+# song pages (a YouTube video embedded, our own exercises around it)
+for page in sorted(os.listdir('songs')) if os.path.isdir('songs') else []:
+    if page.endswith('.html'):
+        os.makedirs(f'{OUT}/songs', exist_ok=True)
+        shutil.copyfile(f'songs/{page}', f'{OUT}/songs/{page}')
 # the stamp each unit earns, shown on the home screen
 os.makedirs(f'{OUT}/stamps', exist_ok=True)
 for n, _, _ in UNITS:
