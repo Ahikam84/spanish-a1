@@ -226,6 +226,8 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .thin{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:-16px}
 .thin i{display:block;height:100%;background:var(--gold);transition:width .4s}
 /* the quiz screen has no gap between its parts, so its bar sits under the header instead of being pulled up */
+/* a word card's "previous" and "next" side by side */
+.cardnav{display:flex;gap:10px;justify-content:center}
 .fbody>.rhead+.thin{margin:10px 0 24px}
 .rq{display:grid;gap:22px;justify-items:center;text-align:center;padding:20px 0 6px}
 .rq .sent{font-family:var(--f-display);font-size:clamp(1.35rem,3.6vw,1.85rem);direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;line-height:1.4}
@@ -785,7 +787,7 @@ function session(root,tasks,opts){
   function next(){
     if(root._s!==token) return;
     if(i>=tasks.length){ opts.done(errs); return; }
-    const t=tasks[i++];
+    const cur=i, t=tasks[i++];
     if(opts.bar) opts.bar.style.width=((i-1)/tasks.length*100)+'%';
     if(!t.silent) root.innerHTML=`<div class="rhead"><span class="eyebrow">${esc(t.stage)}</span>${opts.count?`<span class="cnt">${i} / ${tasks.length}</span>`:''}</div>${opts.bar?'':`<div class="thin"><i style="width:${(i-1)/tasks.length*100}%"></i></div>`}<div class="tk"></div>`;
     if(!t.silent) scrollTo({top:0});
@@ -805,6 +807,12 @@ function session(root,tasks,opts){
       }
       next();
     },errs);
+    // word cards: "previous" goes back one card, within the run of cards
+    if(t.intro&&cur>0&&tasks[cur-1].intro){ const nb=root.querySelector('.tk [data-n]');
+      if(nb){ const row=document.createElement('div'); row.className='cardnav';
+        const bb=document.createElement('button'); bb.className='btn'; bb.type='button'; bb.textContent='הקודם';
+        bb.onclick=()=>{ if(called||root._s!==token) return; called=true; i=cur-1; next(); };
+        nb.replaceWith(row); row.append(bb,nb); } }
   }
   next();
 }
@@ -911,7 +919,7 @@ function tOrder(el,c,cb){
 }
 const recallTask=c=>(el,cb)=>(isPhrase(c)?tOrder:tType)(el,c,cb);
 function learnTasks(words){
-  const T=words.map(c=>({stage:'הכרות',run:(el,cb)=>tIntro(el,c,cb)}));
+  const T=words.map(c=>({stage:'הכרות',intro:true,run:(el,cb)=>tIntro(el,c,cb)}));
   if(words.length>=3) T.push({stage:'זוגות',run:(el,cb)=>tMatch(el,words,cb)});
   shuffle(words).forEach((c,k)=>T.push({stage:k%2?'מה הפירוש':'מה שמעתם',word:c,run:(el,cb)=>tPick(el,c,k%2?'read':'listen',cb)}));
   shuffle(words).forEach(c=>T.push({stage:'עכשיו אתם',word:c,run:recallTask(c)}));
