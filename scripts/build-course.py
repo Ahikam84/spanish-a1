@@ -2,7 +2,7 @@
 Units link to each other with relative links and back to the home; progress is shared because it's one site.
 usage: python -I scripts/build-course.py   → prints the files to publish into course/files.json"""
 import json, re, shutil, os
-UNITS = [(1, 'unit1-hola.html', '¡Hola!'), (2, 'unit2-quien.html', '¿Quién eres?'), (3, 'unit3-familia.html', 'Mi familia'),
+UNITS = [(0, 'unit0-sonidos.html', 'Letras y sonidos'), (1, 'unit1-hola.html', '¡Hola!'), (2, 'unit2-quien.html', '¿Quién eres?'), (3, 'unit3-familia.html', 'Mi familia'),
          (4, 'unit4-casa.html', 'Mi casa, mi barrio'), (5, 'unit5-dia.html', 'Mi día a día'),
          (6, 'unit6-comer.html', 'Comer y beber'),
          (7, 'unit7-compras.html', 'De compras'),
@@ -77,8 +77,8 @@ for n, src, es in UNITS:
               '${stamp?`<img class="estamp" src="${stamp}" alt="החותמת של היחידה" width="132" height="132">`'
               ':retry?`<div class="tick retry" aria-hidden="true">' + RETRY_SVG + '</div>`:`<div class="tick">${IC.check}</div>`}'),
              ("endScreen({title:pass?'עברתם את הבוחן':'עוד לא',quietHome:true,",
-              f"endScreen({{title:pass?'עברתם את הבוחן':'עוד לא',quietHome:true,stamp:pass?'stamps/unit{n}.webp':null,retry:!pass,"),
-             ("note:pass?'", "note:pass?'קיבלתם את החותמת של היחידה. ")]
+              f"endScreen({{title:pass?'עברתם את הבוחן':'עוד לא',quietHome:true,stamp:{"pass?'stamps/unit%d.webp':null" % n if os.path.exists(f'stamps/unit{n}.webp') else 'null'},retry:!pass,"),
+             ("note:pass?'", "note:pass?'קיבלתם את החותמת של היחידה. " if os.path.exists(f'stamps/unit{n}.webp') else "note:pass?'")]
         for a, b in R:
             assert s.count(a) == 1, (src, a)
             s = s.replace(a, b)
@@ -137,7 +137,7 @@ photos = sorted(n for n, _, _ in UNITS if os.path.exists(f'scenes/photos/unit{n}
 os.makedirs(f'{OUT}/scenes', exist_ok=True)
 for n in photos:
     shutil.copyfile(f'scenes/photos/unit{n}.webp', f'{OUT}/scenes/unit{n}.webp')
-home = home.replace('__PHOTOS__', json.dumps(photos))
+home = home.replace('__PHOTOS__', json.dumps(photos)).replace('__STAMPS__', json.dumps([n for n, _, _ in UNITS if os.path.exists(f'stamps/unit{n}.webp')]))
 home = home.replace('__LESSONS__', json.dumps(lessons, ensure_ascii=False)).replace('__SCENES__', scenes)
 assert home.count('<script>\n') >= 1
 home = home.replace('<script>\n', SYNC_TAGS + '<script>\n', 1)
@@ -151,6 +151,13 @@ for page in sorted(os.listdir('songs')) if os.path.isdir('songs') else []:
     if page.endswith('.html'):
         os.makedirs(f'{OUT}/songs', exist_ok=True)
         shutil.copyfile(f'songs/{page}', f'{OUT}/songs/{page}')
+# recorded lesson videos (media/video/*.mp4, already compressed for the web); copied only when changed
+os.makedirs(f'{OUT}/media/video', exist_ok=True)
+for v in sorted(os.listdir('media/video')) if os.path.isdir('media/video') else []:
+    if v.endswith('.mp4'):
+        src, dst = f'media/video/{v}', f'{OUT}/media/video/{v}'
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
+            shutil.copyfile(src, dst)
 # the lesson icons on the home screen's metro map (cut from one sheet by scripts/cut-icons.py)
 os.makedirs(f'{OUT}/icons', exist_ok=True)
 for i in range(1, 39):
@@ -158,11 +165,12 @@ for i in range(1, 39):
 # the stamp each unit earns, shown on the home screen
 os.makedirs(f'{OUT}/stamps', exist_ok=True)
 for n, _, _ in UNITS:
-    shutil.copyfile(f'stamps/unit{n}.webp', f'{OUT}/stamps/unit{n}.webp')
+    if os.path.exists(f'stamps/unit{n}.webp'):
+        shutil.copyfile(f'stamps/unit{n}.webp', f'{OUT}/stamps/unit{n}.webp')
 base = os.path.abspath('.').replace('\\', '/') + '/'
 files = [{'as': 'index.html', 'path': base + f'{OUT}/index.html'}] + \
         [{'as': f'unit{n}.html', 'path': base + f'{OUT}/unit{n}.html'} for n, _, _ in UNITS] + \
         [{'as': a, 'path': base + f'{OUT}/' + a} for a in sorted(audio)] + \
-        [{'as': f'stamps/unit{n}.webp', 'path': base + f'{OUT}/stamps/unit{n}.webp'} for n, _, _ in UNITS]
+        [{'as': f'stamps/unit{n}.webp', 'path': base + f'{OUT}/stamps/unit{n}.webp'} for n, _, _ in UNITS if os.path.exists(f'stamps/unit{n}.webp')]
 json.dump(files, open(f'{OUT}/files.json', 'w'), indent=0)
 print(len(UNITS), 'units,', len(audio), 'audio bundles,', len(files), 'files to publish')

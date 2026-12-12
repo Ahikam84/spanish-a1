@@ -363,6 +363,14 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 
 /* clip */
 .clip{display:grid;gap:10px}
+.clip.real{gap:12px}
+.rtitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.84rem;color:var(--muted)}
+.rtitle b{color:var(--ink);font-weight:500;font-size:1rem}
+.rbox{position:relative;border-radius:20px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.rbox:fullscreen{border-radius:0}
+.rvid{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.rbox .big{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;transition:opacity .3s;pointer-events:auto}
+.rctl .cbar.seek{direction:ltr;height:8px;cursor:pointer}
 .clip .stage{display:grid;place-items:center;text-align:center}
 .clip .sc{display:grid;justify-items:center;padding:34px 0 30px}
 .clip .stage .mock{inset-inline-end:16px;text-align:center}
@@ -479,7 +487,7 @@ const N20=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nue
 const V=(cat,lesson,list)=>list.map(([es,he,ex,exHe,tip])=>({es,he,ex,exHe,tip,cat,lesson}));
 const NTIP={6:'אל תבלבלו עם siete (7)',7:'אל תבלבלו עם seis (6)',9:'דומה ל-nuevo, שפירושו "חדש"',12:'2 = dos, 12 = doce',13:'3 = tres, 13 = trece',14:'4 = cuatro, 14 = catorce',15:'5 = cinco, 15 = quince',16:'diez + seis, במילה אחת ועם סימן הטעמה',17:'diez + siete, במילה אחת',18:'diez + ocho, במילה אחת',19:'diez + nueve, במילה אחת',20:'ממנו נבנה ביחידה 2 את ⁦21–29⁩'};
 const VOCAB=[].concat(
- V('צלילים: מילים לדוגמה',0,[
+ V('צלילים: מילים לדוגמה',-2,[
   ['casa','בית','Mi casa es tu casa.','הבית שלי הוא הבית שלך.','קוראים בדיוק כמו שכותבים: "קאסה"'],
   ['hotel','מלון','Un hotel en Madrid.','מלון במדריד.','כמעט כמו בעברית, רק שה-h שקטה: "אוטל"'],
   ['ojo','עין','','','j נשמעת כמו ח: "אוחו"'],
@@ -511,27 +519,69 @@ const VOCAB=[].concat(
   ['el cuaderno','מחברת','','',''],
   ['el bolígrafo','עט','','',''],
   ['la palabra','מילה','','','']]),
- V('מספרים ⁦0–20⁩',2,N20.map((w,i)=>[w,String(i),'','',NTIP[i]||'']))
+ V('מספרים ⁦0–20⁩',2,N20.map((w,i)=>[w,String(i),'','',NTIP[i]||''])),
+ V('אותיות וצלילים',-2,[
+  ['casa','בית','Mi casa es tu casa.','הבית שלי הוא הבית שלך.','a תמיד נשמעת "אַ": "קאסה"'],
+  ['mesa','שולחן','','','e תמיד נשמעת "אֶ": "מסה"'],
+  ['oso','דוב','','','o תמיד "אוֹ": "אוסו"'],
+  ['uva','ענב','','','u תמיד "אוּ": "אובה"'],
+  ['luna','ירח','','','לו·נה: מחברים עיצור ותנועה וקוראים'],
+  ['niño','ילד','Un niño y una niña.','ילד וילדה.','ñ נשמעת כמו "ני": "ניניו"'],
+  ['mañana','מחר, בוקר','Hasta mañana.','נתראה מחר.','ñ כמו "ני": "מאניאנה"'],
+  ['España','ספרד','','','ñ כמו "ני": "אספניה"'],
+  ['hola','שלום','¡Hola! ¿Qué tal?','שלום! מה נשמע?','h שקטה: "אולה"'],
+  ['mano','יד','','','קוראים בדיוק כמו שכותבים: "מאנו"'],
+  ['tomate','עגבנייה','','','"טומאטה"'],
+  ['maleta','מזוודה','','','"מאלטה"'],
+  ['cena','ארוחת ערב','','','c לפני e נשמעת th (באמריקה הלטינית: ס)'],
+  ['cine','קולנוע','','','c לפני i נשמעת th (באמריקה הלטינית: ס)'],
+  ['zapato','נעל','','','z נשמעת th (באמריקה הלטינית: ס)'],
+  ['zona','אזור','','','z נשמעת th (באמריקה הלטינית: ס)'],
+  ['queso','גבינה','','','qu נשמע ק, וה-u שותקת: "קסו"'],
+  ['gato','חתול','','','g לפני a, o, u נשמעת ג: "גאטו"'],
+  ['gente','אנשים','','','g לפני e נשמעת ח: "חנטה"'],
+  ['gigante','ענק','','','gi = חי, ga = גה: "חיגאנטה"'],
+  ['jefe','בוס, מנהל','','','j תמיד נשמעת ח: "חפה"'],
+  ['guitarra','גיטרה','','','gu לפני i: ה-u שותקת'],
+  ['cocina','מטבח','','','co = קו, ci = תי: "קותינה"']]),
+ V('מילים שכבר מכירים',0,[
+  ['hotel','מלון','Un hotel en Madrid.','מלון במדריד.','h שקטה: "אוטל"'],
+  ['taxi','מונית','','','"טאקסי"'],
+  ['café','קפה','Un café, por favor.','קפה אחד, בבקשה.','ההטעמה בסוף, לפי הסימן'],
+  ['chocolate','שוקולד, שוקו','','','ch נשמעת כמו צ׳: "צ׳וקולאטה"'],
+  ['música','מוזיקה','','','c לפני a = ק, וההטעמה על ה-ú: "מוּסיקה"'],
+  ['teléfono','טלפון','','','ההטעמה על ה-é: "טלֶפונו"'],
+  ['hospital','בית חולים','','','h שקטה: "אוספיטאל"'],
+  ['banco','בנק','','',''],
+  ['restaurante','מסעדה','','','r בתחילת מילה מתגלגלת'],
+  ['universidad','אוניברסיטה','','','v נשמעת כמו ב'],
+  ['aeropuerto','שדה תעופה','','','"אאירופוארטו"'],
+  ['televisión','טלוויזיה','','','v כמו ב, וההטעמה על ה-ó'],
+  ['fútbol','כדורגל','','','ההטעמה על ה-ú'],
+  ['familia','משפחה','','',''],
+  ['doctor','רופא','','',''],
+  ['idea','רעיון','¡Buena idea!','רעיון טוב!',''],
+  ['problema','בעיה','','','el problema: זכר, אף שנגמר ב-a']])
 );
 
 const GLOSS={hola:'שלום',mesa:'שולחן',libro:'ספר',todo:'הכול',gato:'חתול',hablan:'(hablar) הם מדברים',qué:'מה',tal:'(¿qué tal?) מה נשמע',muy:'מאוד',bien:'טוב',abrid:'פתחו',el:'ה־ (זכר)',la:'ה־ (נקבה)',entiendo:'(entender) אני מבין/ה',puede:'(poder) את/ה יכול/ה (בנימוס)',repetir:'לחזור על',claro:'בטח, ברור',significa:'פירושו',esto:'זה',es:'הוא, זה',un:'(לפני שם עצם בזכר) a',ah:'אה',de:'מ־, של',nada:'כלום',cómo:'איך',se:'(מילת סביל: אומרים, כותבים)',dice:'(decir) אומרים',escribe:'(escribir) כותבים',en:'ב־',español:'ספרדית',más:'יותר',despacio:'לאט',mi:'שלי',número:'מספר',favor:'טובה',por:'בשביל',dan:'דן (שם)',noa:'נועה (שם)',sí:'כן',no:'לא'};
 
 const VIDEOS=[
- {dur:410,
-  chapters:[{t:0,name:'פתיחה',slide:'¡Hola!'},{t:25,name:'תנועות',slide:'a · e · i · o · u'},{t:80,name:'h שקטה',slide:'hola · hotel'},{t:120,name:'j ו-g',slide:'ojo · gente · guitarra'},{t:180,name:'ll ו-ñ',slide:'calle · niño'},{t:230,name:'r ו-rr',slide:'pero · perro'},{t:280,name:'c, z ו-qu',slide:'cielo · zapato · queso'},{t:330,name:'הטעמה',slide:'CA-sa · ho-TEL · ca-FÉ'},{t:380,name:'¿ ¡',slide:'¿Qué tal? ¡Hola!'}],
+ {dur:300,
+  chapters:[{t:0,name:'פתיחה',slide:'hotel · taxi · café'},{t:100,name:'בעיר',slide:'banco · hospital · restaurante'},{t:200,name:'בבית ובחיים',slide:'familia · fútbol · televisión'},{t:280,name:'סיכום',slide:'¡Muy bien!'}],
   lines:[
-   {t:0,he:'{¡Hola!} ברוכים הבאים לקורס. ביחידה הראשונה נשמע איך ספרדית נשמעת ונכתבת, נלמד מה אומרים בכיתה, ונספור עד 20.'},
-   {t:25,he:'החדשות הטובות: בספרדית יש רק חמש תנועות, {a}, {e}, {i}, {o}, {u}, והן תמיד נשמעות אותו דבר. קוראים בדיוק כמו שכותבים.'},
-   {t:45,who:'Profesora',es:'casa, mesa, libro, todo, uno',tr:'בית, שולחן, ספר, הכול, אחד'},
-   {t:80,he:'האות {h} תמיד שקטה. {hola} נשמע "אולה", ו-{hotel} נשמע "אוטל".'},
-   {t:120,he:'{j} נשמעת כמו ח: {ojo}. גם {g} לפני {e} או {i} נשמעת כמו ח: {gente}. בכל מקום אחר {g} היא ג רגילה: {gato}, וגם {gu} לפני e או i: {guitarra}.'},
-   {t:180,he:'{ll} נשמעת ברוב המקומות כמו י: {calle}. בארגנטינה היא נשמעת כמו ש. והאות {ñ} נשמעת כמו "ני" מחוברת: {niño}, {mañana}.'},
-   {t:230,he:'{r} בודדת היא נקישה קצרה של הלשון, ו-{rr} מתגלגלת. זה משנה משמעות: {pero} זה "אבל", ו-{perro} זה "כלב".'},
-   {t:280,he:'{c} לפני {e} או {i}, וגם {z}, נשמעות בספרד כמו th באנגלית, ובאמריקה הלטינית כמו ס: {cielo}, {zapato}. ו-{qu} נשמע ק: {queso}.'},
-   {t:330,he:'הטעמה: מילה שנגמרת בתנועה, ב-n או ב-s מוטעמת בהברה שלפני האחרונה: {casa}, {hablan}. מילה שנגמרת בעיצור אחר מוטעמת בהברה האחרונה: {hotel}. וכשיש סימן ´, ההטעמה עליו: {café}.'},
-   {t:380,he:'ושאלה וקריאה נפתחות בסימן הפוך: {¿Qué tal?} {¡Hola!}'},
-   {t:400,he:'{¡Muy bien!} בתרגול תשמעו ותתרגלו את כל הצלילים האלה.'}],
-  summary:['חמש תנועות שתמיד נשמעות אותו דבר','{h} שקטה · {j}, וגם {g} לפני e או i, נשמעות כמו ח','{ll} כמו י · {ñ} כמו "ני" · {rr} מתגלגלת','נגמרת בתנועה, n או s: הטעמה לפני האחרונה. אחרת: באחרונה. סימן ´ מראה הטעמה אחרת','שאלה וקריאה נפתחות ב-{¿} וב-{¡}']},
+   {t:0,he:'{¡Hola!} ביחידת הפתיחה למדנו לקרוא. עכשיו נגלה שאתם כבר מכירים הרבה מילים בספרדית.'},
+   {t:20,he:'הרבה מילים דומות לעברית או לאנגלית: {hotel}, {taxi}, {café}, {chocolate}, {música}.'},
+   {t:50,he:'רק זוכרים את כללי הקריאה: ב-{hotel} ה-h שקטה, וב-{chocolate} ה-ch נשמעת כמו צ׳.'},
+   {t:75,who:'Profesora',es:'Un café y un chocolate, por favor.',tr:'קפה ושוקו, בבקשה.'},
+   {t:100,he:'בעיר: {banco}, {hospital}, {restaurante}, {universidad}, {aeropuerto}, ו-{teléfono}.'},
+   {t:140,he:'כשיש סימן הטעמה, מדגישים את ההברה שלו: {teléfono}, {música}.'},
+   {t:170,who:'Dan',es:'¿El hospital? ¿El aeropuerto?',tr:'בית החולים? שדה התעופה?'},
+   {t:200,he:'ובבית ובחיים: {familia}, {televisión}, {fútbol}, {doctor}, {idea}.'},
+   {t:235,he:'שימו לב: {el problema} הוא זכר, אף שהוא נגמר ב-a.'},
+   {t:255,who:'Noa',es:'¡Buena idea!',tr:'רעיון טוב!'},
+   {t:280,he:'{¡Muy bien!} אתם כבר מכירים לפחות 17 מילים בספרדית.'}],
+  summary:['הרבה מילים דומות לעברית ולאנגלית: {hotel}, {taxi}, {café}','קוראים לפי הכללים: {hotel} עם h שקטה, {chocolate} עם צ׳','סימן הטעמה מראה איפה להדגיש: {teléfono}, {música}','{el problema}: זכר, אף שנגמר ב-a']},
  {dur:360,
   chapters:[{t:0,name:'פתיחה',slide:'¿Cómo se dice…?'},{t:20,name:'בכיתה',slide:'No entiendo'},{t:90,name:'מילות נימוס',slide:'por favor · gracias · de nada'},{t:160,name:'לשאול על מילה',slide:'¿Cómo se dice…? · ¿Qué significa…?'},{t:240,name:'לבקש עזרה',slide:'Más despacio, por favor'},{t:300,name:'חפצים',slide:'libro · cuaderno · bolígrafo'},{t:345,name:'סיכום',slide:'¡Gracias!'}],
   lines:[
@@ -564,7 +614,7 @@ const VIDEOS=[
   summary:['⁦0–15⁩: זוכרים בעל פה','⁦16–19⁩: {dieci} + יחידה, במילה אחת','{dieciséis} עם סימן הטעמה','20 = {veinte}','טלפון: ספרה אחרי ספרה']}
 ];
 const LESSONS=[
- {es:'Los sonidos del español',he:'אלפבית והגייה'},
+ {es:'Palabras que ya conoces',he:'מילים שכבר מכירים'},
  {es:'En clase',he:'משפטים לכיתה'},
  {es:'Los números del 0 al 20',he:'מספרים ⁦0–20⁩'}];
 
@@ -572,14 +622,16 @@ const F=(set,q,a,ex,hint)=>({set,type:'fill',q,a:[].concat(a),ex,hint});
 const C=(set,q,opts,a,ex,o)=>Object.assign({set,type:'choice',q,opts,a,ex},o||{});
 const L=(set,q,say,opts,a,ex)=>({set,type:'choice',q,say,opts,a,ex});
 const PRACTICE=[
- [C('h שקטה','איך מבטאים hola?',['הולה','אולה'],1,'h תמיד שקטה.',{optsHe:true}),
-  C('j ו-g','ב-ojo, ה-j נשמעת כמו…',['ח','ג׳','י'],0,'j נשמעת כמו ח.',{optsHe:true}),
-  C('j ו-g','באיזו מילה ה-g נשמעת כמו ח?',['gato','gente','guitarra'],1,'g לפני e או i נשמעת כמו ח.'),
-  L('r ו-rr','הקשיבו: איזו מילה שמעתם?','perro',['pero','perro'],1,'rr מתגלגלת: perro = כלב, pero = אבל.'),
-  L('ñ','הקשיבו: איזו מילה שמעתם?','niño',['nino','niño'],1,'ñ נשמעת כמו "ני".'),
-  C('הטעמה','איפה ההטעמה ב-casa?',['CA-sa','ca-SA'],0,'נגמרת בתנועה: ההטעמה בהברה שלפני האחרונה.'),
-  C('הטעמה','איפה ההטעמה ב-hotel?',['HO-tel','ho-TEL'],1,'נגמרת בעיצור שאינו n או s: ההטעמה בהברה האחרונה.'),
-  C('¿ ¡','איך כותבים שאלה בספרדית?',['¿Qué tal?','Qué tal?','¿Qué tal¿'],0,'שאלה נפתחת ב-¿ ונסגרת ב-?.')],
+ [C('מה הפירוש?','מה פירוש hospital?',['בית חולים','מלון','מסעדה'],0,'hospital = בית חולים. וה-h שקטה.',{optsHe:true}),
+  C('מה הפירוש?','מה פירוש restaurante?',['מסעדה','מלון','חנות'],0,'restaurante = מסעדה.',{optsHe:true}),
+  C('מה הפירוש?','מה פירוש aeropuerto?',['שדה תעופה','תחנת רכבת','נמל'],0,'aeropuerto = שדה תעופה.',{optsHe:true}),
+  C('מה הפירוש?','מה פירוש fútbol?',['כדורגל','כדורסל'],0,'fútbol = כדורגל.',{optsHe:true}),
+  C('הגייה','איך מבטאים hotel?',['הוטל','אוטל'],1,'h תמיד שקטה.',{optsHe:true}),
+  C('הגייה','ב-chocolate, ה-ch נשמעת כמו…',['צ׳','ח','ק'],0,'ch נשמעת כמו צ׳.',{optsHe:true}),
+  C('הגייה','איפה ההטעמה ב-teléfono?',['te-LE-fo-no','te-le-FO-no'],0,'סימן ההטעמה מראה איפה להדגיש: telé.'),
+  F('כתיבה','כתבו בספרדית: מונית','taxi','taxi'),
+  F('כתיבה','כתבו בספרדית: משפחה','familia','familia'),
+  C('דקדוק','problema הוא…',['זכר (el problema)','נקבה (la problema)'],0,'el problema: זכר, אף שנגמר ב-a.',{optsHe:true})],
  [C('מילות נימוס','מישהו אומר לכם gracias. מה עונים?',['De nada.','Por favor.','Perdón.'],0,'de nada = על לא דבר.'),
   C('מילות נימוס','רוצים לבקש משהו בנימוס. מה מוסיפים?',['por favor','de nada'],0,'por favor = בבקשה, כשמבקשים.'),
   C('לבקש עזרה','לא הבנתם את המורה. מה אומרים?',['No entiendo.','De nada.','Sí, claro.'],0,'no entiendo = אני לא מבין/ה.'),
@@ -628,17 +680,17 @@ const WRITE=[
 
 const QUIZ=[
  C('בוחן','איך מבטאים hotel?',['הוטל','אוטל'],1,'',{optsHe:true}),
- C('בוחן','איזו מילה פירושה "כלב"?',['pero','perro'],1),
+ C('בוחן','מה פירוש el hospital?',['בית החולים','המלון','הבנק'],0,'',{optsHe:true}),
  C('בוחן','מישהו אומר gracias. מה עונים?',['Por favor.','De nada.','Perdón.'],1),
  C('בוחן','לא הבנתם. מה אומרים?',['No entiendo.','No significa.','No despacio.'],0),
  C('בוחן','רוצים לדעת איך אומרים מילה בספרדית:',['¿Cómo se dice…?','¿Cómo se escribe…?','¿Qué tal?'],0),
  C('בוחן','איך כותבים 16?',['diez y seis','dieciseis','dieciséis'],2),
  C('בוחן','siete + uno = ?',['ocho','nueve','seis'],0),
  C('בוחן','איך כותבים 14?',['cuatro','catorce','cuarenta'],1),
- C('בוחן','במילה gente, ה-g נשמעת כמו…',['ג','ח'],1,'',{optsHe:true}),
+ C('בוחן','איך אומרים "מסעדה" בספרדית?',['restaurante','hotel','banco'],0),
  C('בוחן','איך כותבים שאלה?',['¿Cómo se dice?','Cómo se dice?','¡Cómo se dice?'],0)];
 
-const CANDO=['לאיית את השם שלי בספרדית','לבטא נכון את הצלילים המיוחדים: h, j, ll, ñ, rr','לדעת איפה ההטעמה במילה','לבקש מהמורה לחזור, להאט ולהסביר מילה','לספור מ-0 עד 20','להבין מספר טלפון שמכתיבים לי'];
+const CANDO=['לאיית את השם שלי בספרדית','לזהות מילים בספרדית שדומות לעברית ולאנגלית','לקרוא מילה חדשה גם בלי לשמוע אותה קודם','לבקש מהמורה לחזור, להאט ולהסביר מילה','לספור מ-0 עד 20','להבין מספר טלפון שמכתיבים לי'];
 
 /* ---------------- state ---------------- */
 let srs=store.get('srs',{}), personal=store.get('personal',[]), cando=store.get('cando',[]);
@@ -658,7 +710,7 @@ function alts(es){
   return out.map(x=>x.toLowerCase());
 }
 const vocabMap={};
-VOCAB.forEach((v,i)=>{ alts(v.es).forEach(a=>{ const k=clean(a).replace(/^(el|la) /,''); if(!k.includes(' ')) vocabMap[k]=i; }); });
+VOCAB.forEach((v,i)=>{ if(v.lesson===-2) return; alts(v.es).forEach(a=>{ const k=clean(a).replace(/^(el|la) /,''); if(!k.includes(' ')) vocabMap[k]=i; }); });
 function lookup(w){ const k=w.toLowerCase(); if(k in vocabMap) return {he:VOCAB[vocabMap[k]].he,vocab:true}; if(k in GLOSS) return {he:GLOSS[k],vocab:false}; return null; }
 const isMine=w=>personal.some(p=>p.es===w.toLowerCase());
 function esWords(text){ return text.split(WORD).map((p,i)=> i%2 ? `<span class="w${isMine(p)?' mine':''}" data-w="${esc(p)}" tabindex="0" role="button">${esc(p)}</span>` : esc(p)).join(''); }
@@ -764,7 +816,7 @@ function renderGoals(){
    New words are learned 5 at a time: meet → match → recognise → recall.
    Answers are graded automatically and drive the spaced repetition; learners never rate themselves. */
 const DAYS=[0,1,3,7,14,30], DAY=864e5;
-const cards=()=>VOCAB.map((v,i)=>({id:'v'+i,...v})).concat(personal.map(p=>({id:'p:'+p.es,es:p.es,he:p.he,cat:'מהתמלול',lesson:-1})));
+const cards=()=>VOCAB.map((v,i)=>({id:'v'+i,...v})).filter(c=>c.lesson!==-2).concat(personal.map(p=>({id:'p:'+p.es,es:p.es,he:p.he,cat:'מהתמלול',lesson:-1})));
 const st=id=>srs[id]||{box:0,due:0,seen:false};
 const waiting=c=>!st(c.id).seen && (c.lesson===-1 || done.has('l'+(c.lesson+1)));
 const dueNow=()=>{ const now=Date.now(); return cards().filter(c=>{const s=st(c.id);return s.seen&&s.due<=now;}); };
@@ -946,7 +998,7 @@ function commitReview(t,ok){
 const learnedList=(g,errs)=>`<div class="learned">${g.map(c=>`<div class="lw">${spkBtn(c.es)}<span lang="es" dir="ltr">${esc(c.es)}</span><small>${esc(c.he)}</small>${errs&&errs[c.id]?'<em>שוב היום</em>':''}</div>`).join('')}</div>`;
 
 function renderWordList(){
-  const cs=cards(), cats=[...new Set(cs.map(c=>c.cat))];
+  const cs=cards().sort((a,b)=>(a.lesson<0?99:a.lesson)-(b.lesson<0?99:b.lesson)), cats=[...new Set(cs.map(c=>c.cat))];
   $('#wordList').innerHTML=cats.map(cat=>`<div class="wcat"><h3>${esc(cat)}</h3><div class="wgrid">${cs.filter(c=>c.cat===cat).map(c=>`<div class="wi"><button class="ib" type="button" data-say="${esc(c.es)}" aria-label="השמע ${esc(c.es)}">${IC.spk}</button><span class="txt"><span lang="es" dir="ltr" style="text-align:right">${esc(c.es)}</span><small>${esc(c.he)}</small></span>${dots(st(c.id).box)}</div>`).join('')}</div></div>`).join('');
 }
 
@@ -1075,7 +1127,7 @@ function tDict(el,d,cb){
 const itemTask=it=>({stage:it.set,item:true,run:(el,cb)=>tItem(el,it,cb)});
 const dictTask=(d,stage)=>({stage,item:true,run:(el,cb)=>tDict(el,d,cb)});
 
-const PROMPTS=[['pero · perro','r קצרה מול rr מתגלגלת'],['niño · mañana','ñ כמו "ני"'],['calle','ll כמו י'],['ojo · gente','j, ו-g לפני e, כמו ח'],['hotel · hola','h שקטה'],['cielo · zapato','בספרד כמו th, באמריקה הלטינית כמו ס'],['Perdón, no entiendo.',''],['¿Cómo se dice «pen» en español?',''],['Más despacio, por favor.',''],['dieciséis, diecisiete, dieciocho','']];
+const PROMPTS=[['hotel · hospital','h שקטה'],['café · teléfono','מדגישים את ההברה עם הסימן'],['chocolate','ch כמו צ׳'],['Perdón, no entiendo.',''],['¿Cómo se dice «book» en español?',''],['Más despacio, por favor.',''],['quince · dieciséis','']];
 const CHAT=[['ai','Abrid el cuaderno, por favor.','פתחו את המחברת, בבקשה.'],['me','Perdón, no entiendo. ¿Puede repetir?',''],['ai','Sí, claro. Abrid el cuaderno.','כן, בטח. פתחו את המחברת.'],['me','¿Qué significa «cuaderno»?',''],['ai','«Cuaderno» es esto. ¿Cómo se dice en hebreo?','זה cuaderno. איך אומרים את זה בעברית?']];
 
 /* ================= app shell: "today" home + focused sessions ================= */
@@ -1087,13 +1139,13 @@ const SESSIONS=[
  {id:'quiz',kind:'quiz',t:'בוחן יחידה',he:'7 מתוך 10 פותחים את יחידה 2'}];
 /* each lesson's video in clips; after each clip, the words from it (indexes into the lesson's words) */
 const SEGS=[
- [{to:180,w:[0,1,2,3,4]},{to:280,w:[5,6,7,8,9]},{to:410,w:[10,11,12,13]}],
+ [{to:100,w:[0,1,2,3,4]},{to:200,w:[5,6,7,8,9,10]},{to:300,w:[11,12,13,14,15,16]}],
  [{to:90,w:[3,4,5,6,11]},{to:160,w:[0,1,2]},{to:300,w:[7,8,9,10]},{to:360,w:[12,13,14,15]}],
  [{to:120,w:[0,1,2,3,4,5,6,7,8,9,10]},{to:200,w:[11,12,13,14,15]},{to:270,w:[16,17,18,19]},{to:380,w:[20]}]];
-const BOARD=['לוח האלפבית',null,'לוח המספרים'];
+const BOARD=[null,null,'לוח המספרים'];
 const NOUN=[{u:'מילים',nw:'מילים חדשות'},{u:'ביטויים',nw:'ביטויים חדשים'},{u:'מספרים',nw:'מספרים חדשים'}];
 const lessonWords=li=>cards().filter(c=>c.lesson===li);
-const segFrom=(li,k)=>k?SEGS[li][k-1].to:0;
+const segFrom=(li,k)=>SEGS[li][k].from!=null?SEGS[li][k].from:(k?SEGS[li][k-1].to:0);
 
 /* progress */
 if(store.get('done2',null)===null){ const old=new Set(store.get('done',[])), d=[];
@@ -1101,6 +1153,8 @@ if(store.get('done2',null)===null){ const old=new Set(store.get('done',[])), d=[
   if(old.has('listen')&&old.has('write')) d.push('wrap'); if(old.has('quiz')) d.push('quiz'); store.set('done2',d); }
 const done=new Set(store.get('done2',[]));
 let pos=store.get('pos',{});
+/* a saved place past the lesson's last clip (the lesson was rebuilt with fewer clips) starts it over */
+SESSIONS.forEach(s=>{ if(s.kind==='lesson'&&pos[s.id]>SEGS[s.li].length) delete pos[s.id]; });
 function markDone(id){ done.add(id); store.set('done2',[...done]); delete pos[id]; store.set('pos',pos); logToday(id); }
 const today=()=>new Date().toISOString().slice(0,10);
 function logToday(what){ const d=today(); let days=store.get('days',[]); if(!days.includes(d)){ days.push(d); store.set('days',days.slice(-60)); }
@@ -1144,7 +1198,7 @@ function showHome(){
   if(!first){ $('#hGo').hidden=false; $('#hGo').dataset.go='l1'; $('#hGo').textContent='לעבור שוב על שיעור 1'; }
   else { $('#hGo').hidden=false; }
   if(first){ $('#hGo').dataset.go=first.go; $('#hGo').textContent=first.go==='review'?'מתחילים בחזרה':done.size||pos[first.go]||rc?'ממשיכים':'מתחילים'; }
-  const seen=cards().filter(c=>c.lesson>=0&&st(c.id).seen).length, total=VOCAB.length, sk=streak();
+  const seen=cards().filter(c=>c.lesson>=0&&st(c.id).seen).length, total=cards().filter(c=>c.lesson>=0).length, sk=streak();
   $('#hStats').innerHTML=`<div><b>${sk}</b><span>${sk===1?'יום ברצף':'ימים ברצף'}</span></div><div><b>${seen}<small>/${total}</small></b><span>מילים</span></div><div><b>${done.size}<small>/${SESSIONS.length}</small></b><span>שלבים</span></div>`;
   $('#hPath').innerHTML=SESSIONS.map((s,i)=>{ const cur=s===next, d=done.has(s.id);
     return `<button class="prow${d?' done':''}${cur?' cur':''}" type="button" data-go="${s.id}"><span class="pn">${d?IC.check:i+1}</span><span class="pt"><span>${esc(s.t)}${s.es?` · <span class="es" lang="es">${esc(s.es)}</span>`:''}</span><small>${esc(sessionSub(s))}</small></span><span class="pm">${d?'':sessionMins(s)+' ד׳'}</span></button>`; }).join('');
@@ -1165,8 +1219,48 @@ $('#fClose').onclick=showHome;
 $('#fRefBtn').onclick=()=>{ $('#fRef').hidden=!$('#fRef').hidden; };
 function run(tasks,opts){ session($('#fRun'),tasks,Object.assign({bar:$('#fProg')},opts)); }
 
+/* ---------- a recorded video, played one section at a time ---------- */
+const RIC={back:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>',
+  fs:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 5h5V3H3v7h2zm9-2v2h5v5h2V3zm5 16h-5v2h7v-7h-2zM5 14H3v7h7v-2H5z"/></svg>'};
+function rClip(el,li,k,cb){
+  const sg=SEGS[li][k], n=SEGS[li].length, from=sg.from, to=sg.to;
+  el.innerHTML=`<div class="clip real">
+    <div class="rtitle"><b>${esc(sg.t)}</b></div>
+    <div class="rbox"><video class="rvid" src="${sg.src}#t=${from}" preload="metadata" playsinline></video>
+      <button class="big" type="button" data-pp aria-label="נגן">${IC.bigplay}</button></div>
+    <div class="cctl rctl"><button class="ib" type="button" data-pp aria-label="נגן">${IC.play}</button>
+      <button class="ib" type="button" data-back aria-label="10 שניות אחורה">${RIC.back}</button>
+      <div class="cbar seek" role="slider" aria-label="מיקום בקטע" tabindex="0"><i></i></div>
+      <span class="time"></span><button class="ib" type="button" data-fs aria-label="מסך מלא">${RIC.fs}</button></div>
+  </div>
+  <div class="ract"><button class="btn wide" type="button" data-n>המשך</button></div>`;
+  const v=el.querySelector('video'), q=x=>el.querySelector(x), nb=q('[data-n]'); let ended=false, raf=0;
+  const clamp=t=>Math.min(Math.max(t,from),to);
+  function draw(){ const t=clamp(v.currentTime); q('.cbar i').style.width=((t-from)/(to-from)*100)+'%'; q('.time').textContent=fmt(t-from)+' / '+fmt(to-from);
+    const on=!v.paused; el.querySelectorAll('[data-pp]').forEach(b=>{ const big=b.classList.contains('big'); b.innerHTML=on?(big?IC.bigpause:IC.pause):(big?IC.bigplay:IC.play); b.setAttribute('aria-label',on?'השהיה':'נגן'); });
+    q('.big').style.opacity=on?'0':'1'; }
+  function tick(){ if(!el.isConnected){ v.pause(); v.removeAttribute('src'); v.load(); return; }
+    if(v.currentTime>=to){ v.pause(); v.currentTime=to; if(!ended){ ended=true; nb.classList.add('pri'); nb.focus({preventScroll:true}); } }
+    draw(); if(!v.paused) raf=requestAnimationFrame(tick); }
+  const seek=t=>{ v.currentTime=clamp(t); draw(); };
+  v.addEventListener('loadedmetadata',()=>{ if(v.currentTime<from-0.3||v.currentTime>to) v.currentTime=from; draw(); });
+  v.addEventListener('play',()=>{ if(v.currentTime>=to-0.15||v.currentTime<from-0.3) v.currentTime=from; cancelAnimationFrame(raf); tick(); });
+  v.addEventListener('pause',draw);
+  v.addEventListener('seeked',()=>{ if(v.currentTime<from-0.3||v.currentTime>to) v.currentTime=clamp(v.currentTime); draw(); });
+  el.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{ v.paused?v.play():v.pause(); });
+  v.onclick=()=>{ v.paused?v.play():v.pause(); };
+  q('[data-back]').onclick=()=>seek(v.currentTime-10);
+  q('[data-fs]').onclick=()=>{ const box=q('.rbox'); (box.requestFullscreen||box.webkitRequestFullscreen||(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())).call(box); };
+  const bar=q('.seek');
+  bar.onclick=e=>{ const r=bar.getBoundingClientRect(); seek(from+(e.clientX-r.left)/r.width*(to-from)); };
+  bar.onkeydown=e=>{ if(e.key==='ArrowRight'){ seek(v.currentTime+5); e.preventDefault(); } if(e.key==='ArrowLeft'){ seek(v.currentTime-5); e.preventDefault(); } };
+  nb.onclick=()=>{ v.pause(); cancelAnimationFrame(raf); cb(true); };
+  draw();
+}
+
 /* ---------- video clip ---------- */
 function tClip(el,li,k,cb){
+  if(SEGS[li][k].src) return rClip(el,li,k,cb);
   const v=VIDEOS[li], from=segFrom(li,k), to=SEGS[li][k].to, n=SEGS[li].length;
   const lines=v.lines.filter(l=>l.t>=from&&l.t<to);
   let t=from, playing=false, timer=null, last=-1, lastTick=0, ended=false, subs=store.get('subs','src');
@@ -1218,7 +1312,7 @@ function numDict(){ const s=new Set(); while(s.size<6) s.add(Math.floor(Math.ran
 const silent=(fn,extra)=>Object.assign({stage:'',silent:true,run:(el,cb,errs)=>{ fn(errs); cb(true); }},extra||{});
 function startLesson(s){
   const li=s.li, words=lessonWords(li), segs=SEGS[li], again=done.has(s.id), k0=again?0:(pos[s.id]||0);
-  const intro=INTROS[li];
+  const intro=li===0?null:INTROS[li];
   openFocus(`${esc(s.t)} · <span class="es" lang="es">${esc(s.es)}</span>`, intro?{name:BOARD[li],html:intro()}:null);
   logToday();
   const T=[]; let learned=0, okN=0, n=0, gid=0;

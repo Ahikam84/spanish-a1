@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 *.files.json
 course/files.json
+
+# source/edit files for lesson videos (the web versions live in media/video)
+videos/*.mp4
+videos/__pycache__/
