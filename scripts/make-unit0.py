@@ -71,7 +71,7 @@ between('const VOCAB=[].concat(', '\nconst GLOSS=', """const VOCAB=[].concat(
 # ---- the lessons' videos (1 and 2 recorded; 3 a stand-in with timed narration until it is recorded)
 between('const VIDEOS=[', 'const LESSONS=[', """const VIDEOS=[
  {dur:554,chapters:[],lines:[],
-  summary:['27 אותיות: 26 כמו באנגלית, ועוד {ñ}','חמש תנועות שתמיד נשמעות אותו דבר: {a}, {e}, {i}, {o}, {u}','מחברים עיצור ותנועה וקוראים: {ma}, {pa}, {la} → {mapa}, {luna}','{ñ} נשמעת כמו "ני": {niño}, {España}','{h} שקטה: {hola} נשמע "אולה"']},
+  summary:['27 אותיות: 26 כמו באנגלית, ועוד {ñ}','חמש תנועות שתמיד נשמעות אותו דבר: {a}, {e}, {i}, {o}, {u}','{ñ} נשמעת כמו "ני": {niño}, {España}','{h} שקטה: {hola} נשמע "אולה"']},
  {dur:806,chapters:[],lines:[],
   summary:['{c} לפני a, o, u נשמעת ק · לפני e, i נשמעת th (באמריקה הלטינית: ס)','{z} נשמעת כמו {ce}, {ci} · כותבים {cero}, לא zero','{que}, {qui}: הצליל ק, וה-u שותקת','{g} לפני a, o, u נשמעת ג · לפני e, i נשמעת ח','{j} תמיד ח','{gue}, {gui}: הצליל ג, וה-u שותקת']},
  {dur:270,
@@ -102,7 +102,6 @@ between('const PRACTICE=[', '/* reference material', """const PRACTICE=[
   C('האלפבית','איך קוראים לאות ñ?',['ene','eñe','eme'],1,'ñ = eñe. הסימן שמעליה נקרא tilde או virgulilla.'),
   C('האלפבית','איך קוראים לאות h?',['hache','ache','jota'],0,'h = hache, והיא לא נשמעת במילים.'),
   C('התנועות','מהן חמש התנועות?',['a · e · i · o · u','a · e · o · u · y','a · i · o · u · w'],0,'a, e, i, o, u. וכל אחת נשמעת תמיד אותו דבר.'),
-  C('קריאה','m + a = ?',['ma','am','me'],0,'מחברים עיצור ותנועה: ma. וכך גם pa, la…'),
   C('קריאה','מה פירוש luna?',['ירח','שמש','מפה'],0,'lu·na = ירח.',{optsHe:true}),
   C('h שקטה','איך מבטאים hola?',['הולה','אולה'],1,'h תמיד שקטה.',{optsHe:true}),
   L('ñ','הקשיבו: איזו מילה שמעתם?','niño',['nino','niño'],1,'ñ נשמעת כמו "ני".')],
@@ -163,7 +162,7 @@ between('const VA=', 'const BOARD=', """const VA='media/video/u00-l1.mp4', VB='m
 const SEGS=[
  [{src:VA,from:0,to:144.8,t:'האלפבית',w:[]},
   {src:VA,from:144.8,to:292.9,t:'חמש התנועות',w:[0,1,2,3]},
-  {src:VA,from:292.9,to:462.5,t:'מתחילים לקרוא · Ñ · h שקטה',w:[4,5,6,7,8]},
+  {src:VA,from:292.9,to:462.5,t:'מתחילים לקרוא, האות Ñ וה-h השקטה',w:[4,5,6,7,8]},
   {src:VA,from:462.5,to:554.0,t:'תרגול וסיכום',w:[9,10,11]}],
  [{src:VB,from:0,to:230.1,t:'האות C',w:[0,1]},
   {src:VB,from:230.1,to:368.1,t:'האות Z',w:[2,3]},
