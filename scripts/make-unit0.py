@@ -1,3 +1,4 @@
+# ONE-TIME: already run on 2026-12-12; unit 1 has changed since, so do not rerun (edit unit0-sonidos.html directly).
 # Builds unit0-sonidos.html (Unidad 0 · Letras y sonidos) from the unit 1 page, which already has the
 # recorded-video player. Lesson 1 = video A (alphabet, vowels, ñ, h), lesson 2 = video B (c, z, qu, g, j, gu),
 # lesson 3 = a stand-in lesson (r/rr, b/v, ll/y) until its video is recorded.

@@ -522,7 +522,25 @@ const VOCAB=[].concat(
   ['calle','רחוב','La calle de Noa.','הרחוב של נועה.','ll נשמעת כמו י: "קאיֶה"'],
   ['llave','מפתח','','','ll נשמעת כמו י: "יאבה"'],
   ['yo','אני','','','y נשמעת כמו י'],
-  ['playa','חוף','','','y נשמעת כמו י: "פלאיה"']])
+  ['playa','חוף','','','y נשמעת כמו י: "פלאיה"']]),
+ V('הטעמה וטילדה',3,[
+  ['lunes','יום שני','','','נגמר ב-s: מדגישים את ההברה שלפני האחרונה, LU-nes'],
+  ['papel','נייר','','','נגמר ב-l: מדגישים את האחרונה, pa-PEL'],
+  ['ciudad','עיר','','','נגמר ב-d: מדגישים את האחרונה, ciu-DAD'],
+  ['sofá','ספה','','','הטילדה מעבירה את ההדגשה לסוף'],
+  ['canción','שיר','','','נגמר ב-n אבל מודגש בסוף, ולכן יש טילדה'],
+  ['árbol','עץ','','','נגמר ב-l אבל מודגש בהתחלה, ולכן יש טילדה'],
+  ['lápiz','עיפרון','','','נגמר ב-z אבל מודגש בהתחלה, ולכן יש טילדה'],
+  ['sí','כן','','','sí עם טילדה = כן · si בלי = אם'],
+  ['tú','אתה, את','','','tú = אתה · tu = שלך'],
+  ['él','הוא','','','él = הוא · el = ה־']]),
+ V('צלילים רכים וקשים',4,[
+  ['dedo','אצבע','','','ה-d הראשונה קשה, השנייה רכה (כמו th ב-this)'],
+  ['nada','כלום','','','d בין תנועות רכה'],
+  ['lobo','זאב','','','b בין תנועות רכה: השפתיים כמעט לא נסגרות'],
+  ['agua','מים','','','g בין תנועות רכה, כמעט נעלמת'],
+  ['cansado','עייף','','','בדיבור מהיר בספרד: "cansao"'],
+  ['los amigos','החברים','','','באנדלוסיה ובקריביים: "lo’ amigo’"']])
 );
 
 const GLOSS={hola:'שלום',mesa:'שולחן',libro:'ספר',todo:'הכול',gato:'חתול',hablan:'(hablar) הם מדברים',qué:'מה',tal:'(¿qué tal?) מה נשמע',muy:'מאוד',bien:'טוב',abrid:'פתחו',el:'ה־ (זכר)',la:'ה־ (נקבה)',entiendo:'(entender) אני מבין/ה',puede:'(poder) את/ה יכול/ה (בנימוס)',repetir:'לחזור על',claro:'בטח, ברור',significa:'פירושו',esto:'זה',es:'הוא, זה',un:'(לפני שם עצם בזכר) a',ah:'אה',de:'מ־, של',nada:'כלום',cómo:'איך',se:'(מילת סביל: אומרים, כותבים)',dice:'(decir) אומרים',escribe:'(escribir) כותבים',en:'ב־',español:'ספרדית',más:'יותר',despacio:'לאט',mi:'שלי',número:'מספר',favor:'טובה',por:'בשביל',dan:'דן (שם)',noa:'נועה (שם)',sí:'כן',no:'לא'};
@@ -546,12 +564,41 @@ const VIDEOS=[
    {t:180,he:'{ll} נשמעת ברוב המקומות כמו י: {calle}, {llave}. גם {y} נשמעת כמו י: {yo}, {playa}.'},
    {t:215,he:'בארגנטינה ובאורוגוואי {ll} ו-{y} נשמעות כמו ש: {calle}, {yo}.'},
    {t:250,he:'{¡Muy bien!} עכשיו אתם מכירים את כל האותיות המיוחדות בספרדית.'}],
-  summary:['{r} באמצע מילה: נקישה קצרה · {rr}, ו-{r} בתחילת מילה: מתגלגלת','{pero} אבל · {perro} כלב','{b} ו-{v} נשמעות אותו דבר: ב','{ll} ו-{y} נשמעות כמו י (בארגנטינה: כמו ש)']}
+  summary:['{r} באמצע מילה: נקישה קצרה · {rr}, ו-{r} בתחילת מילה: מתגלגלת','{pero} אבל · {perro} כלב','{b} ו-{v} נשמעות אותו דבר: ב','{ll} ו-{y} נשמעות כמו י (בארגנטינה: כמו ש)']},
+ {dur:280,
+  chapters:[{t:0,name:'פתיחה',slide:'ca-sa · ho-tel'},{t:20,name:'הכללים',slide:'LU-nes · pa-PEL'},{t:100,name:'הטילדה',slide:'café · canción · árbol'},{t:190,name:'טילדה שמבדילה',slide:'sí · si · tú · tu'},{t:235,name:'¿ ¡',slide:'¿Qué tal? ¡Hola!'}],
+  lines:[
+   {t:0,he:'בכל מילה בספרדית יש הברה אחת שמדגישים. בסרטון הזה נלמד איך יודעים איזו.'},
+   {t:20,he:'כלל 1: מילה שנגמרת בתנועה, ב-n או ב-s מודגשת בהברה שלפני האחרונה: {casa}, {lunes}, {hablan}.'},
+   {t:55,he:'כלל 2: מילה שנגמרת בעיצור אחר מודגשת בהברה האחרונה: {hotel}, {papel}, {ciudad}.'},
+   {t:80,who:'Profesora',es:'casa, lunes, papel, ciudad',tr:'בית, יום שני, נייר, עיר'},
+   {t:100,he:'וכשמילה לא מתנהגת לפי הכללים? מסמנים את ההברה המודגשת בטילדה: {café}, {sofá}, {canción}.'},
+   {t:135,he:'וגם בכיוון ההפוך: {árbol} ו-{lápiz} נגמרות בעיצור, אבל מודגשות בהתחלה, ולכן יש להן טילדה.'},
+   {t:165,who:'Profesora',es:'café, sofá, canción, árbol',tr:'קפה, ספה, שיר, עץ'},
+   {t:190,he:'לפעמים הטילדה מבדילה בין שתי מילים: {sí} זה "כן" ו-{si} זה "אם", {tú} זה "אתה" ו-{tu} זה "שלך", {él} זה "הוא" ו-{el} זה "ה־".'},
+   {t:235,he:'ועוד סימן מיוחד: שאלה וקריאה נפתחות בסימן הפוך: {¿Qué tal?} {¡Hola!}'},
+   {t:260,he:'{¡Muy bien!} עכשיו תדעו איך לקרוא כל מילה, גם אם מעולם לא שמעתם אותה.'}],
+  summary:['נגמרת בתנועה, n או s: מדגישים את ההברה שלפני האחרונה ({casa}, {lunes})','נגמרת בעיצור אחר: מדגישים את האחרונה ({hotel}, {papel})','טילדה = יוצא מן הכלל, והיא מראה איפה להדגיש ({café}, {árbol})','{sí} / si · {tú} / tu · {él} / el','שאלה וקריאה נפתחות ב-¿ וב-¡']},
+ {dur:250,
+  chapters:[{t:0,name:'פתיחה',slide:'suave · fuerte'},{t:25,name:'b, d, g',slide:'lobo · nada · agua'},{t:140,name:'בדיבור',slide:'cansao · lo’ amigo’'}],
+  lines:[
+   {t:0,he:'סרטון למתקדמים: בספרדית של כל יום, כמה אותיות נשמעות רכות יותר ממה שכתוב. לא חייבים לבטא כך, אבל כדאי לזהות.'},
+   {t:25,he:'{b}, {d} ו-{g} נשמעות "קשות" בתחילת משפט ואחרי m או n: {bueno}, {donde}, {gato}.'},
+   {t:55,he:'אבל בין שתי תנועות הן רכות: ב-{lobo} השפתיים כמעט לא נסגרות, ב-{nada} ה-d נשמעת כמו th ב-this, וב-{agua} ה-g כמעט נעלמת.'},
+   {t:90,who:'Profesora',es:'dedo, nada, lobo, agua',tr:'אצבע, כלום, זאב, מים'},
+   {t:115,he:'ב-{dedo} שומעים את שתיהן: ה-d הראשונה קשה, והשנייה רכה.'},
+   {t:140,he:'בספרד, בדיבור מהיר, ה-d ב-{ado} כמעט נעלמת: {cansado} נשמע "cansao".'},
+   {t:170,he:'באנדלוסיה, בקנריים ובקריביים ה-s בסוף הברה נחלשת, כמו ה: {los amigos} נשמע "lo’ amigo’".'},
+   {t:200,who:'Profesora',es:'Estoy cansado. ¿Y los amigos?',tr:'אני עייף. והחברים?'},
+   {t:225,he:'{¡Muy bien!} אלה הבדלים שתשמעו בסדרות, בשירים וברחוב. לאט לאט האוזן תתרגל.'}],
+  summary:['{b}, {d}, {g} קשות בתחילת משפט ואחרי m או n · רכות בין תנועות','{dedo}: d קשה ואחריה d רכה','בספרד בדיבור מהיר: {cansado} נשמע "cansao"','באנדלוסיה ובקריביים ה-s בסוף הברה נחלשת']}
 ];
 const LESSONS=[
  {es:'El abecedario',he:'האלפבית והתנועות'},
  {es:'C, Z, G, J',he:'אותיות שמשנות צליל'},
- {es:'R, RR, B, V',he:'r ו-rr, b ו-v, ll ו-y'}];
+ {es:'R, RR, B, V',he:'r ו-rr, b ו-v, ll ו-y'},
+ {es:'La tilde',he:'הטעמה וטילדה'},
+ {es:'Sonidos suaves',he:'למתקדמים: צלילים רכים וקשים'}];
 
 const F=(set,q,a,ex,hint)=>({set,type:'fill',q,a:[].concat(a),ex,hint});
 const C=(set,q,opts,a,ex,o)=>Object.assign({set,type:'choice',q,opts,a,ex},o||{});
@@ -580,7 +627,21 @@ const PRACTICE=[
   C('b ו-v','איך קוראים לאות v?',['be','uve','ve'],1,'v = uve, b = be.'),
   C('ll ו-y','ב-calle, ה-ll נשמעת כמו…',['ל','י'],1,'ll נשמעת כמו י (בארגנטינה: כמו ש).',{optsHe:true}),
   F('ll ו-y','כתבו בספרדית: מפתח','llave','llave: ll נשמעת כמו י.'),
-  C('ll ו-y','מה פירוש yo?',['אני','את'],0,'yo = אני.',{optsHe:true})]
+  C('ll ו-y','מה פירוש yo?',['אני','את'],0,'yo = אני.',{optsHe:true})],
+ [C('הטעמה','איפה ההטעמה ב-casa?',['CA-sa','ca-SA'],0,'נגמרת בתנועה: מדגישים את ההברה שלפני האחרונה.'),
+  C('הטעמה','איפה ההטעמה ב-papel?',['PA-pel','pa-PEL'],1,'נגמרת ב-l: מדגישים את האחרונה.'),
+  C('הטעמה','איפה ההטעמה ב-lunes?',['LU-nes','lu-NES'],0,'נגמרת ב-s: מדגישים את ההברה שלפני האחרונה.'),
+  C('טילדה','למה יש טילדה ב-café?',['מדגישים את הסוף, נגד הכלל','כי המילה נגמרת ב-e'],0,'נגמרת בתנועה אבל מודגשת בסוף, ולכן צריך טילדה.',{optsHe:true}),
+  C('טילדה','איך כותבים "שיר"?',['cancion','canción','cánción'],1,'canción: נגמרת ב-n אבל מודגשת בסוף.'),
+  C('טילדה','מה פירוש sí (עם טילדה)?',['כן','אם'],0,'sí = כן, si = אם.',{optsHe:true}),
+  C('טילדה','"הוא" בספרדית:',['el','él'],1,'él = הוא, el = ה־.'),
+  C('¿ ¡','איך כותבים שאלה בספרדית?',['¿Qué tal?','Qué tal?','¿Qué tal¿'],0,'שאלה נפתחת ב-¿ ונסגרת ב-?.')],
+ [C('b, d, g','ב-nada, ה-d שבין התנועות נשמעת…',['קשה, כמו ד','רכה, כמו th ב-this'],1,'בין תנועות d נשמעת רכה.',{optsHe:true}),
+  C('b, d, g','מתי ה-b נשמעת קשה?',['בתחילת משפט ואחרי m','בין שתי תנועות'],0,'בתחילת משפט ואחרי m או n: קשה. בין תנועות: רכה.',{optsHe:true}),
+  C('b, d, g','ב-dedo…',['שתי ה-d קשות','הראשונה קשה, השנייה רכה'],1,'d בתחילת מילה קשה, ובין תנועות רכה.',{optsHe:true}),
+  C('בדיבור','בספרד בדיבור מהיר, cansado נשמע לפעמים…',['cansao','cansadoo','canado'],0,'ה-d ב-ado כמעט נעלמת.'),
+  C('בדיבור','איפה ה-s בסוף הברה נחלשת?',['באנדלוסיה, בקנריים ובקריביים','בכל העולם הדובר ספרדית'],0,'שם los amigos נשמע "lo’ amigo’".',{optsHe:true}),
+  C('בדיבור','צריך לבטא כך?',['לא חייבים, אבל כדאי לזהות','כן, זו ההגייה הנכונה היחידה'],0,'אלה הבדלי מבטא. מספיק לזהות אותם כששומעים.',{optsHe:true})]
 ];
 
 /* reference material shown above the new-word cards */
@@ -589,6 +650,8 @@ const tile=(big,small,say,cls)=>`<button class="tile${cls?' '+cls:''}" type="but
 const INTROS=[
  ()=>`<div class="ref"><div class="hd"><h3>האלפבית</h3><span class="note">לחצו על אות כדי לשמוע את השם שלה. במסגרת: אותיות שנשמעות אחרת ממה שמצפים</span></div>
    <div class="tiles">${ABC.map(([l,n,s])=>tile(l,esc(n),n,s?'sp':'')).join('')}</div></div>`,
+ null,
+ null,
  null,
  null
 ];
@@ -614,9 +677,9 @@ const QUIZ=[
  C('בוחן','איזו מילה פירושה "כלב"?',['pero','perro'],1),
  C('בוחן','איך נשמעת ה-v ב-vaso?',['כמו ו','כמו ב'],1,'',{optsHe:true}),
  C('בוחן','ב-guitarra, ה-u…',['נשמעת','שותקת'],1,'',{optsHe:true}),
- C('בוחן','איך כותבים "אפס"?',['zero','cero','sero'],1)];
+ C('בוחן','איפה ההטעמה ב-hotel?',['HO-tel','ho-TEL'],1)];
 
-const CANDO=['לאיית את השם שלי בספרדית','לבטא את חמש התנועות נכון','לבטא נכון את c, z, g, j ו-qu, gu','להבחין בין r ל-rr','לקרוא מילה חדשה גם בלי לשמוע אותה קודם','לדעת שה-h שקטה ושה-b וה-v נשמעות אותו דבר'];
+const CANDO=['לאיית את השם שלי בספרדית','לבטא את חמש התנועות נכון','לבטא נכון את c, z, g, j ו-qu, gu','להבחין בין r ל-rr','לקרוא מילה חדשה גם בלי לשמוע אותה קודם','לדעת שה-h שקטה ושה-b וה-v נשמעות אותו דבר','לדעת איזו הברה מדגישים ומה תפקיד הטילדה'];
 
 /* ---------------- state ---------------- */
 let srs=store.get('srs',{}), personal=store.get('personal',[]), cando=store.get('cando',[]);
@@ -1061,7 +1124,8 @@ const SESSIONS=[
  {id:'l1',kind:'lesson',li:0,t:'שיעור 1',es:LESSONS[0].es,he:LESSONS[0].he},
  {id:'l2',kind:'lesson',li:1,t:'שיעור 2',es:LESSONS[1].es,he:LESSONS[1].he},
  {id:'l3',kind:'lesson',li:2,t:'שיעור 3',es:LESSONS[2].es,he:LESSONS[2].he},
- {id:'wrap',kind:'wrap',t:'משימות סיכום',he:'האזנה · כתיבה · דיבור'},
+ {id:'l4',kind:'lesson',li:3,t:'שיעור 4',es:LESSONS[3].es,he:LESSONS[3].he},
+ {id:'l5',kind:'lesson',li:4,t:'שיעור 5 · רשות',es:LESSONS[4].es,he:LESSONS[4].he,opt:true},
  {id:'quiz',kind:'quiz',t:'בוחן יחידה',he:'7 מתוך 10 פותחים את יחידה 1'}];
 /* each lesson's video in clips; after each clip, the words from it (indexes into the lesson's words) */
 const VA='media/video/u00-l1.mp4', VB='media/video/u00-l2.mp4';
@@ -1076,9 +1140,11 @@ const SEGS=[
   {src:VB,from:428.6,to:576.5,t:'G ו-J',w:[5,6,7,8]},
   {src:VB,from:576.5,to:656.7,t:'GUE · GUI והטבלה',w:[9]},
   {src:VB,from:656.7,to:806.1,t:'תרגול וסיכום',w:[10]}],
- [{to:110,w:[0,1,2]},{to:180,w:[3,4,5]},{to:270,w:[6,7,8,9]}]];
-const BOARD=['לוח האלפבית',null,null];
-const NOUN=[{u:'מילים',nw:'מילים חדשות'},{u:'מילים',nw:'מילים חדשות'},{u:'מילים',nw:'מילים חדשות'}];
+ [{to:110,w:[0,1,2]},{to:180,w:[3,4,5]},{to:270,w:[6,7,8,9]}],
+ [{to:100,w:[0,1,2]},{to:190,w:[3,4,5,6]},{to:280,w:[7,8,9]}],
+ [{to:115,w:[0,1,2,3]},{to:250,w:[4,5]}]];
+const BOARD=['לוח האלפבית',null,null,null,null];
+const NOUN=Array.from({length:5},()=>({u:'מילים',nw:'מילים חדשות'}));
 const lessonWords=li=>cards().filter(c=>c.lesson===li);
 const segFrom=(li,k)=>SEGS[li][k].from!=null?SEGS[li][k].from:(k?SEGS[li][k-1].to:0);
 
@@ -1117,7 +1183,7 @@ function showHome(){
   stopFocus();
   $('#focus').hidden=true; $('#home').hidden=false; document.title='Unidad 0 · Letras y sonidos';
   const h=new Date().getHours(), greet=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
-  const items=[], rc=reviewCount(), next=SESSIONS.find(s=>!done.has(s.id));
+  const items=[], rc=reviewCount(), next=SESSIONS.find(s=>!done.has(s.id)&&!s.opt);
   if(rc) items.push({go:'review',ic:'rep',t:`חזרה על ${rc} מילים`,m:reviewMins()});
   else if(doneToday('review')) items.push({go:'review',ic:'rep',t:'חזרה יומית',m:0,ok:true});
   SESSIONS.filter(s=>doneToday(s.id)).forEach(s=>items.push({go:s.id,ic:'ok',t:s.t+(s.es?` · <span class="es" lang="es">${esc(s.es)}</span>`:''),m:0,ok:true}));
@@ -1263,7 +1329,7 @@ function startLesson(s){
   }
   run(T,{onAnswer:(t,ok)=>{ if(t.item&&!t.retry){ n++; if(ok) okN++; } },done:()=>{
     markDone(s.id);
-    const nx=SESSIONS.find(x=>!done.has(x.id));
+    const nx=SESSIONS.find(x=>!done.has(x.id)&&!x.opt);
     const total=again?0:words.filter(c=>st(c.id).seen).length;
     endScreen({title:`${s.t} הושלם`,stats:[total?[total,NOUN[li].nw]:null,n?[`${okN}/${n}`,'נכונות בניסיון ראשון']:null,[tomorrowMins()+' ד׳','חזרה מחר']],
       extra:`<details class="more"><summary>סיכום השיעור</summary><ul>${VIDEOS[li].summary.map(x=>`<li>${mixed(x)}</li>`).join('')}</ul></details>
@@ -1303,7 +1369,7 @@ function startWrap(s){
     [silent(()=>{},{cp:true,grp:'W'})],
     PROMPTS.map(p=>({stage:'דיבור · חזרו אחריי',run:(el,cb)=>tSay(el,p,cb)})),
     [{stage:'דיבור · האיות שלכם',run:(el,cb)=>{ el.innerHTML=`<div class="rq"><div class="big he">אייתו את השם שלכם בקול</div><p class="muted c">אות אחרי אות, בשמות האותיות בספרדית. הלוח פתוח למעלה אם צריך.</p></div><div class="ract"><button class="btn pri wide" type="button" data-n>אייתתי</button></div>`; $('#fRef').hidden=false; el.querySelector('[data-n]').onclick=()=>{ $('#fRef').hidden=true; cb(true); }; }}]);
-  run(T,{onAnswer:(t,ok)=>{ if(t.item&&!t.retry){ n++; if(ok) okN++; } },done:()=>{ markDone('wrap'); endScreen({title:'משימות הסיכום הושלמו',stats:[[`${okN}/${n}`,'נכונות בניסיון ראשון'],[PROMPTS.length,'משפטים שאמרתם']],next:SESSIONS.find(x=>!done.has(x.id))}); }});
+  run(T,{onAnswer:(t,ok)=>{ if(t.item&&!t.retry){ n++; if(ok) okN++; } },done:()=>{ markDone('wrap'); endScreen({title:'משימות הסיכום הושלמו',stats:[[`${okN}/${n}`,'נכונות בניסיון ראשון'],[PROMPTS.length,'משפטים שאמרתם']],next:SESSIONS.find(x=>!done.has(x.id)&&!x.opt)}); }});
 }
 
 /* ---------- quiz ---------- */
@@ -1330,7 +1396,7 @@ function startReview(free){
   run(tasks,{onAnswer:(t,ok)=>{ if(t.rv){ commitReview(t,ok); if(!t.retry){n++; if(ok)okN++;} } },done:errs=>{
     if(nw.length) commitLearn(nw,errs);
     logToday('review');
-    endScreen({title:'החזרה הושלמה',stats:[n?[`${okN}/${n}`,'נכונות']:null,nw.length?[nw.length,'מילים חדשות']:null,[tomorrowMins()+' ד׳','חזרה מחר']],next:SESSIONS.find(x=>!done.has(x.id))});
+    endScreen({title:'החזרה הושלמה',stats:[n?[`${okN}/${n}`,'נכונות']:null,nw.length?[nw.length,'מילים חדשות']:null,[tomorrowMins()+' ד׳','חזרה מחר']],next:SESSIONS.find(x=>!done.has(x.id)&&!x.opt)});
   }});
 }
 

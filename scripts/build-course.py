@@ -129,7 +129,7 @@ for n, src, es in UNITS:
     m = re.search(r'const LESSONS=\[(.*?)\];', s, re.S)
     lessons[n] = [[a.replace("\\'", "'"), b.replace("\\'", "'")] for a, b in
                   re.findall(r"\{es:'((?:[^'\\]|\\.)*)',he:'((?:[^'\\]|\\.)*)'\}", m.group(1))]
-    assert len(lessons[n]) == 3, (src, lessons[n])
+    assert len(lessons[n]) == (5 if n == 0 else 3), (src, lessons[n])  # Unidad 0 has 5 lessons
 scenes = open('scenes/scenes-a.js', encoding='utf-8').read() + '\n' + open('scenes/scenes-b.js', encoding='utf-8').read()
 home = open('course-home.html', encoding='utf-8').read().replace('__READY__', str(len(UNITS)))
 # pictures made in another app replace the drawn scene of their unit: scenes/photos/unitN.webp
