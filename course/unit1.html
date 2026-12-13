@@ -266,8 +266,8 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto;width:100%}
 .mcol{display:grid;gap:8px;align-content:start}
 .mt{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 8px;font-size:1.02rem;min-height:52px;transition:border-color .15s,background .15s,opacity .3s}
-.mt:hover:not(:disabled){border-color:var(--accent)}
-.mt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mt:hover:not(:disabled){border-color:#3B7BD4}
+.mt.sel{border-color:#3B7BD4;background:rgba(59,123,212,.14)}
 .mt.ok{opacity:.35;border-color:var(--ok);background:var(--ok-soft);cursor:default}
 .mt.bad{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -371,6 +371,7 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .rvid{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 .rbox .big{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;transition:opacity .3s;pointer-events:auto}
 .rctl .cbar.seek{direction:ltr;height:8px;cursor:pointer}
+.rctl .spd{width:auto;min-width:46px;padding:0 8px;border-radius:18px;font:600 .85rem/1 inherit;font-variant-numeric:tabular-nums;direction:ltr}
 .clip .stage{display:grid;place-items:center;text-align:center}
 .clip .sc{display:grid;justify-items:center;padding:34px 0 30px}
 .clip .stage .mock{inset-inline-end:16px;text-align:center}
@@ -1250,7 +1251,7 @@ function rClip(el,li,k,cb){
     <div class="cctl rctl"><button class="ib" type="button" data-pp aria-label="נגן">${IC.play}</button>
       <button class="ib" type="button" data-back aria-label="10 שניות אחורה">${RIC.back}</button>
       <div class="cbar seek" role="slider" aria-label="מיקום בקטע" tabindex="0"><i></i></div>
-      <span class="time"></span><button class="ib" type="button" data-fs aria-label="מסך מלא">${RIC.fs}</button></div>
+      <span class="time"></span><button class="ib spd" type="button" data-spd aria-label="מהירות ההשמעה"></button><button class="ib" type="button" data-fs aria-label="מסך מלא">${RIC.fs}</button></div>
   </div>
   <div class="ract"><button class="btn wide" type="button" data-n>המשך</button></div>`;
   const v=el.querySelector('video'), q=x=>el.querySelector(x), nb=q('[data-n]'); let ended=false, raf=0;
@@ -1269,6 +1270,11 @@ function rClip(el,li,k,cb){
   el.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{ v.paused?v.play():v.pause(); });
   v.onclick=()=>{ v.paused?v.play():v.pause(); };
   q('[data-back]').onclick=()=>seek(v.currentTime-10);
+  const RATES=[0.75,1,1.25,1.5], sb=q('[data-spd]');
+  let rate=+(localStorage.getItem('es-vrate')||1); if(!RATES.includes(rate)) rate=1;
+  const setRate=r=>{ rate=r; v.defaultPlaybackRate=v.playbackRate=r; sb.textContent=String(r).replace(/^0/,'')+'×'; sb.setAttribute('aria-label','מהירות ההשמעה: '+r); };
+  setRate(rate); v.addEventListener('loadedmetadata',()=>{ v.playbackRate=rate; });
+  sb.onclick=()=>{ const r=RATES[(RATES.indexOf(rate)+1)%RATES.length]; setRate(r); try{ localStorage.setItem('es-vrate',r); }catch(e){} };
   q('[data-fs]').onclick=()=>{ const box=q('.rbox'); (box.requestFullscreen||box.webkitRequestFullscreen||(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())).call(box); };
   const bar=q('.seek');
   bar.onclick=e=>{ const r=bar.getBoundingClientRect(); seek(from+(e.clientX-r.left)/r.width*(to-from)); };
