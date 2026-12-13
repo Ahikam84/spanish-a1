@@ -32,3 +32,6 @@ jobs:
           path: course
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # the lesson videos make the site large; the default 10 minutes is not always enough
+          timeout: 1800000
