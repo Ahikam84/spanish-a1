@@ -1306,7 +1306,7 @@ function rClip(el,li,k,cb){
   el.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{ v.paused?v.play():v.pause(); });
   v.onclick=()=>{ v.paused?v.play():v.pause(); };
   q('[data-back]').onclick=()=>seek(v.currentTime-10);
-  const RATES=[0.75,1,1.25,1.5], sb=q('[data-spd]');
+  const RATES=[0.75,1,1.25,1.5,2], sb=q('[data-spd]');
   let rate=+(localStorage.getItem('es-vrate')||1); if(!RATES.includes(rate)) rate=1;
   const setRate=r=>{ rate=r; v.defaultPlaybackRate=v.playbackRate=r; sb.textContent=String(r).replace(/^0/,'')+'×'; sb.setAttribute('aria-label','מהירות ההשמעה: '+r); };
   setRate(rate); v.addEventListener('loadedmetadata',()=>{ v.playbackRate=rate; });

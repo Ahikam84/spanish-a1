@@ -1,4 +1,4 @@
-# Speed button on the lesson video player (rClip): 0.75 / 1 / 1.25 / 1.5, remembered across units.
+# Speed button on the lesson video player (rClip): 0.75 / 1 / 1.25 / 1.5 / 2, remembered across units.
 # Units 0 and 1 have the player. Safe to rerun.
 FILES = ['unit0-sonidos.html', 'unit1-hola.html']
 
@@ -10,7 +10,7 @@ BTN_NEW = """<span class="time"></span><button class="ib spd" type="button" data
 
 JS_OLD = "  q('[data-back]').onclick=()=>seek(v.currentTime-10);"
 JS_NEW = JS_OLD + """
-  const RATES=[0.75,1,1.25,1.5], sb=q('[data-spd]');
+  const RATES=[0.75,1,1.25,1.5,2], sb=q('[data-spd]');
   let rate=+(localStorage.getItem('es-vrate')||1); if(!RATES.includes(rate)) rate=1;
   const setRate=r=>{ rate=r; v.defaultPlaybackRate=v.playbackRate=r; sb.textContent=String(r).replace(/^0/,'')+'×'; sb.setAttribute('aria-label','מהירות ההשמעה: '+r); };
   setRate(rate); v.addEventListener('loadedmetadata',()=>{ v.playbackRate=rate; });
