@@ -188,6 +188,7 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .tile small{color:var(--muted);font-size:.78rem;font-family:var(--f-display)}
 .tile.sp{box-shadow:inset 0 0 0 1.5px var(--stage-hi)}
 .tile em{font-style:normal;color:var(--accent)}
+.tile .snd{font-style:normal;font-weight:600;color:var(--accent);font-size:.85rem;margin-top:1px;direction:rtl}
 .brow{display:grid;gap:6px}
 .brow .lbl{font-size:.84rem;color:var(--muted)}
 .brow .lbl b{color:var(--ink);font-weight:500}
@@ -383,6 +384,17 @@ input.ok{border-color:var(--ok);background:var(--ok-soft)} input.bad{border-colo
 .sheet{display:grid;gap:2px;max-height:300px;overflow:auto;background:var(--softer);border-radius:16px;padding:8px}
 
 /* end of session */
+.picker{display:grid;gap:12px;padding-top:8px}
+.picker h2{font-size:1.4rem;text-align:center}
+.picker>.muted{text-align:center;margin:4px 0 -2px;font-size:.9rem}
+.plist{display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;color:inherit;transition:border-color .15s,background .15s}
+.prow:hover{border-color:var(--accent);background:var(--softer)}
+.prow .pn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--soft);font-weight:600;font-size:.9rem;color:var(--muted)}
+.prow.seen .pn{background:var(--ok-soft);color:var(--ok)}
+.prow .pn svg{width:16px;height:16px}
+.prow .pt{display:grid;min-width:0}
+.prow .pt small{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .end{display:grid;justify-items:center;text-align:center;gap:18px;padding-top:24px}
 .end .tick{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}
 .end .tick svg{width:32px;height:32px}
@@ -682,11 +694,12 @@ const PRACTICE=[
 ];
 
 /* reference material shown above the new-word cards */
-const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge',1],['H','hache',1],['I','i'],['J','jota',1],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe',1],['O','o'],['P','pe'],['Q','cu'],['R','erre',1],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','ye'],['Z','zeta',1]];
-const tile=(big,small,say,cls)=>`<button class="tile${cls?' '+cls:''}" type="button" data-say="${esc(say)}" aria-label="השמעה: ${esc(say)}"><b lang="es">${big}</b><small lang="es">${small}</small></button>`;
+/* letter, name, special (sounds other than expected), sound in Hebrew */
+const ABC=[['A','a',0,'אַ'],['B','be',0,'ב'],['C','ce',1,'ק / th'],['D','de',0,'ד'],['E','e',0,'אֶ'],['F','efe',0,'פ'],['G','ge',1,'ג / ח'],['H','hache',1,'שקטה'],['I','i',0,'אִי'],['J','jota',1,'ח'],['K','ka',0,'ק'],['L','ele',0,'ל'],['M','eme',0,'מ'],['N','ene',0,'נ'],['Ñ','eñe',1,'נְי'],['O','o',0,'אוֹ'],['P','pe',0,'פּ'],['Q','cu',0,'ק'],['R','erre',1,'ר'],['S','ese',0,'ס'],['T','te',0,'ט'],['U','u',0,'אוּ'],['V','uve',0,'ב'],['W','uve doble',0,'ו'],['X','equis',0,'קס'],['Y','ye',0,'י'],['Z','zeta',1,'th']];
+const tile=(big,small,say,cls,snd)=>`<button class="tile${cls?' '+cls:''}" type="button" data-say="${esc(say)}" aria-label="השמעה: ${esc(say)}"><b lang="es">${big}</b><small lang="es">${small}</small>${snd?`<i class="snd">${esc(snd)}</i>`:''}</button>`;
 const INTROS=[
- ()=>`<div class="ref"><div class="hd"><h3>האלפבית</h3><span class="note">לחצו על אות כדי לשמוע את השם שלה. במסגרת: אותיות שנשמעות אחרת ממה שמצפים</span></div>
-   <div class="tiles">${ABC.map(([l,n,s])=>tile(l,esc(n),n,s?'sp':'')).join('')}</div></div>`,
+ ()=>`<div class="ref"><div class="hd"><h3>האלפבית</h3><span class="note">אות גדולה וקטנה, השם שלה, ומתחת הצליל שלה. לחצו על אות כדי לשמוע את השם. במסגרת: אותיות שנשמעות אחרת ממה שמצפים</span></div>
+   <div class="tiles">${ABC.map(([l,n,s,snd])=>tile(l+' '+l.toLowerCase(),esc(n),n,s?'sp':'',snd)).join('')}</div></div>`,
  null,
  null,
  null,
@@ -931,14 +944,14 @@ function tIntro(el,c,cb){
   const b=el.querySelector('[data-n]'); b.focus({preventScroll:true}); b.onclick=()=>cb(true);
 }
 /* task: match pairs */
-function tMatch(el,words,cb){
+function tMatch(el,words,cb,prompt){
   const L=shuffle(words), R=shuffle(words); let sel=null, left=words.length;
-  el.innerHTML=`<p class="muted c" style="margin-bottom:14px">לחצו על מילה בספרדית ועל התרגום שלה</p>
+  el.innerHTML=`<p class="muted c" style="margin-bottom:14px">${prompt||'לחצו על מילה בספרדית ועל התרגום שלה'}</p>
     <div class="match"><div class="mcol">${L.map(w=>`<button class="mt" type="button" lang="es" data-id="${w.id}" data-side="es">${esc(w.es)}</button>`).join('')}</div>
     <div class="mcol">${R.map(w=>`<button class="mt" type="button" data-id="${w.id}" data-side="he">${esc(w.he)}</button>`).join('')}</div></div>`;
   el.querySelectorAll('.mt').forEach(b=>b.onclick=()=>{
     if(b.disabled) return;
-    if(b.dataset.side==='es') speak(words.find(w=>w.id===b.dataset.id).es);
+    if(b.dataset.side==='es'){ const w=words.find(w=>w.id===b.dataset.id); speak(w.say||w.es); }
     if(!sel||sel.dataset.side===b.dataset.side){ if(sel) sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
     if(sel.dataset.id===b.dataset.id){ [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true;}); sel=null; if(--left===0) setTimeout(()=>cb(true),500); }
     else { const a=sel; [a,b].forEach(x=>x.classList.add('bad')); setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad','sel')),550); sel=null; }
@@ -1367,23 +1380,65 @@ function tClip(el,li,k,cb){
   draw();
 }
 
+/* ---------- lesson 1 warm-up: get to know the letters before the first video ---------- */
+const abcPair=(l,snd)=>({id:'abc-'+l,es:l+' '+l.toLowerCase(),he:snd,say:ABC.find(x=>x[0]===l)[1]});
+const caseRow=l=>({id:'case-'+l,es:l,he:l.toLowerCase(),say:ABC.find(x=>x[0]===l)[1]});
+const WARMUP=[
+ {stage:'חימום · אותיות וצלילים',pairs:[['B','ב'],['D','ד'],['F','פ'],['L','ל'],['M','מ']].map(([l,h])=>abcPair(l,h)),prompt:'לחצו על אות ועל הצליל שלה'},
+ {stage:'חימום · אותיות וצלילים',pairs:[['N','נ'],['P','פּ'],['R','ר'],['S','ס'],['T','ט']].map(([l,h])=>abcPair(l,h)),prompt:'לחצו על אות ועל הצליל שלה'},
+ {stage:'חימום · התנועות',pairs:[['A','אַ'],['E','אֶ'],['I','אִי'],['O','אוֹ'],['U','אוּ']].map(([l,h])=>abcPair(l,h)),prompt:'חמש התנועות: לחצו על אות ועל הצליל שלה'},
+ {stage:'חימום · גדולה וקטנה',pairs:['B','D','G','Q','R'].map(caseRow),prompt:'לחצו על אות גדולה ועל אותה אות קטנה'},
+ L('חימום · מה שמעתם','איזו אות שמעתם?','jota',['G','J','H','Y'],1,'jota = J, והיא נשמעת ח.'),
+ L('חימום · מה שמעתם','איזו אות שמעתם?','eñe',['N','Ñ','M'],1,'eñe = Ñ, והיא נשמעת "נְי".'),
+ L('חימום · מה שמעתם','איזו אות שמעתם?','uve',['B','V','U','W'],1,'uve = V, והיא נשמעת ב.'),
+ L('חימום · מה שמעתם','איזו אות שמעתם?','hache',['H','J','A'],0,'hache = H, והיא שקטה.'),
+ L('חימום · מה שמעתם','איזו אות שמעתם?','ce',['S','C','Z','K'],1,'ce = C.')];
+const warmTasks=()=>WARMUP.map(w=>w.pairs?{stage:w.stage,run:(el,cb)=>tMatch(el,w.pairs,cb,w.prompt)}:itemTask(w));
+
 /* ---------- a lesson: clip → its words → next clip … → exercises ---------- */
 function exTasks(li){ return PRACTICE[li].map(itemTask); }
 function numDict(){ const s=new Set(); while(s.size<6) s.add(Math.floor(Math.random()*21)); return [...s].map(n=>dictTask({say:N20[n],a:String(n),digits:true,prompt:'כתבו את המספר בספרות'},'הכתבה')); }
 const silent=(fn,extra)=>Object.assign({stage:'',silent:true,run:(el,cb,errs)=>{ fn(errs); cb(true); }},extra||{});
-function startLesson(s){
-  const li=s.li, words=lessonWords(li), segs=SEGS[li], again=done.has(s.id), k0=again?0:(pos[s.id]||0);
+/* ---------- where to start a lesson that was already begun or finished ---------- */
+function segName(li,k){ const sg=SEGS[li][k]; if(sg.t) return sg.t;
+  const from=segFrom(li,k), ch=(VIDEOS[li].chapters||[]).filter(c=>c.t>=from&&c.t<sg.to).map(c=>c.name);
+  return ch.length?ch.join(' · '):`קטע ${k+1}`; }
+function lessonPicker(s,resume,again){
+  const li=s.li, segs=SEGS[li], words=lessonWords(li);
+  const row=(k)=>{ const ws=segs[k].w.map(i=>words[i]).filter(Boolean), seen=again||k<resume;
+    return `<button class="prow${seen?' seen':''}" type="button" data-k="${k}"><span class="pn">${seen?IC.check:k+1}</span>
+      <span class="pt"><b>${esc(segName(li,k))}</b>${ws.length?`<small lang="es" dir="ltr">${esc(ws.slice(0,4).map(c=>c.es).join(', '))}${ws.length>4?'…':''}</small>`:''}</span></button>`; };
+  const cont=!again&&resume>0 ? (resume<segs.length ? `המשך מקטע ${resume+1}: ${esc(segName(li,resume))}` : 'המשך לתרגילי השיעור') : '';
+  $('#fRun').innerHTML=`<div class="picker"><h2>${again?'חוזרים על השיעור':'מאיפה ממשיכים?'}</h2>
+    ${cont?`<button class="btn pri wide" type="button" data-k="${resume}">${cont}</button>`:''}
+    <p class="muted">${again?'בחרו קטע להתחיל ממנו, או התחילו מההתחלה':'או חזרו לקטע שכבר ראיתם, כדי לצפות שוב ולתרגל את המילים שלו'}</p>
+    <div class="plist">${segs.map((_,k)=>row(k)).join('')}</div>
+    <button class="btn ghost wide" type="button" data-k="${segs.length}">רק תרגילי השיעור</button></div>`;
+  $('#fRun').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>startLesson(s,+b.dataset.k));
+  const f=$('#fRun [data-k]'); if(f) f.focus({preventScroll:true});
+}
+/* going back to a section: its words again, as practice (no change to the review schedule) */
+function revisitTasks(ws){
+  const T=[]; if(ws.length>=3) T.push({stage:'חזרה על המילים',run:(el,cb)=>tMatch(el,ws,cb)});
+  shuffle(ws).forEach((c,k)=>T.push({stage:'חזרה על המילים',word:c,run:(el,cb)=>tPick(el,c,k%2?'read':'listen',cb)}));
+  return T;
+}
+function startLesson(s,kPick){
+  const li=s.li, words=lessonWords(li), segs=SEGS[li], again=done.has(s.id), resume=again?0:Math.min(pos[s.id]||0,segs.length), k0=kPick!=null?kPick:resume;
   const intro=INTROS[li];
   openFocus(`${esc(s.t)} · <span class="es" lang="es">${esc(s.es)}</span>`, intro?{name:BOARD[li],html:intro()}:null);
   logToday();
+  if(kPick==null&&(resume>0||again)) return lessonPicker(s,resume,again);
   const T=[]; let learned=0, okN=0, n=0, gid=0;
   {
     if(intro&&k0===0&&words.every(c=>!st(c.id).seen)) T.push({stage:'לפני שמתחילים',run:(el,cb)=>{ el.innerHTML=intro()+`<div class="ract"><button class="btn pri wide" type="button" data-n>מתחילים</button></div>`; const b=el.querySelector('[data-n]'); b.focus({preventScroll:true}); b.onclick=()=>cb(true); }});
+    if(li===0&&k0===0&&!again) T.push(...warmTasks());
     for(let k=k0;k<segs.length;k++){
       T.push({stage:`סרטון · קטע ${k+1} מתוך ${segs.length}`,run:(el,cb)=>tClip(el,li,k,cb)});
       const fresh=segs[k].w.map(i=>words[i]).filter(c=>c&&!st(c.id).seen);
+      if(kPick!=null&&!fresh.length) T.push(...revisitTasks(segs[k].w.map(i=>words[i]).filter(Boolean)));
       chunk(fresh).forEach(g=>{ const id=gid++; learnTasks(g).forEach(t=>{ t.grp=id; T.push(t); }); T.push(silent(errs=>{ commitLearn(g,errs); learned+=g.length; },{cp:true,grp:id})); });
-      if(!again) T.push(silent(()=>{ pos[s.id]=k+1; store.set('pos',pos); }));
+      if(!again) T.push(silent(()=>{ pos[s.id]=Math.max(pos[s.id]||0,k+1); store.set('pos',pos); }));
     }
     T.push(...exTasks(li));
   }
