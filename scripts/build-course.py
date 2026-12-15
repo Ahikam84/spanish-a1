@@ -1,6 +1,7 @@
 """Put the whole course under one address: course/index.html (the course home) + course/unitN.html + their audio.
 Units link to each other with relative links and back to the home; progress is shared because it's one site.
 usage: python -I scripts/build-course.py   → prints the files to publish into course/files.json"""
+import hashlib
 import json, re, shutil, os
 UNITS = [(0, 'unit0-sonidos.html', 'Letras y sonidos'), (1, 'unit1-hola.html', '¡Hola!'), (2, 'unit2-quien.html', '¿Quién eres?'), (3, 'unit3-familia.html', 'Mi familia'),
          (4, 'unit4-casa.html', 'Mi casa, mi barrio'), (5, 'unit5-dia.html', 'Mi día a día'),
@@ -105,7 +106,10 @@ for n, src, es in UNITS:
         audio.add(f'audio/unit{n}.mp3')
     elif os.path.exists(f'{OUT}/audio/unit{n}.mp3'):
         os.remove(f'{OUT}/audio/unit{n}.mp3')
-    s = s[:m.start()] + 'const AUDIO_BIN=' + json.dumps(f'audio/unit{n}.mp3') + ';\nconst AUDIO=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':')) + ';' + s[m.end():]
+    # the bundle's address carries a hash of its content: a phone that cached an older bundle would
+    # otherwise cut the clips at the new offsets out of the old file and play the wrong words
+    ver = hashlib.sha1(bytes(blob)).hexdigest()[:10] if blob else '0'
+    s = s[:m.start()] + 'const AUDIO_BIN=' + json.dumps(f'audio/unit{n}.mp3?v={ver}') + ';\nconst AUDIO=' + json.dumps(packed, ensure_ascii=False, separators=(',', ':')) + ';' + s[m.end():]
     # play recordings out of the bundle (one download per unit, then a blob URL per clip)
     a = re.search(r'( *)const a=curAudio=new Audio\(rec\); a\.onended=end;\s*const fallback=\(\)=>\{ if\(curAudio===a&&!fin\) synth\(text,opt\)\.then\(end\); \};\s*a\.onerror=fallback; a\.play\(\)\.catch\(fallback\); setTimeout\(end,15000\); return;', s)
     assert a, src
