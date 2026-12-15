@@ -28,10 +28,11 @@ function alts(es) {
 const sayForm = (t) => (t.includes('/') ? alts(t).join(', ') : t)
 
 const list = [], seen = new Set()
-const add = (t, v) => { t = sayForm(String(t || '').trim()); if (!t) return; const k = t.toLowerCase(); if (seen.has(k)) return; seen.add(k); list.push([t, v]) }
+// prompts are spoken with ' · ' read as ', ' (tSay); Hebrew tips are never spoken
+const add = (t, v) => { t = sayForm(String(t || '').trim()).replace(/ · /g, ', '); if (!t || /[\u0590-\u05FF]/.test(t)) return; const k = t.toLowerCase(); if (seen.has(k)) return; seen.add(k); list.push([t, v]) }
 const WHO = { Carlos: 'jaime', Dan: 'jaime', Cliente: 'jaime', Noa: 'carolina', Profesora: 'carolina', Recepcionista: 'carolina' }
 
-VOCAB.forEach((c, i) => { const v = i % 2 ? 'jaime' : 'carolina'; add(c.es, v); add(c.ex, v) })
+VOCAB.forEach((c, i) => { if (c.lesson === -2) return; const v = i % 2 ? 'jaime' : 'carolina'; add(c.es, v); add(c.ex, v) }) // retired word blocks (lesson -2) are not shown
 VIDEOS.forEach((vd) => vd.lines.forEach((l) => l.es && add(l.es, WHO[l.who] || 'carolina')))
 DIALOG.forEach(([w, t]) => add(t, w === 'R' || w === 'N' ? 'carolina' : 'jaime'))
 PROMPTS.forEach(([q, a]) => { add(q, 'jaime'); add(a, 'carolina') })
