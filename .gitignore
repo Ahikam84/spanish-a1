@@ -6,3 +6,13 @@ course/files.json
 # source/edit files for lesson videos (the web versions live in media/video)
 videos/*.mp4
 videos/__pycache__/
+
+# avatar reels: key, rendered clips, outputs
+avatar/.env.local
+avatar/cache/
+avatar/tmp/
+avatar/out/
+audio-heygen/
+videos/old/
+videos/avatar/
+videos/*.ass
